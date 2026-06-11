@@ -1,0 +1,15 @@
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.csproj.AssemblyReference.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.GeneratedMSBuildEditorConfig.editorconfig
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.AssemblyInfoInputs.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.AssemblyInfo.cs
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.csproj.CoreCompileInputs.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\bin\Debug\net8.0\LibraryManagement.Business.deps.json
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\bin\Debug\net8.0\LibraryManagement.Business.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\bin\Debug\net8.0\LibraryManagement.Business.pdb
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\bin\Debug\net8.0\LibraryManagement.DataAccess.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\bin\Debug\net8.0\LibraryManagement.DataAccess.pdb
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryM.A37D8BEB.Up2Date
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\refint\LibraryManagement.Business.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.pdb
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\ref\LibraryManagement.Business.dll

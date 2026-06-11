@@ -1,0 +1,14 @@
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.GeneratedMSBuildEditorConfig.editorconfig
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.AssemblyInfoInputs.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.AssemblyInfo.cs
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.csproj.CoreCompileInputs.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\bin\Debug\net8.0\LibraryManagement.Entities.exe
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\bin\Debug\net8.0\LibraryManagement.Entities.deps.json
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\bin\Debug\net8.0\LibraryManagement.Entities.runtimeconfig.json
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\bin\Debug\net8.0\LibraryManagement.Entities.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\bin\Debug\net8.0\LibraryManagement.Entities.pdb
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\refint\LibraryManagement.Entities.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.pdb
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.Entities.genruntimeconfig.cache
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\ref\LibraryManagement.Entities.dll
