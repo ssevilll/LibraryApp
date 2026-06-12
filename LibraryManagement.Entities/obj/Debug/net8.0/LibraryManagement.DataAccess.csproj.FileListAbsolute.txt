@@ -12,3 +12,4 @@ D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.DataAccess.pdb
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.DataAccess.genruntimeconfig.cache
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\ref\LibraryManagement.DataAccess.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Entities\obj\Debug\net8.0\LibraryManagement.DataAccess.sourcelink.json

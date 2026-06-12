@@ -32,11 +32,6 @@ namespace LibraryManagement.DataAccess.Configurations
                 .WithMany(l => l.Books)
                 .HasForeignKey(b => b.LibraryId)
                 .OnDelete(DeleteBehavior.Cascade);
-            builder.Property(b => b.Price)
-                .IsRequired()
-                .HasColumnType("decimal(18,2)");
-             builder.Property(b => b.DiscountPercentage)
-                .IsRequired();
              builder.Property(b => b.Rating)
                 .IsRequired()
                 .HasColumnType("decimal(18,2)");

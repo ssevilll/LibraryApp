@@ -14,8 +14,6 @@ namespace LibraryManagement.Entities.Models
         public DateTime PublishedDate { get; set; }
         public string MainImageUrl { get; set; } = null!;
         public int PageCount { get; set; }
-        public decimal Price { get; set; }
-        public int DiscountPercentage { get; set; }
         public decimal Rating { get; set; }
         public bool IsNew { get; set; }
         public bool InStock { get; set; }
