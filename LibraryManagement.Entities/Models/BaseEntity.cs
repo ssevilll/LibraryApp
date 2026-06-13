@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LibraryManagement.Entities.Models
+namespace LibraryManagement.DataAccess.Models
 {
     public class BaseEntity
     {

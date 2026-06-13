@@ -1,0 +1,28 @@
+﻿using LibraryManagement.DataAccess.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibraryManagement.DataAccess.Data
+{
+    public class LibraryManagementDbContext : DbContext
+    {
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Author> Authors { get; set; }
+        public DbSet<Library> Libraries { get; set; }
+        public DbSet<Genre> Genres { get; set; }
+        public DbSet<Image> Images { get; set; }
+        public DbSet<Language> Languages { get; set; }
+        public DbSet<BookGenre> BookGenres { get; set; }
+        public DbSet<BookLanguage> BookLanguages { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            base.OnConfiguring(optionsBuilder);
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(LibraryManagementDbContext).Assembly);
+        }
+    }
+}
