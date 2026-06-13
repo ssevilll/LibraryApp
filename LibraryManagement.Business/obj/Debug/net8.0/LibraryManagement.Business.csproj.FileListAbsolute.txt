@@ -13,3 +13,4 @@ D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\refint\LibraryManagement.Business.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.pdb
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\ref\LibraryManagement.Business.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement.Business\obj\Debug\net8.0\LibraryManagement.Business.sourcelink.json

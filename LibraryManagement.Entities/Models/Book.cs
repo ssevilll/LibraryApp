@@ -1,11 +1,10 @@
-﻿using LibraryManagement.DataAccess.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LibraryManagement.Entities.Models
+namespace LibraryManagement.DataAccess.Models
 {
     public class Book : AuditableEntity
     {
@@ -18,11 +17,10 @@ namespace LibraryManagement.Entities.Models
         public bool IsNew { get; set; }
         public bool InStock { get; set; }
         public Guid AuthorId { get; set; }
-        public Author Author { get; set; } = new Author();
+        public Author Author { get; set; } = null!;
         public List<Image> AdditionalImages { get; set; } = new List<Image>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
         public Guid LibraryId { get; set; }
-        public Library Library { get; set; } = new Library();
-
+        public Library Library { get; set; } = null!;
     }
 }
