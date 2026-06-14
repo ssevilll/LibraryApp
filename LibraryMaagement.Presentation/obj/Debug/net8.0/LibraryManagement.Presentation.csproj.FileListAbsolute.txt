@@ -26,7 +26,6 @@ D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\ne
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.development.json
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\swae.build.ex.cache
-D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\refint\LibraryManagement.Presentation.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.pdb
