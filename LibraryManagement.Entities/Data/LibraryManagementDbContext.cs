@@ -18,6 +18,7 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<Language> Languages { get; set; }
         public DbSet<BookGenre> BookGenres { get; set; }
         public DbSet<BookLanguage> BookLanguages { get; set; }
+        public DbSet<Librarian> Librarians { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
