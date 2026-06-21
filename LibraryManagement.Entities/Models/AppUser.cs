@@ -9,6 +9,7 @@ namespace LibraryManagement.DataAccess.Models
         public DateTime RefreshTokenExpiry { get; set; }
         public decimal Balance { get; set; }
         public decimal Loan { get; set; } = 0;
+        public bool IsSubscribed { get; set; }
 
     }
 }

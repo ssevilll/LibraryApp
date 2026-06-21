@@ -21,6 +21,8 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasMaxLength(300);
             builder.Property(u => u.RefreshTokenExpiry)
                 .HasColumnType("datetime2");
+            builder.Property(u => u.IsSubscribed)
+                .IsRequired();
         }
     }
 }
