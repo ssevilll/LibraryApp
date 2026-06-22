@@ -1,0 +1,82 @@
+﻿using AutoMapper;
+using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.LibrarianDTOs;
+using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.DataAccess.Interface;
+using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace LibraryManagement.API.Controllers
+{
+    public class LibraryController(IRepository<Library> repository,
+        IRepository<Book> bookRepository,
+        IRepository<Librarian> librarianRepository,
+        IMapper mapper) : BaseController
+    {
+        [HttpGet]
+        public async Task<IActionResult> GetAllLibraries()
+        {
+            var libraries = await repository.GetAllAsync();
+            var libraryReturn = mapper.Map<List<LibraryReturnDto>>(libraries);
+            return Ok(libraryReturn);
+        }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetLibraryById(Guid id)
+        {
+            var library = await repository.GetByIdAsync(id);
+            if (library == null)
+            {
+                return NotFound();
+            }
+            var libraryReturn = mapper.Map<LibraryReturnDto>(library);
+            return Ok(libraryReturn);
+        }
+        [HttpPost]
+        public async Task<IActionResult> CreateLibrary(LibraryCreateDto library)
+        {
+            if (library == null)
+            {
+                return BadRequest();
+            }
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            if (await repository.IsExistAsync(l => l.Name == library.Name))
+            {
+                return Conflict($"Library with name '{library.Name}' already exists.");
+            }
+            var libraryEntity = mapper.Map<Library>(library);
+            await repository.AddAsync(libraryEntity);
+
+            return CreatedAtAction(nameof(GetLibraryById), new { id = libraryEntity.Id }, library);
+        }
+        [HttpDelete("{id}")]
+        public IActionResult DeleteLibrary(Guid id)
+        {
+            if (!repository.IsExistAsync(l => l.Id == id).Result)
+            {
+                return NotFound();
+            }
+            repository.Delete(id);
+            return NoContent();
+        }
+        //get books by library id
+        [HttpGet("{id}/books")]
+        public async Task<IActionResult> GetBooksByLibraryId(string libraryName)
+        {
+            var books = await bookRepository.GetAllAsync(b => b.Library.Name == libraryName);
+            var bookReturn = mapper.Map<List<BookReturnDto>>(books);
+            return Ok(bookReturn);
+        }
+        //get librarians by library id
+        [HttpGet("{id}/librarians")]
+        public async Task<IActionResult> GetLibrariansByLibraryId(Guid id)
+        {
+            var librarians = await librarianRepository.GetAllAsync(l => l.LibraryId == id);
+            var librarianReturn = mapper.Map<List<LibrarianReturnDto>>(librarians);
+            return Ok(librarianReturn);
+        }
+    }
+}
