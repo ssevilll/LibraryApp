@@ -13,5 +13,6 @@ namespace LibraryManagement.DataAccess.Models
         public string PhoneNumber { get; set; } = null!;
         public string Email { get; set; } = null!;
         public List<Book> Books { get; set; } = new List<Book>();
+        public List<Librarian> Librarians { get; set; } = new List<Librarian>();
     }
 }

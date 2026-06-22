@@ -3,6 +3,7 @@ using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
+using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
 using LibraryManagement.DataAccess.Models;
 
@@ -31,6 +32,10 @@ namespace LibraryManagement.Business.Profiles
             //Language mappings
             CreateMap<Language, LanguageReturnDto>();
             CreateMap<LanguageCreateDto, Language>();
+
+            //Librarian mappings
+            CreateMap<Librarian, LibrarianReturnDto>();
+
         }
     }
 }
