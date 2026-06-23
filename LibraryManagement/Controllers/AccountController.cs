@@ -94,5 +94,25 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
         }
 
+
+        [HttpGet("confirmemail")]
+        public async Task<IActionResult> ConfirmEmail([FromQuery] string email, [FromQuery] string token)
+        {
+            var user = await userManager.FindByEmailAsync(email);
+            if (user is null)
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
+
+            var decodedToken = WebUtility.UrlDecode(token);
+            var result = await userManager.ConfirmEmailAsync(user, decodedToken);
+
+            if (!result.Succeeded)
+            {
+                var errors = result.Errors.Select(e => e.Description).ToList();
+                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(errors));
+            }
+
+            var responseData = new { Message = "Email confirmed successfully" };
+            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+        }
     }
 }
