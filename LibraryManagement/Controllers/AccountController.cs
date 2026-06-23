@@ -134,5 +134,23 @@ namespace LibraryManagement.API.Controllers
             var responseData = new { Message = "Password reset link has been sent to your email." };
             return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
         }
+
+        [HttpPost("resetpassword")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto resetDto)
+        {
+            var user = await userManager.FindByEmailAsync(resetDto.Email);
+            if (user is null)
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
+
+            var result = await userManager.ResetPasswordAsync(user, resetDto.Token, resetDto.NewPassword);
+            if (!result.Succeeded)
+            {
+                var errors = result.Errors.Select(e => e.Description).ToList();
+                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(errors));
+            }
+
+            var responseData = new { Message = "Password has been reset successfully." };
+            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+        }
     }
 }
