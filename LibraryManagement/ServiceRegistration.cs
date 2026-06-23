@@ -78,8 +78,9 @@ namespace LibraryManagement.API
             services.AddAutoMapper(typeof(MapperProfile).Assembly);
             services.AddScoped<JWTService>();
             services.AddScoped<IFileService, FileService>();
-            //services.AddScoped<EmailService>();
+            services.AddScoped<EmailService>();
             services.AddFluentValidationAutoValidation();
+            //todo: exception handling 
             //services.AddValidatorsFromAssemblyContaining<EventCreateDtoValidator>();
 
 
