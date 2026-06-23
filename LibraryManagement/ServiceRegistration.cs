@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Profiles;
 using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Data;
@@ -76,9 +77,9 @@ namespace LibraryManagement.API
             });
             services.AddAutoMapper(typeof(MapperProfile).Assembly);
             services.AddScoped<JWTService>();
-            //services.AddScoped<IFileService, FileService>();
+            services.AddScoped<IFileService, FileService>();
             //services.AddScoped<EmailService>();
-            //services.AddFluentValidationAutoValidation();
+            services.AddFluentValidationAutoValidation();
             //services.AddValidatorsFromAssemblyContaining<EventCreateDtoValidator>();
 
 

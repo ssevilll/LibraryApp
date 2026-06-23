@@ -1,22 +1,22 @@
+using LibraryManagement.API;
 using LibraryManagement.DataAccess.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+var config = builder.Configuration;
 
-// Add services to the container.
-builder.Services.AddDbContext<LibraryManagementDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddControllers();
+builder.Services.AddServices(config);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+//app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseSwagger();
+app.UseSwaggerUI();
 
-//app.UseSwagger();
-//app.UseSwaggerUI();
+app.UseStaticFiles();
 app.UseAuthorization();
-
 app.MapControllers();
+
+app.Services.GetRequiredService<AutoMapper.IMapper>().ConfigurationProvider.AssertConfigurationIsValid();
 
 app.Run();
