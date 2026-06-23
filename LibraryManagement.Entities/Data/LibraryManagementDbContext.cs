@@ -1,9 +1,11 @@
 ﻿using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.DataAccess.Data
 {
-    public class LibraryManagementDbContext : DbContext
+    public class LibraryManagementDbContext : IdentityDbContext<AppUser>
     {
         public LibraryManagementDbContext(DbContextOptions<LibraryManagementDbContext> options)
             : base(options)
@@ -21,6 +23,7 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<Librarian> Librarians { get; set; }
         public DbSet<AppUser> Users { get; set; }
         public DbSet<Subscriber> Subscribers { get; set; }
+        public DbSet<Borrowing> Borrowings { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -32,5 +35,7 @@ namespace LibraryManagement.DataAccess.Data
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(LibraryManagementDbContext).Assembly);
         }
+
+
     }
 }

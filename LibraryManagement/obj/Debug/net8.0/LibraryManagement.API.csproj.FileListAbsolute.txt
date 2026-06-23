@@ -140,7 +140,6 @@ D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\zh-Hant
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\AutoMapper.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\obj\Debug\net8.0\LibraryManagement.API.MvcApplicationPartsAssemblyInfo.cs
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\FluentValidation.dll
