@@ -141,3 +141,17 @@ D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\AutoMap
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\obj\Debug\net8.0\LibraryManagement.API.MvcApplicationPartsAssemblyInfo.cs
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\FluentValidation.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\FluentValidation.AspNetCore.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\FluentValidation.DependencyInjectionExtensions.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\MailKit.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.OpenApi.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\MimeKit.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
