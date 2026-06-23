@@ -16,8 +16,7 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasColumnType("datetime2");
             builder.Property(b=>b.ReturnedDate)
                 .HasColumnType("datetime2");
-            builder.Property(b => b.IsReturned)
-                .IsRequired();
+            builder.Ignore(b => b.IsReturned);
         }
     }
 }

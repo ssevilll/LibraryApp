@@ -34,10 +34,12 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
@@ -46,6 +48,9 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsSubscribed")
+                        .HasColumnType("bit");
 
                     b.Property<decimal>("Loan")
                         .HasColumnType("decimal(18,2)");
@@ -57,10 +62,12 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("NormalizedEmail")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("NormalizedUserName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("PasswordHash")
                         .HasColumnType("nvarchar(max)");
@@ -85,7 +92,8 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("UserName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
 
@@ -93,7 +101,59 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .IsUnique()
                         .HasFilter("[Email] IS NOT NULL");
 
-                    b.ToTable("Users");
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1",
+                            AccessFailedCount = 0,
+                            Balance = 0m,
+                            ConcurrencyStamp = "0a048390-4aa4-4afd-9adc-7eb885c8162b",
+                            Email = "admin@libraryapp.com",
+                            EmailConfirmed = true,
+                            FullName = "Admin User",
+                            IsSubscribed = false,
+                            Loan = 0m,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@LIBRARYAPP.COM",
+                            NormalizedUserName = "ADMIN@LIBRARYAPP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKDjoy2sqgQUQ11rkTI4Rv5Lg9tlXKgi80Cvh8yibKJj6T4myk8bE2ST/juEZVEzPg==",
+                            PhoneNumberConfirmed = false,
+                            RefreshTokenExpiry = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SecurityStamp = "ADMIN_SECURITY_STAMP",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@libraryapp.com"
+                        },
+                        new
+                        {
+                            Id = "2",
+                            AccessFailedCount = 0,
+                            Balance = 0m,
+                            ConcurrencyStamp = "e1159164-0df9-49ad-a142-e13cbfb20ffc",
+                            Email = "librarian1@libraryapp.com",
+                            EmailConfirmed = true,
+                            FullName = "Librarian User",
+                            IsSubscribed = false,
+                            Loan = 0m,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "LIBRARIAN1@LIBRARYAPP.COM",
+                            NormalizedUserName = "LIBRARIAN1@LIBRARYAPP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP+f563C21waSc/TTE/oUmgJdzsdJEPtdLo18NDb9uy3SLjrdIzP29/B2TCRiEN64g==",
+                            PhoneNumberConfirmed = false,
+                            RefreshTokenExpiry = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SecurityStamp = "LIBRARIAN_SECURITY_STAMP",
+                            TwoFactorEnabled = false,
+                            UserName = "librarian1@libraryapp.com"
+                        });
                 });
 
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Author", b =>
@@ -200,7 +260,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         {
                             Id = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             AuthorId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            CreatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5290),
+                            CreatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1923),
                             Description = "A science fiction novel by Isaac Asimov",
                             InStock = true,
                             IsNew = false,
@@ -210,13 +270,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1951, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.8m,
                             Title = "Foundation",
-                            UpdatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5294)
+                            UpdatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1926)
                         },
                         new
                         {
                             Id = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             AuthorId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            CreatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5307),
+                            CreatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1933),
                             Description = "A fantasy novel by J.K. Rowling",
                             InStock = true,
                             IsNew = false,
@@ -226,13 +286,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1997, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.9m,
                             Title = "Harry Potter and the Sorcerer's Stone",
-                            UpdatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5309)
+                            UpdatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1933)
                         },
                         new
                         {
                             Id = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             AuthorId = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
-                            CreatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5316),
+                            CreatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1940),
                             Description = "A detective novel by Agatha Christie",
                             InStock = true,
                             IsNew = false,
@@ -242,13 +302,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1934, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.7m,
                             Title = "Murder on the Orient Express",
-                            UpdatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5317)
+                            UpdatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1940)
                         },
                         new
                         {
                             Id = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             AuthorId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
-                            CreatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5328),
+                            CreatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1945),
                             Description = "A popular-science book on cosmology by Stephen Hawking",
                             InStock = true,
                             IsNew = false,
@@ -258,13 +318,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.6m,
                             Title = "A Brief History of Time",
-                            UpdatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5329)
+                            UpdatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1945)
                         },
                         new
                         {
                             Id = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             AuthorId = new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"),
-                            CreatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5335),
+                            CreatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1950),
                             Description = "The authorized self-titled biography of Steve Jobs",
                             InStock = true,
                             IsNew = true,
@@ -274,7 +334,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(2011, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.6m,
                             Title = "Steve Jobs",
-                            UpdatedAt = new DateTime(2026, 6, 19, 16, 47, 29, 794, DateTimeKind.Utc).AddTicks(5336)
+                            UpdatedAt = new DateTime(2026, 6, 23, 19, 1, 52, 549, DateTimeKind.Utc).AddTicks(1950)
                         });
                 });
 
@@ -342,32 +402,57 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         {
                             BookId = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("8d61e270-e4e6-4c79-a16c-3b011f6e1f32")
+                            Id = new Guid("e647d51d-15c1-4b99-9c98-c53f8b837801")
                         },
                         new
                         {
                             BookId = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("86bf4a6d-71af-47a4-a117-ca2c222361ca")
+                            Id = new Guid("c13657a0-7523-45e8-9fab-9dabe2edbba1")
                         },
                         new
                         {
                             BookId = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             LanguageId = new Guid("88888888-8888-8888-8888-888888888888"),
-                            Id = new Guid("7efddb20-8091-4d18-9cf1-85e3183bc456")
+                            Id = new Guid("e922cd44-e382-4b87-a5c8-20d56967b7d9")
                         },
                         new
                         {
                             BookId = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("551f3e8c-5eda-4dc3-a1e9-c1366f70748f")
+                            Id = new Guid("2c2f9442-2425-449e-ab28-53cc2e32dac8")
                         },
                         new
                         {
                             BookId = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("c38f163f-ad0f-40cc-a69e-98c0fc1c869d")
+                            Id = new Guid("a73e16d7-8ab0-438b-ad42-d398a6638abf")
                         });
+                });
+
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.Borrowing", b =>
+                {
+                    b.Property<Guid>("BookId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("BorrowedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ReturnedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("BookId", "UserId");
+
+                    b.ToTable("Borrowing");
                 });
 
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Genre", b =>
@@ -441,31 +526,31 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("0f00ae8f-1b66-42c3-be52-9bc890597113"),
+                            Id = new Guid("84ff6b14-23c6-4699-b39d-491cee161cf5"),
                             BookId = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             Url = "/images/foundation_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("ec806209-5bb9-410a-9fbc-18adbb8c9827"),
+                            Id = new Guid("60d175d1-0fa5-46be-a9fb-6d01332bb54a"),
                             BookId = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             Url = "/images/hp1_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("d475aaa4-8076-44c6-8214-20cf4f59359b"),
+                            Id = new Guid("589b3a47-b96f-48f2-8d40-bd68807bfd76"),
                             BookId = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             Url = "/images/orient_express_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("65a3e47b-bea3-4bec-8c46-709cd0c9013a"),
+                            Id = new Guid("07c8f372-c6bb-4546-bb71-d3f9494fb942"),
                             BookId = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             Url = "/images/history_of_time_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("8265eaec-506e-4110-b35f-9ffb38b0e951"),
+                            Id = new Guid("8296aad3-e79e-48cd-a033-2ce8a06eeea1"),
                             BookId = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             Url = "/images/steve_jobs_back.jpg"
                         });
@@ -538,6 +623,9 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
 
+                    b.Property<Guid>("LibraryId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -552,6 +640,8 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LibraryId");
 
                     b.ToTable("Librarians");
                 });
@@ -637,11 +727,177 @@ namespace LibraryManagement.DataAccess.Data.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Subscribers");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1",
+                            Name = "ADMIN",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "2",
+                            Name = "MEMBER",
+                            NormalizedName = "MEMBER"
+                        },
+                        new
+                        {
+                            Id = "3",
+                            Name = "LIBRARIAN",
+                            NormalizedName = "LIBRARIAN"
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "1",
+                            RoleId = "1"
+                        },
+                        new
+                        {
+                            UserId = "2",
+                            RoleId = "3"
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Book", b =>
@@ -719,6 +975,68 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.Navigation("Book");
                 });
 
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.Librarian", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.Library", "Library")
+                        .WithMany("Librarians")
+                        .HasForeignKey("LibraryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Library");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LibraryManagement.DataAccess.Models.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Author", b =>
                 {
                     b.Navigation("Books");
@@ -734,6 +1052,8 @@ namespace LibraryManagement.DataAccess.Data.Migrations
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Library", b =>
                 {
                     b.Navigation("Books");
+
+                    b.Navigation("Librarians");
                 });
 #pragma warning restore 612, 618
         }
