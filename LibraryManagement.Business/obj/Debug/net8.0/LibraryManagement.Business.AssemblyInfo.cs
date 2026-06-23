@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryManagement.Business")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b80e9c6925a21e43d4ddf8650c64a37c92a28a78")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63833bbafd7ded7eeb719a935ebbe382836837d9")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryManagement.Business")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryManagement.Business")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
