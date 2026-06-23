@@ -45,8 +45,7 @@ namespace LibraryManagement.Business.Services
             }
 
             var fullPath = Path.Combine(WebRootPath, fileUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
-            if (File.Exists(fullPath))
-                File.Delete(fullPath);
+            if (File.Exists(fullPath)) File.Delete(fullPath);
         }
 
     }
