@@ -1,4 +1,5 @@
-﻿using LibraryManagement.Business.DTOs.BookDTOs;
+﻿using AutoMapper;
+using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -6,30 +7,16 @@ using Microsoft.AspNetCore.Mvc;
 namespace LibraryManagement.API.Controllers
 {
     public class BooksController(IRepository<Book> repository,
-        IRepository<Genre> genreRepository) : BaseController
+        IRepository<Genre> genreRepository,
+        IMapper mapper) : BaseController
     {
         [HttpGet]
         public async Task<IActionResult> GetBooks()
         {
             var books = await repository.GetAllAsync();
-            //todo: auto mapper
-            var returndto = books.Select(b => new
-            {
-                b.Id,
-                b.Title,
-                b.Description,
-                b.PublishedDate,
-                b.MainImageUrl,
-                b.PageCount,
-                b.Rating,
-                b.IsNew,
-                b.InStock,
-                Author = new { b.Author.Id, b.Author.Name },
-                Genres = b.Genres.Select(g => new { g.Id, g.Name }),
-                AdditionalImages = b.AdditionalImages.Select(i => new { i.Id, i.Url }),
-                Library = new { b.Library.Id, b.Library.Name }
-            });
-            return Ok(new { Message = "List of books", Data = returndto });
+            
+            var bookReturnDtos = mapper.Map<IEnumerable<BookReturnDto>>(books);
+            return Ok(new { Message = "List of books", Data = bookReturnDtos });
         }
 
         [HttpGet("{id}")]
@@ -40,24 +27,9 @@ namespace LibraryManagement.API.Controllers
             {
                 return NotFound(new { Message = "Book not found" });
             }
-            //todo: auto mapper
-            var returndto = new
-            {
-                book.Id,
-                book.Title,
-                book.Description,
-                book.PublishedDate,
-                book.MainImageUrl,
-                book.PageCount,
-                book.Rating,
-                book.IsNew,
-                book.InStock,
-                Author = new { book.Author.Id, book.Author.Name },
-                Genres = book.Genres.Select(g => new { g.Id, g.Name }),
-                AdditionalImages = book.AdditionalImages.Select(i => new { i.Id, i.Url }),
-                Library = new { book.Library.Id, book.Library.Name }
-            };
-            return Ok(new { Message = "Book details", Data = returndto });
+            
+            var bookReturn = mapper.Map<BookReturnDto>(book);
+            return Ok(new { Message = "Book details", Data = bookReturn });
         }
 
         //todo: authorize
@@ -72,20 +44,8 @@ namespace LibraryManagement.API.Controllers
             {
                 return BadRequest(new { Message = "Invalid book data", Errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
             }
-            //todo: auto mapper
-            var newBook = new Book
-            {
-                Title = book.Title,
-                Description = book.Description,
-                PublishedDate = book.PublishedDate,
-                MainImageUrl = book.MainImageUrl,
-                PageCount = book.PageCount,
-                Rating = book.Rating,
-                IsNew = book.IsNew,
-                InStock = book.InStock,
-                AuthorId = book.AuthorId,
-                LibraryId = book.LibraryId
-            };
+
+            var newBook = mapper.Map<Book>(book);
             newBook.Genres = new List<Genre>();
             if (book.GenreIds != null && book.GenreIds.Any())
             {
