@@ -1,9 +1,12 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using LibraryManagement.Business.DTOs.AccountDTOs;
 using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Profiles;
 using LibraryManagement.Business.Services;
+using LibraryManagement.DataAccess.Concretes;
 using LibraryManagement.DataAccess.Data;
+using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -78,10 +81,14 @@ namespace LibraryManagement.API
             services.AddAutoMapper(typeof(MapperProfile).Assembly);
             services.AddScoped<JWTService>();
             services.AddScoped<IFileService, FileService>();
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<EmailService>();
             services.AddFluentValidationAutoValidation();
+            services.AddScoped<BorrowingService>();
             //todo: exception handling 
             //services.AddValidatorsFromAssemblyContaining<EventCreateDtoValidator>();
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssemblyContaining<RegisterDtoValidator>();
 
 
             return services;

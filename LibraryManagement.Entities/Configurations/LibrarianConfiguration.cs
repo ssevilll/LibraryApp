@@ -28,18 +28,7 @@ namespace LibraryManagement.DataAccess.Configurations
                 .IsRequired()
                 .HasDefaultValue(true);
 
-            //todo: Add seed data for Librarian
-            //builder.HasData(
-            //    new Librarian
-            //    {
-            //        Id = Guid.NewGuid(),
-            //        Name = "Librarian 1",
-            //        Email = "librarian@example.com",
-            //        PhoneNumber = "1234567890",
-            //        IsBlocked = false,
-            //        IsActive = true
-            //    }
-            //);
+
         }
     }
 }

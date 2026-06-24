@@ -11,6 +11,7 @@ namespace LibraryManagement.DataAccess.Interface
     {
         Task<IList<T>> GetAllAsync(params string[] include);
         Task<IList<T>> GetAllAsync(Expression<Func<T, bool>> filter);
+        Task<T?> GetByFilterAsync(Expression<Func<T, bool>> filter, params string[] include);
         Task<T?> GetByIdAsync(Guid id);
         Task AddAsync(T entity);
         void Delete(Guid id);

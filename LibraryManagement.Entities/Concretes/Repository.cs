@@ -5,11 +5,16 @@ using System.Linq.Expressions;
 
 namespace LibraryManagement.DataAccess.Concretes
 {
-    public class Repository<T>(
-        LibraryManagementDbContext _context,
-        DbSet<T> table
-        ) : IRepository<T> where T : class
+    public class Repository<T> : IRepository<T> where T : class
     {
+        private readonly LibraryManagementDbContext _context;
+        private readonly DbSet<T> table;
+
+        public Repository(LibraryManagementDbContext context)
+        {
+            _context = context;
+            table = context.Set<T>();
+        }
 
         public async Task AddAsync(T entity)
         {
@@ -56,6 +61,27 @@ namespace LibraryManagement.DataAccess.Concretes
         public async Task<T?> GetByIdAsync(Guid id)
         {
             return await table.FindAsync(id);
+        }
+
+        public async Task<T?> GetByFilterAsync(Expression<Func<T, bool>> filter, params string[] include)
+        {
+            var query = table.AsQueryable();
+            if (include.Length == 0)
+            {
+                return await query.FirstOrDefaultAsync(filter);
+            }
+            if (include.Length != 0)
+            {
+                if (include.Length == 1)
+                {
+                    query = query.Include(include[0]);
+                }
+                else if (include.Length == 2)
+                {
+                    query = query.Include(include[0]).Include(include[1]);
+                }
+            }
+            return await query.FirstOrDefaultAsync(filter);
         }
 
         public void Update(T entity)
