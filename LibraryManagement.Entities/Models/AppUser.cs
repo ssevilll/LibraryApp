@@ -10,6 +10,7 @@ namespace LibraryManagement.DataAccess.Models
         public decimal Balance { get; set; }
         public decimal Loan { get; set; } = 0;
         public bool IsSubscribed { get; set; }
+        public List<RoomReservation> RoomReservations { get; set; } = new List<RoomReservation>();
 
     }
 }

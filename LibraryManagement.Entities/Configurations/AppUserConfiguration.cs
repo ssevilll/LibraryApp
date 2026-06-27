@@ -31,6 +31,11 @@ namespace LibraryManagement.DataAccess.Configurations
             builder.Property(u => u.IsSubscribed)
                 .IsRequired();
 
+            builder.HasMany(u => u.RoomReservations)
+                .WithOne(r => r.User)
+                .HasForeignKey(r => r.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             var hasher = new PasswordHasher<AppUser>();
 
             var admin = new AppUser
