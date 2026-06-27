@@ -14,5 +14,6 @@ namespace LibraryManagement.DataAccess.Models
         public string Email { get; set; } = null!;
         public List<Book> Books { get; set; } = new List<Book>();
         public List<Librarian> Librarians { get; set; } = new List<Librarian>();
+        public List<StudyRoom> StudyRooms { get; set; } = new List<StudyRoom>();
     }
 }
