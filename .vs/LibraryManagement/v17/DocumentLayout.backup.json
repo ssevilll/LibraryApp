@@ -7,12 +7,28 @@
       "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\roomreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\roomreservationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\roomreservationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\studyroomconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\studyroomconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\studyroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\studyroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\libraryconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\libraryconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\library.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -33,10 +49,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\authordtos\\authorcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\authordtos\\authorcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\concretes\\repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -115,10 +127,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\borrowingconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\borrowingconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\identityuserroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -232,7 +240,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 116,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -241,12 +249,25 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "RoomReservationConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\RoomReservationConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\RoomReservationConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\RoomReservationConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\RoomReservationConfiguration.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAowCEAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-27T09:34:58.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "StudyRoomConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs*",
-              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs*",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAqwBgAAAAoAAAAAAAAAA==",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\StudyRoomConfiguration.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAqwBQAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-27T09:31:23.022Z",
               "EditorCaption": ""
@@ -259,39 +280,66 @@
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\RoomReservation.cs",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\RoomReservation.cs*",
               "RelativeToolTip": "LibraryManagement.Entities\\Models\\RoomReservation.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAtAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-27T09:29:31.86Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "StudyRoom.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\StudyRoom.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\StudyRoom.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\StudyRoom.cs*",
-              "RelativeToolTip": "LibraryManagement.Entities\\Models\\StudyRoom.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\StudyRoom.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Models\\StudyRoom.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-27T09:27:05.238Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 4,
               "Title": "AppUser.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\AppUser.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\AppUser.cs",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\AppUser.cs",
               "RelativeToolTip": "LibraryManagement.Entities\\Models\\AppUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-18T14:35:27.472Z"
+              "WhenOpened": "2026-06-18T14:35:27.472Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 3,
+              "Title": "AppUserConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T14:38:47.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LibraryConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\LibraryConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\LibraryConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\LibraryConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\LibraryConfiguration.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwB4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-27T09:37:12.874Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "launchSettings.json",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "LibraryManagement\\Properties\\launchSettings.json",
@@ -303,7 +351,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Program.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Program.cs",
@@ -315,20 +363,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "Library.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Library.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Library.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Library.cs*",
-              "RelativeToolTip": "LibraryManagement.Entities\\Models\\Library.cs*",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Library.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Models\\Library.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-22T17:16:56.737Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-22T17:16:56.737Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "AuthorUpdateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorUpdateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorUpdateDto.cs",
@@ -340,7 +387,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "AuthorsController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AuthorsController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AuthorsController.cs",
@@ -348,12 +395,11 @@
               "RelativeToolTip": "LibraryManagement\\Controllers\\AuthorsController.cs",
               "ViewState": "AgIAAE0AAAAAAAAAAAAAwF8AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-16T12:31:10.76Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-16T12:31:10.76Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "IRepository.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Interface\\IRepository.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Interface\\IRepository.cs",
@@ -365,7 +411,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "AuthorCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorCreateDto.cs",
@@ -377,7 +423,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "ServiceRegistration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\ServiceRegistration.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\ServiceRegistration.cs",
@@ -389,7 +435,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "Repository.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Concretes\\Repository.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Concretes\\Repository.cs",
@@ -401,7 +447,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "LibraryManagement.API.csproj",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\LibraryManagement.API.csproj",
               "RelativeDocumentMoniker": "LibraryManagement\\LibraryManagement.API.csproj",
@@ -413,7 +459,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AccountController.cs",
@@ -425,7 +471,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "dbo.Borrowings.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryManagementDb/True/SqlTable/dbo.Borrowings.sql",
               "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryManagementDb/True/SqlTable/dbo.Borrowings.sql",
@@ -434,7 +480,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "BorrowingService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\BorrowingService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\BorrowingService.cs",
@@ -446,7 +492,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "dbo.AspNetUsers.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryManagementDb/True/SqlTable/dbo.AspNetUsers.sql",
               "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryManagementDb/True/SqlTable/dbo.AspNetUsers.sql",
@@ -455,7 +501,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "RegisterDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AccountDTOs\\RegisterDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AccountDTOs\\RegisterDto.cs",
@@ -467,7 +513,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "MapperProfile.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
@@ -479,7 +525,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "LibraryController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\LibraryController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\LibraryController.cs",
@@ -491,7 +537,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "BooksController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BooksController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\BooksController.cs",
@@ -503,7 +549,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "Borrowing.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Borrowing.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Borrowing.cs",
@@ -515,7 +561,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "Book.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Book.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Book.cs",
@@ -527,7 +573,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "BookBorrowDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookBorrowDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookBorrowDto.cs",
@@ -539,7 +585,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "LibrarianConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\LibrarianConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\LibrarianConfiguration.cs",
@@ -551,19 +597,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "AppUserConfiguration.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAgwC4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-18T14:38:47.885Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "BorrowingConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\BorrowingConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\BorrowingConfiguration.cs",
@@ -575,7 +609,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AccountDTOs\\LoginDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AccountDTOs\\LoginDto.cs",
@@ -587,7 +621,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "ResetPasswordDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AccountDTOs\\ResetPasswordDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AccountDTOs\\ResetPasswordDto.cs",
@@ -599,7 +633,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 32,
               "Title": "IdentityUserRoleConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
@@ -611,7 +645,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 33,
               "Title": "IdentityRoleConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
@@ -623,7 +657,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 36,
               "Title": "IFileService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Interfaces\\IFileService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Interfaces\\IFileService.cs",
@@ -635,7 +669,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 35,
               "Title": "FileService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\FileService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\FileService.cs",
@@ -647,7 +681,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 34,
               "Title": "EmailService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\EmailService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\EmailService.cs",
@@ -659,7 +693,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 37,
               "Title": "JWTService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\JWTService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\JWTService.cs",
@@ -671,7 +705,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 38,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\appsettings.Development.json",
               "RelativeDocumentMoniker": "LibraryManagement\\appsettings.Development.json",
@@ -683,7 +717,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 39,
               "Title": "LibrarianReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
@@ -695,7 +729,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 41,
               "Title": "Librarian.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Librarian.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Librarian.cs",
@@ -707,7 +741,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 42,
               "Title": "BookReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookReturnDto.cs",
@@ -719,7 +753,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 40,
               "Title": "LibraryReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryReturnDto.cs",
@@ -731,7 +765,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 43,
               "Title": "BookLanguageConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\BookLanguageConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\BookLanguageConfiguration.cs",
@@ -743,7 +777,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 45,
               "Title": "SubscriberConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\SubscriberConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\SubscriberConfiguration.cs",
@@ -755,7 +789,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 44,
               "Title": "Subscriber.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Subscriber.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Subscriber.cs",
@@ -767,7 +801,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 46,
               "Title": "LibraryManagement.DataAccess.csproj",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj",
@@ -779,7 +813,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 47,
               "Title": "ResponseModelHelper.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Helpers\\ResponseModelHelper.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Helpers\\ResponseModelHelper.cs",
@@ -791,7 +825,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 48,
               "Title": "ResponseModel.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Response\\ResponseModel.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Response\\ResponseModel.cs",
@@ -803,7 +837,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 49,
               "Title": "LanguageReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LanguageDTOs\\LanguageReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LanguageDTOs\\LanguageReturnDto.cs",
@@ -815,7 +849,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 50,
               "Title": "LanguageCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LanguageDTOs\\LanguageCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LanguageDTOs\\LanguageCreateDto.cs",
@@ -827,7 +861,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 51,
               "Title": "GenreReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreReturnDto.cs",
@@ -839,7 +873,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 52,
               "Title": "GenreCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreCreateDto.cs",
@@ -851,7 +885,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 53,
               "Title": "LibraryCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryCreateDto.cs",
@@ -863,7 +897,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 55,
               "Title": "AuthorReturnDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorReturnDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorReturnDto.cs",
@@ -875,7 +909,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 56,
               "Title": "Gallery.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Gallery.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Gallery.cs",
@@ -887,7 +921,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 57,
               "Title": "BaseController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BaseController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\BaseController.cs",
@@ -899,7 +933,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 54,
               "Title": "BookCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",

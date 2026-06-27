@@ -18,7 +18,7 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasDefaultValue(true);
             builder.Property(sr => sr.LibraryId)
                 .IsRequired();
-            builder.HasOne<Library>()
+            builder.HasOne(sr => sr.Library)
                 .WithMany(l => l.StudyRooms)
                 .HasForeignKey(sr => sr.LibraryId)
                 .OnDelete(DeleteBehavior.Cascade);

@@ -9,5 +9,7 @@
         public TimeSpan EndTime { get; set; }
         //todo: extract status to enum
         public string Status { get; set; } = "Pending"; // e.g., Pending, Confirmed, Cancelled
+        public StudyRoom StudyRoom { get; set; } = null!;
+        public AppUser User { get; set; } = null!;
     }
 }

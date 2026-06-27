@@ -26,6 +26,11 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasForeignKey(b => b.LibraryId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(l => l.StudyRooms)
+                .WithOne(sr => sr.Library)
+                .HasForeignKey(sr => sr.LibraryId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasData(
                 new Library { Id = Guid.Parse("10101010-1010-1010-1010-101010101010"), Name = "Central Library", Location = "Downtown", PhoneNumber = "555-0101", Email = "central@library.com" },
                 new Library { Id = Guid.Parse("20202020-2020-2020-2020-202020202020"), Name = "North Branch", Location = "Northside", PhoneNumber = "555-0202", Email = "north@library.com" },
