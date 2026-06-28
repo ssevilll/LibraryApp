@@ -114,10 +114,10 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "1",
+                            Id = "11111111-1111-1111-1111-111111111111",
                             AccessFailedCount = 0,
                             Balance = 0m,
-                            ConcurrencyStamp = "f6a9a8aa-d9f8-4a20-a951-06c465265443",
+                            ConcurrencyStamp = "f6cb3a34-445e-4811-b963-c7f7fc7cd53d",
                             Email = "admin@libraryapp.com",
                             EmailConfirmed = true,
                             FullName = "Admin User",
@@ -126,7 +126,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LIBRARYAPP.COM",
                             NormalizedUserName = "ADMIN@LIBRARYAPP.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAENGGLuFlGYbnUKzS5yS8oeY5Lj8xXIPkWQAj2VyuRBkZPDAa8qkFrvNiclS8RdeEsg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGL6L5FZEA4jWMxjQvgYn028ZgVIA6iPAlMNy+d0scnaVLjK2FFnZiGIcLGzR0dyqw==",
                             PhoneNumberConfirmed = false,
                             RefreshTokenExpiry = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SecurityStamp = "ADMIN_SECURITY_STAMP",
@@ -135,10 +135,10 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         },
                         new
                         {
-                            Id = "2",
+                            Id = "22222222-2222-2222-2222-222222222222",
                             AccessFailedCount = 0,
                             Balance = 0m,
-                            ConcurrencyStamp = "7fd347d9-4f0e-40bb-88b8-94c9d6a85944",
+                            ConcurrencyStamp = "129e2dba-e387-4c19-9aec-05b81b73a54d",
                             Email = "librarian1@libraryapp.com",
                             EmailConfirmed = true,
                             FullName = "Librarian User",
@@ -147,7 +147,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "LIBRARIAN1@LIBRARYAPP.COM",
                             NormalizedUserName = "LIBRARIAN1@LIBRARYAPP.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDaBXt1BukZuxb48AWO649KTgJ1he7/tM+sFfWf65c9lRGW++CLFN9ZBJdUr+Lduog==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEF6MGusjSCkA0393qe+5JZSzxoAIGIKmofhuxlk4Z8vxrjcPneMWlwikgQA1SApRA==",
                             PhoneNumberConfirmed = false,
                             RefreshTokenExpiry = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SecurityStamp = "LIBRARIAN_SECURITY_STAMP",
@@ -260,7 +260,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         {
                             Id = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             AuthorId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            CreatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6638),
+                            CreatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8597),
                             Description = "A science fiction novel by Isaac Asimov",
                             InStock = true,
                             IsNew = false,
@@ -270,13 +270,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1951, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.8m,
                             Title = "Foundation",
-                            UpdatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6642)
+                            UpdatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8609)
                         },
                         new
                         {
                             Id = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             AuthorId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            CreatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6651),
+                            CreatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8621),
                             Description = "A fantasy novel by J.K. Rowling",
                             InStock = true,
                             IsNew = false,
@@ -286,13 +286,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1997, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.9m,
                             Title = "Harry Potter and the Sorcerer's Stone",
-                            UpdatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6652)
+                            UpdatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8622)
                         },
                         new
                         {
                             Id = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             AuthorId = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
-                            CreatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6658),
+                            CreatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8631),
                             Description = "A detective novel by Agatha Christie",
                             InStock = true,
                             IsNew = false,
@@ -302,13 +302,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1934, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.7m,
                             Title = "Murder on the Orient Express",
-                            UpdatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6659)
+                            UpdatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8632)
                         },
                         new
                         {
                             Id = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             AuthorId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
-                            CreatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6666),
+                            CreatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8641),
                             Description = "A popular-science book on cosmology by Stephen Hawking",
                             InStock = true,
                             IsNew = false,
@@ -318,13 +318,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.6m,
                             Title = "A Brief History of Time",
-                            UpdatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6667)
+                            UpdatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8642)
                         },
                         new
                         {
                             Id = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             AuthorId = new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"),
-                            CreatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6717),
+                            CreatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8650),
                             Description = "The authorized self-titled biography of Steve Jobs",
                             InStock = true,
                             IsNew = true,
@@ -334,7 +334,7 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             PublishedDate = new DateTime(2011, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4.6m,
                             Title = "Steve Jobs",
-                            UpdatedAt = new DateTime(2026, 6, 24, 15, 59, 27, 206, DateTimeKind.Utc).AddTicks(6718)
+                            UpdatedAt = new DateTime(2026, 6, 28, 19, 3, 45, 849, DateTimeKind.Utc).AddTicks(8650)
                         });
                 });
 
@@ -402,31 +402,31 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         {
                             BookId = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("c97a994a-0637-43d0-a1b5-01894301c5e4")
+                            Id = new Guid("425bcc1a-23a0-4f28-95be-ca64c0cde596")
                         },
                         new
                         {
                             BookId = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("8999028b-ed4e-479b-b1a5-d5902df9d365")
+                            Id = new Guid("29b79354-1911-4863-ae86-41cb684e4722")
                         },
                         new
                         {
                             BookId = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             LanguageId = new Guid("88888888-8888-8888-8888-888888888888"),
-                            Id = new Guid("6410416b-d13e-4ee9-ae3a-3950b126e135")
+                            Id = new Guid("e847ab81-a727-45d3-8725-42f8d09a1902")
                         },
                         new
                         {
                             BookId = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("49daebf5-aa71-4520-bf58-e1e02c60dcab")
+                            Id = new Guid("e7981de5-29cb-48a1-ad12-cf0dded53a9e")
                         },
                         new
                         {
                             BookId = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             LanguageId = new Guid("66666666-6666-6666-6666-666666666666"),
-                            Id = new Guid("c48647a7-2d37-44df-98f1-e06de8c519e1")
+                            Id = new Guid("3cd38dce-03d0-4553-a0f0-1ee3899f004c")
                         });
                 });
 
@@ -435,8 +435,8 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.Property<Guid>("BookId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("BorrowedDate")
                         .HasColumnType("datetime2");
@@ -526,31 +526,31 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("2f3ad22e-571a-43ca-b12d-8c895bbcf554"),
+                            Id = new Guid("a1a742de-9382-4fe1-8341-5d4ce0a70942"),
                             BookId = new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"),
                             Url = "/images/foundation_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("323679a2-58bd-46e5-9e67-b81ecf6062dc"),
+                            Id = new Guid("61de869a-9da7-4e87-81e0-fcde2f75c523"),
                             BookId = new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"),
                             Url = "/images/hp1_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("eee62a3f-8fe9-41de-93b3-a2c6d52e0b7b"),
+                            Id = new Guid("a80a1f57-d495-4380-81bd-3ed6276d7122"),
                             BookId = new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"),
                             Url = "/images/orient_express_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("8e3b643f-b4ce-46b8-9dbd-532c14ae94c8"),
+                            Id = new Guid("80418cf3-cc77-42e5-aeb0-73f5b77e047d"),
                             BookId = new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"),
                             Url = "/images/history_of_time_back.jpg"
                         },
                         new
                         {
-                            Id = new Guid("d59ca293-06ed-4d85-a679-801cdcec05dd"),
+                            Id = new Guid("7be999ac-e46a-4e98-8d79-19a2e8e645d6"),
                             BookId = new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"),
                             Url = "/images/steve_jobs_back.jpg"
                         });
@@ -717,6 +717,77 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                             Name = "West Branch",
                             PhoneNumber = "555-0505"
                         });
+                });
+
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.RoomReservation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<DateTime>("ReservationDate")
+                        .HasColumnType("date");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("StudyRoomId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudyRoomId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RoomReservation");
+                });
+
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.StudyRoom", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsAvailable")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<Guid>("LibraryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LibraryId");
+
+                    b.ToTable("StudyRoom");
                 });
 
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Subscriber", b =>
@@ -986,6 +1057,36 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.Navigation("Library");
                 });
 
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.RoomReservation", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.StudyRoom", "StudyRoom")
+                        .WithMany("RoomReservations")
+                        .HasForeignKey("StudyRoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LibraryManagement.DataAccess.Models.AppUser", "User")
+                        .WithMany("RoomReservations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StudyRoom");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.StudyRoom", b =>
+                {
+                    b.HasOne("LibraryManagement.DataAccess.Models.Library", "Library")
+                        .WithMany("StudyRooms")
+                        .HasForeignKey("LibraryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Library");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -1037,6 +1138,11 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.AppUser", b =>
+                {
+                    b.Navigation("RoomReservations");
+                });
+
             modelBuilder.Entity("LibraryManagement.DataAccess.Models.Author", b =>
                 {
                     b.Navigation("Books");
@@ -1054,6 +1160,13 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                     b.Navigation("Books");
 
                     b.Navigation("Librarians");
+
+                    b.Navigation("StudyRooms");
+                });
+
+            modelBuilder.Entity("LibraryManagement.DataAccess.Models.StudyRoom", b =>
+                {
+                    b.Navigation("RoomReservations");
                 });
 #pragma warning restore 612, 618
         }

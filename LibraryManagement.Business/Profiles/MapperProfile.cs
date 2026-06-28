@@ -37,7 +37,8 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<LibraryCreateDto, Library>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Books, opt => opt.Ignore())
-                .ForMember(dest => dest.Librarians, opt => opt.Ignore());
+                .ForMember(dest => dest.Librarians, opt => opt.Ignore())
+                .ForMember(dest => dest.StudyRooms, opt => opt.Ignore());
 
             //Genre mappings
             CreateMap<Genre, GenreReturnDto>();
@@ -74,7 +75,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Loan, o => o.Ignore())
                 .ForMember(d => d.IsSubscribed, o => o.Ignore())
                 .ForMember(d => d.RefreshToken, o => o.Ignore())
-                .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore());
+                .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore())
+                .ForMember(d => d.RoomReservations, o => o.Ignore());
         }
     }
 }

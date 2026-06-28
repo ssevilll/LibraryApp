@@ -5,7 +5,7 @@ namespace LibraryManagement.DataAccess.Models
     public class Borrowing : BaseEntity
     {
         public Guid BookId { get; set; }
-        public Guid UserId { get; set; }
+        public string UserId { get; set; } = null!;
         public DateTime BorrowedDate { get; set; }
         public DateTime? DueDate { get; set; }
         public DateTime? ReturnedDate { get; set; }

@@ -136,7 +136,7 @@
     "Parameters": [
       {
         "Name": "author",
-        "Type": "LibraryManagement.DataAccess.Models.Author",
+        "Type": "LibraryManagement.Business.DTOs.AuthorDTOs.AuthorCreateDto",
         "IsRequired": true
       }
     ],
@@ -173,7 +173,7 @@
       },
       {
         "Name": "author",
-        "Type": "LibraryManagement.DataAccess.Models.Author",
+        "Type": "LibraryManagement.Business.DTOs.AuthorDTOs.AuthorUpdateDto",
         "IsRequired": true
       }
     ],

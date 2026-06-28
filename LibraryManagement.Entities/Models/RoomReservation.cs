@@ -3,7 +3,7 @@
     public class RoomReservation : AuditableEntity
     {
         public Guid StudyRoomId { get; set; }
-        public Guid UserId { get; set; }
+        public string UserId { get; set; } = null!;
         public DateTime ReservationDate { get; set; }
         public TimeSpan StartTime { get; set; }
         public TimeSpan EndTime { get; set; }
