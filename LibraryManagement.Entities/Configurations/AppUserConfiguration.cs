@@ -9,6 +9,7 @@ namespace LibraryManagement.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<AppUser> builder)
         {
+            builder.HasKey(u=> u.Id);
             builder.Property(u => u.FullName)
                 .IsRequired()
                 .HasMaxLength(100);
@@ -40,7 +41,7 @@ namespace LibraryManagement.DataAccess.Configurations
 
             var admin = new AppUser
             {
-                Id = "1",
+                Id = "11111111-1111-1111-1111-111111111111",
                 UserName = "admin@libraryapp.com",
                 NormalizedUserName = "ADMIN@LIBRARYAPP.COM",
                 Email = "admin@libraryapp.com",
@@ -54,7 +55,7 @@ namespace LibraryManagement.DataAccess.Configurations
 
             var librarian = new AppUser
             {
-                Id = "2",
+                Id = "22222222-2222-2222-2222-222222222222",
                 UserName = "librarian1@libraryapp.com",
                 NormalizedUserName = "LIBRARIAN1@LIBRARYAPP.COM",
                 Email = "librarian1@libraryapp.com",

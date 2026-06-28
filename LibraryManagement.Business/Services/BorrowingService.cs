@@ -27,7 +27,7 @@ namespace LibraryManagement.Business.Services
             {
                 throw new Exception("Book is not available for borrowing.");
             }
-            if (await borrowingRepository.IsExistAsync(b => b.BookId == book.Id && b.UserId == Guid.Parse(user.Id) && b.ReturnedDate == null))
+            if (await borrowingRepository.IsExistAsync(b => b.BookId == book.Id && b.UserId ==user.Id && b.ReturnedDate == null))
             {
                 throw new Exception("User has already borrowed this book and has not returned it yet.");
             }
@@ -41,7 +41,7 @@ namespace LibraryManagement.Business.Services
             }
             await borrowingRepository.AddAsync(new Borrowing
             {
-                UserId = Guid.Parse(user.Id),
+                UserId = user.Id,
                 BookId = book.Id,
                 BorrowedDate = DateTime.UtcNow,
                 DueDate = DateTime.UtcNow.AddDays(5) // a 5-day borrowing period
@@ -65,7 +65,7 @@ namespace LibraryManagement.Business.Services
             {
                 throw new Exception("Book not found.");
             }
-            var borrowing = await borrowingRepository.GetByFilterAsync(b => b.BookId == book.Id && b.UserId == Guid.Parse(user.Id) && b.ReturnedDate==null);
+            var borrowing = await borrowingRepository.GetByFilterAsync(b => b.BookId == book.Id && b.UserId == user.Id && b.ReturnedDate==null);
             if (borrowing == null)
             {
                 throw new Exception("No borrowing record found for this user and book.");
