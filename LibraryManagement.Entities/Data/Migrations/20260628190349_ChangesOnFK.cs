@@ -48,6 +48,17 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("eee62a3f-8fe9-41de-93b3-a2c6d52e0b7b"));
 
+            // Drop FK first
+            migrationBuilder.DropForeignKey(
+                name: "FK_Borrowings_AspNetUsers_UserId",
+                table: "Borrowings");
+
+            // Drop composite PK
+            migrationBuilder.DropPrimaryKey(
+                name: "PK_Borrowings",
+                table: "Borrowings");
+
+            // Change UserId type
             migrationBuilder.AlterColumn<string>(
                 name: "UserId",
                 table: "Borrowings",
@@ -55,6 +66,21 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                 nullable: false,
                 oldClrType: typeof(Guid),
                 oldType: "uniqueidentifier");
+
+            // Recreate composite PK
+            migrationBuilder.AddPrimaryKey(
+                name: "PK_Borrowings",
+                table: "Borrowings",
+                columns: new[] { "UserId", "BookId" });
+
+            // Recreate FK
+            migrationBuilder.AddForeignKey(
+                name: "FK_Borrowings_AspNetUsers_UserId",
+                table: "Borrowings",
+                column: "UserId",
+                principalTable: "AspNetUsers",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.CreateTable(
                 name: "StudyRoom",
@@ -259,6 +285,17 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                 keyColumn: "Id",
                 keyValue: new Guid("a80a1f57-d495-4380-81bd-3ed6276d7122"));
 
+            // Drop FK
+            migrationBuilder.DropForeignKey(
+                name: "FK_Borrowings_AspNetUsers_UserId",
+                table: "Borrowings");
+
+            // Drop composite PK
+            migrationBuilder.DropPrimaryKey(
+                name: "PK_Borrowings",
+                table: "Borrowings");
+
+            // Change back to Guid
             migrationBuilder.AlterColumn<Guid>(
                 name: "UserId",
                 table: "Borrowings",
@@ -266,6 +303,21 @@ namespace LibraryManagement.DataAccess.Data.Migrations
                 nullable: false,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(450)");
+
+            // Restore composite PK
+            migrationBuilder.AddPrimaryKey(
+                name: "PK_Borrowings",
+                table: "Borrowings",
+                columns: new[] { "UserId", "BookId" });
+
+            // Restore FK
+            migrationBuilder.AddForeignKey(
+                name: "FK_Borrowings_AspNetUsers_UserId",
+                table: "Borrowings",
+                column: "UserId",
+                principalTable: "AspNetUsers",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.InsertData(
                 table: "AspNetUsers",

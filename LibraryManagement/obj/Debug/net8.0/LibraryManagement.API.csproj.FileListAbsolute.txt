@@ -165,4 +165,3 @@ D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microso
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryManagement\bin\Debug\net8.0\Scalar.AspNetCore.dll
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

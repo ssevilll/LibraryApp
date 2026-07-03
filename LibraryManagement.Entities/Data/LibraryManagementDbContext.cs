@@ -24,6 +24,9 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<AppUser> Users { get; set; }
         public DbSet<Subscriber> Subscribers { get; set; }
         public DbSet<Borrowing> Borrowings { get; set; }
+        public DbSet<Announcement> Announcements { get; set; }
+        public DbSet<RoomReservation> RoomReservations { get; set; }
+        public DbSet<StudyRoom> StudyRooms { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
