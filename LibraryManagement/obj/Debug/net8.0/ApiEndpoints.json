@@ -590,6 +590,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "GetStudyRoomsByLibraryId",
+    "RelativePath": "api/Library/{id}/studyrooms",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.RoomController",
     "Method": "GetAllRooms",
     "RelativePath": "api/Room",
