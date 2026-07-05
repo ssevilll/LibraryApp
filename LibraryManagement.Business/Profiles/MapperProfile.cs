@@ -73,15 +73,26 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
 
             //Librarian mappings
+            CreateMap<LibrarianCreateDto, Librarian>()
+                .ForMember(d => d.UserId, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore())
+                .ForMember(d => d.IsActive, o => o.Ignore())
+                .ForMember(d => d.IsBlocked, o => o.Ignore())
+                .ForMember(d => d.Library, o => o.Ignore())
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.UpdatedAt, o => o.Ignore());
+            CreateMap<LibrarianUpdateDto, Librarian>()
+                .ForMember(d => d.UserId, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore())
+                .ForMember(d => d.Library, o => o.Ignore())
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.UpdatedAt, o => o.Ignore());
             CreateMap<Librarian, LibrarianReturnDto>()
-                .ForMember(d => d.FullName,
-                    o => o.MapFrom(s => s.User.FullName))
-                .ForMember(d => d.Email,
-                    o => o.MapFrom(s => s.User.Email))
-                .ForMember(d => d.PhoneNumber,
-                    o => o.MapFrom(s => s.User.PhoneNumber))
-                .ForMember(d => d.LibraryName,
-                    o => o.MapFrom(s => s.Library.Name));
+                .ForMember(dest => dest.FullName,opt => opt.MapFrom(src => src.User.FullName))
+                .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.User.Email))
+                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name));
 
             //User mappings
             CreateMap<RegisterDto, AppUser>()

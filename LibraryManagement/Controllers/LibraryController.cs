@@ -24,7 +24,11 @@ namespace LibraryManagement.API.Controllers
                         .ThenInclude(b => b.Genres)
                     .Include(l => l.Books)
                         .ThenInclude(b => b.AdditionalImages)
+                        .Include(l => l.Books)
+                        .ThenInclude(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language)
                     .Include(l => l.Librarians)
+                        .ThenInclude(lb => lb.User)
                     .Include(l => l.StudyRooms));
 
             var libraryReturn = mapper.Map<List<LibraryReturnDto>>(libraries);
@@ -35,14 +39,17 @@ namespace LibraryManagement.API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetLibraryById(Guid id)
         {
-            var library = await repository.GetByFilterAsync(
-                l => l.Id == id,
+            var library = await repository.GetAllAsync(
                 q => q
                     .Include(l => l.Books)
                         .ThenInclude(b => b.Genres)
                     .Include(l => l.Books)
                         .ThenInclude(b => b.AdditionalImages)
+                    .Include(l => l.Books)
+                        .ThenInclude(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language)
                     .Include(l => l.Librarians)
+                        .ThenInclude(lb => lb.User)
                     .Include(l => l.StudyRooms));
 
             if (library == null)
@@ -89,7 +96,9 @@ namespace LibraryManagement.API.Controllers
                 q => q
                     .Where(b => b.LibraryId == id)
                     .Include(b => b.Genres)
-                    .Include(b => b.AdditionalImages));
+                    .Include(b => b.AdditionalImages)
+                    .Include(b => b.BookLanguages)
+                    .ThenInclude(bl => bl.Language));
 
             var result = mapper.Map<List<BookReturnDto>>(books);
 
@@ -99,8 +108,16 @@ namespace LibraryManagement.API.Controllers
         [HttpGet("{id}/librarians")]
         public async Task<IActionResult> GetLibrariansByLibraryId(Guid id)
         {
-            var librarians = await librarianRepository.GetAllAsync(l => l.LibraryId == id);
+            var librarians = await librarianRepository.GetAllAsync(
+                q => q
+                    .Where(l => l.LibraryId == id)
+                    .Include(l => l.User)
+            );
             var librarianReturn = mapper.Map<List<LibrarianReturnDto>>(librarians);
+            foreach (var librarian in librarianReturn)
+            {
+                librarian.LibraryName = (await repository.GetByIdAsync(id)).Name;
+            }
             return Ok(librarianReturn);
         }
     }

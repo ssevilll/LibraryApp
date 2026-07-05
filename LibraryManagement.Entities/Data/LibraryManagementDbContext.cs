@@ -27,6 +27,7 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<Announcement> Announcements { get; set; }
         public DbSet<RoomReservation> RoomReservations { get; set; }
         public DbSet<StudyRoom> StudyRooms { get; set; }
+        public DbSet<Gallery> Galleries { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

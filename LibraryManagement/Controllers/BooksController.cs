@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
-    //todo: add languages thing
     public class BooksController(IRepository<Book> repository,
         IRepository<Genre> genreRepository,
         IRepository<Language> languageRepository,

@@ -1,11 +1,140 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using LibraryManagement.Business.DTOs.LibrarianDTOs;
+using LibraryManagement.DataAccess.Interface;
+using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class LibrarianController : ControllerBase
+    public class LibrarianController(
+        IRepository<Librarian> librarianRepository,
+        UserManager<AppUser> userManager,
+        IMapper mapper) : BaseController
     {
+        [HttpGet]
+        public async Task<IActionResult> GetLibrarians()
+        {
+            var librarians = await librarianRepository.GetAllAsync(query =>
+                query.Include(x => x.User)
+                     .Include(x => x.Library));
+
+            var dtos = mapper.Map<List<LibrarianReturnDto>>(librarians);
+
+            return Ok(dtos);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetLibrarianById(Guid id)
+        {
+            var librarian = await librarianRepository.GetByFilterAsync(
+                x => x.Id == id,
+                query => query.Include(x => x.User)
+                              .Include(x => x.Library));
+
+            if (librarian == null)
+                return NotFound();
+
+            return Ok(mapper.Map<LibrarianReturnDto>(librarian));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateLibrarian([FromBody] LibrarianCreateDto dto)
+        {
+            if (await userManager.FindByEmailAsync(dto.Email) != null)
+            {
+                return BadRequest("A user with this email already exists.");
+            }
+
+            var user = new AppUser
+            {
+                FullName = dto.FullName,
+                Email = dto.Email,
+                UserName = dto.Email,
+                EmailConfirmed = true
+            };
+
+            var result = await userManager.CreateAsync(user, dto.Password);
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors.Select(x => x.Description));
+            }
+
+            await userManager.AddToRoleAsync(user, "Librarian");
+
+            var librarian = new Librarian
+            {
+                UserId = user.Id,
+                Salary = dto.Salary,
+                LibraryId = dto.LibraryId,
+                IsActive = true,
+                IsBlocked = false
+            };
+
+            await librarianRepository.AddAsync(librarian);
+            await librarianRepository.SaveChangesAsync();
+
+            librarian = await librarianRepository.GetByFilterAsync(
+                x => x.Id == librarian.Id,
+                query => query.Include(x => x.User)
+                              .Include(x => x.Library));
+
+            return CreatedAtAction(
+                nameof(GetLibrarianById),
+                new { id = librarian!.Id },
+                mapper.Map<LibrarianReturnDto>(librarian));
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateLibrarian(Guid id, [FromBody] LibrarianUpdateDto dto)
+        {
+            var librarian = await librarianRepository.GetByFilterAsync(
+                x => x.Id == id,
+                query => query.Include(x => x.User));
+
+            if (librarian == null)
+                return NotFound();
+
+            librarian.Salary = dto.Salary;
+            librarian.LibraryId = dto.LibraryId;
+            librarian.IsActive = dto.IsActive;
+            librarian.IsBlocked = dto.IsBlocked;
+
+            librarian.User.FullName = dto.FullName;
+            librarian.User.Email = dto.Email;
+            librarian.User.UserName = dto.Email;
+
+            var result = await userManager.UpdateAsync(librarian.User);
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors.Select(x => x.Description));
+            }
+
+            librarianRepository.Update(librarian);
+            await librarianRepository.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLibrarian(Guid id)
+        {
+            var librarian = await librarianRepository.GetByFilterAsync(
+                x => x.Id == id,
+                query => query.Include(x => x.User));
+
+            if (librarian == null)
+                return NotFound();
+
+            await userManager.DeleteAsync(librarian.User);
+
+            librarianRepository.Delete(id);
+            await librarianRepository.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }
