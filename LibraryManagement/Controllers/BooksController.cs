@@ -4,6 +4,7 @@ using LibraryManagement.Business.Interfaces;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -33,8 +34,9 @@ namespace LibraryManagement.API.Controllers
         {
             var book = await repository.GetByFilterAsync(
                 b => b.Id == id,
-                nameof(Book.Genres),
-                nameof(Book.AdditionalImages));
+                q => q
+                    .Include(b => b.Genres)
+                    .Include(b => b.AdditionalImages));
 
             if (book == null)
             {
@@ -149,8 +151,9 @@ namespace LibraryManagement.API.Controllers
 
             var existingBook = await repository.GetByFilterAsync(
                 b => b.Id == id,
-                nameof(Book.Genres),
-                nameof(Book.AdditionalImages));
+                q => q
+                    .Include(b => b.Genres)
+                    .Include(b => b.AdditionalImages));
 
             if (existingBook == null)
             {
