@@ -4,7 +4,8 @@ using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+//todo: add authorization to the controller
+//todo: response helper class for standardizing responses
 namespace LibraryManagement.API.Controllers
 {
     public class RoomController(
@@ -46,6 +47,9 @@ namespace LibraryManagement.API.Controllers
         public async Task<IActionResult> CreateRoom([FromBody] StudyRoomCreateDto dto)
         {
             var room = mapper.Map<StudyRoom>(dto);
+
+            if (roomRepository.IsExistAsync(r => r.Name == room.Name && r.LibraryId == room.LibraryId).Result)
+                return BadRequest($"Room with name '{room.Name}' already exists in the library with id '{room.LibraryId}'.");
 
             room.RoomAmenities = new List<RoomAmenities>();
 
