@@ -3,8 +3,81 @@
   "WorkspaceRootPath": "D:\\razdel c\\Desktop\\LibraryManagement\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\profiles\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\profiles\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Genres.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Libraries.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Authors.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.BookGenres.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Images.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Books.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\identityuserroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\identityuserroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\identityroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\identityroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\bookconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\bookconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\data\\librarymanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\data\\librarymanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Genres.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Books.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\bookdtos\\bookupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\bookdtos\\bookupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Libraries.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Authors.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\bookdtos\\bookcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\bookdtos\\bookcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\borrowing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\borrowing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\roomreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\roomreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\announcementconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,10 +96,6 @@
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\librarydtos\\librarycreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\bookdtos\\bookcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\bookdtos\\bookcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\accountdtos\\resetpassworddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\accountdtos\\resetpassworddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -35,32 +104,12 @@
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\authordtos\\authorcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\services\\borrowingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\services\\borrowingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\configurations\\appuserconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\roomreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\roomreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\borrowing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|solutionrelative:librarymanagement.entities\\models\\borrowing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\profiles\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\profiles\\mapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12B64CE6-4C32-4235-A496-9A6D6D13682C}|LibraryManagement.Entities\\LibraryManagement.DataAccess.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.entities\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -82,28 +131,222 @@
       "DocumentGroups": [
         {
           "DockedWidth": 116,
-          "SelectedChildIndex": 16,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MapperProfile.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs*",
+              "RelativeToolTip": "LibraryManagement.Business\\Profiles\\MapperProfile.cs*",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwBkAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T09:37:16.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "dbo.BookGenres [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.BookGenres.sql",
+              "ToolTip": "dbo.BookGenres [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:22:38.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "dbo.Images [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Images.sql",
+              "ToolTip": "dbo.Images [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:25:38.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "dbo.Genres [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Genres.sql",
+              "ToolTip": "dbo.Genres [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:16:37.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "dbo.Libraries [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Libraries.sql",
+              "ToolTip": "dbo.Libraries [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:16:26.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "dbo.Books [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Books.sql",
+              "ToolTip": "dbo.Books [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:17:19.575Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "dbo.Authors [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/LibraryDb/True/SqlTable/dbo.Authors.sql",
+              "ToolTip": "dbo.Authors [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T09:16:11.437Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IdentityRoleConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\IdentityRoleConfiguration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwB0AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T09:10:46.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IdentityUserRoleConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\IdentityUserRoleConfiguration.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAmwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T09:10:02.278Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 15,
+              "Title": "dbo.Books.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Books.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Books.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T08:37:08.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BookUpdateDto.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookUpdateDto.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookUpdateDto.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookUpdateDto.cs",
+              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookUpdateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T08:35:13.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "LibraryManagement\\appsettings.Development.json",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\appsettings.Development.json",
+              "RelativeToolTip": "LibraryManagement\\appsettings.Development.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-28T19:04:31.004Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AppUserConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAiwEgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T18:52:44.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "BookConfiguration.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\BookConfiguration.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\BookConfiguration.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\BookConfiguration.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\BookConfiguration.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAQwDoAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T08:42:32.541Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAOETAAAAAAAAAAAYwOkTAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-07-05T08:49:09.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "dbo.Genres.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Genres.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Genres.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T08:16:53.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "dbo.Libraries.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Libraries.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Libraries.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T08:16:41.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "dbo.Authors.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Authors.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/DESKTOP_NBRJ2GD_SQLEXPRESS/OnlineLibraryManagementDb/True/SqlTable/dbo.Authors.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-07-05T08:16:26.672Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "AnnouncementConfiguration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AnnouncementConfiguration.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\AnnouncementConfiguration.cs",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AnnouncementConfiguration.cs",
               "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\AnnouncementConfiguration.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAuwBsAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-03T17:18:44.321Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-03T17:18:44.321Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 23,
               "Title": "Announcement.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Announcement.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Announcement.cs",
@@ -111,12 +354,11 @@
               "RelativeToolTip": "LibraryManagement.Entities\\Models\\Announcement.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-02T19:15:02.816Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-02T19:15:02.816Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 24,
               "Title": "GenreCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\GenreDTOs\\GenreCreateDto.cs",
@@ -128,7 +370,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 25,
               "Title": "LibraryCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibraryDTOs\\LibraryCreateDto.cs",
@@ -140,19 +382,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 19,
               "Title": "BookCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",
               "RelativeToolTip": "LibraryManagement.Business\\DTOs\\BookDTOs\\BookCreateDto.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAuwCEAAABAAAAAAAAAAA==",
+              "ViewState": "AgIAAB8AAAAAAAAAAAA3wC8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-30T17:28:23.825Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 27,
               "Title": "AuthorCreateDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorCreateDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AuthorDTOs\\AuthorCreateDto.cs",
@@ -164,7 +406,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 26,
               "Title": "ResetPasswordDto.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\AccountDTOs\\ResetPasswordDto.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\AccountDTOs\\ResetPasswordDto.cs",
@@ -176,19 +418,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "LibraryManagement\\appsettings.Development.json",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\appsettings.Development.json",
-              "RelativeToolTip": "LibraryManagement\\appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-28T19:04:31.004Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 21,
               "Title": "RoomReservation.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\RoomReservation.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\RoomReservation.cs",
@@ -200,7 +430,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 28,
               "Title": "AuthorsController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AuthorsController.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AuthorsController.cs",
@@ -212,19 +442,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 20,
               "Title": "Borrowing.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Borrowing.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\Borrowing.cs",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\Borrowing.cs",
               "RelativeToolTip": "LibraryManagement.Entities\\Models\\Borrowing.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAByAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-28T19:01:37.473Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 32,
               "Title": "JWTService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\JWTService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\JWTService.cs",
@@ -236,7 +466,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 29,
               "Title": "BorrowingService.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Services\\BorrowingService.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Business\\Services\\BorrowingService.cs",
@@ -248,19 +478,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "AppUserConfiguration.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "RelativeToolTip": "LibraryManagement.Entities\\Configurations\\AppUserConfiguration.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAlwDkAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-28T18:52:44.766Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 31,
               "Title": "ServiceRegistration.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\ServiceRegistration.cs",
               "RelativeDocumentMoniker": "LibraryManagement\\ServiceRegistration.cs",
@@ -272,20 +490,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 13,
               "Title": "LibraryManagementDbContext.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs*",
-              "RelativeToolTip": "LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs*",
-              "ViewState": "AgIAABIAAAAAAAAAAAA7wBwAAAAqAAAAAAAAAA==",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs",
+              "RelativeToolTip": "LibraryManagement.Entities\\Data\\LibraryManagementDbContext.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAiwCwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-28T18:50:41.472Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-28T18:50:41.472Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 30,
               "Title": "AppUser.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Entities\\Models\\AppUser.cs",
               "RelativeDocumentMoniker": "LibraryManagement.Entities\\Models\\AppUser.cs",
@@ -294,18 +511,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-28T18:50:23.919Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "MapperProfile.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "RelativeToolTip": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAQwEYAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-28T18:47:04.472Z"
             }
           ]
         },

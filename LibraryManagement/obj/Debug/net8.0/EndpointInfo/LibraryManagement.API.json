@@ -374,19 +374,99 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/BookCreateDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BookCreateDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/BookCreateDto"
+                "type": "object",
+                "properties": {
+                  "Title": {
+                    "type": "string"
+                  },
+                  "Description": {
+                    "type": "string"
+                  },
+                  "PublishedDate": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "PageCount": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Rating": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "IsNew": {
+                    "type": "boolean"
+                  },
+                  "InStock": {
+                    "type": "boolean"
+                  },
+                  "AuthorId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "LibraryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "GenreIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "MainImage": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "AdditionalImages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "Title": {
+                  "style": "form"
+                },
+                "Description": {
+                  "style": "form"
+                },
+                "PublishedDate": {
+                  "style": "form"
+                },
+                "PageCount": {
+                  "style": "form"
+                },
+                "Rating": {
+                  "style": "form"
+                },
+                "IsNew": {
+                  "style": "form"
+                },
+                "InStock": {
+                  "style": "form"
+                },
+                "AuthorId": {
+                  "style": "form"
+                },
+                "LibraryId": {
+                  "style": "form"
+                },
+                "GenreIds": {
+                  "style": "form"
+                },
+                "MainImage": {
+                  "style": "form"
+                },
+                "AdditionalImages": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -437,19 +517,99 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/Book"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Book"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Book"
+                "type": "object",
+                "properties": {
+                  "Title": {
+                    "type": "string"
+                  },
+                  "Description": {
+                    "type": "string"
+                  },
+                  "PublishedDate": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "PageCount": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Rating": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "IsNew": {
+                    "type": "boolean"
+                  },
+                  "InStock": {
+                    "type": "boolean"
+                  },
+                  "AuthorId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "LibraryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "GenreIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "MainImage": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "AdditionalImages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "Title": {
+                  "style": "form"
+                },
+                "Description": {
+                  "style": "form"
+                },
+                "PublishedDate": {
+                  "style": "form"
+                },
+                "PageCount": {
+                  "style": "form"
+                },
+                "Rating": {
+                  "style": "form"
+                },
+                "IsNew": {
+                  "style": "form"
+                },
+                "InStock": {
+                  "style": "form"
+                },
+                "AuthorId": {
+                  "style": "form"
+                },
+                "LibraryId": {
+                  "style": "form"
+                },
+                "GenreIds": {
+                  "style": "form"
+                },
+                "MainImage": {
+                  "style": "form"
+                },
+                "AdditionalImages": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -622,120 +782,6 @@
   },
   "components": {
     "schemas": {
-      "AppUser": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "nullable": true
-          },
-          "userName": {
-            "type": "string",
-            "nullable": true
-          },
-          "normalizedUserName": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "normalizedEmail": {
-            "type": "string",
-            "nullable": true
-          },
-          "emailConfirmed": {
-            "type": "boolean"
-          },
-          "passwordHash": {
-            "type": "string",
-            "nullable": true
-          },
-          "securityStamp": {
-            "type": "string",
-            "nullable": true
-          },
-          "concurrencyStamp": {
-            "type": "string",
-            "nullable": true
-          },
-          "phoneNumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "phoneNumberConfirmed": {
-            "type": "boolean"
-          },
-          "twoFactorEnabled": {
-            "type": "boolean"
-          },
-          "lockoutEnd": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "lockoutEnabled": {
-            "type": "boolean"
-          },
-          "accessFailedCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "fullName": {
-            "type": "string",
-            "nullable": true
-          },
-          "refreshToken": {
-            "type": "string",
-            "nullable": true
-          },
-          "refreshTokenExpiry": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "balance": {
-            "type": "number",
-            "format": "double"
-          },
-          "loan": {
-            "type": "number",
-            "format": "double"
-          },
-          "isSubscribed": {
-            "type": "boolean"
-          },
-          "roomReservations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RoomReservation"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Author": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "books": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Book"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "AuthorCreateDto": {
         "type": "object",
         "properties": {
@@ -756,82 +802,6 @@
         },
         "additionalProperties": false
       },
-      "Book": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "publishedDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "mainImageUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "pageCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "rating": {
-            "type": "number",
-            "format": "double"
-          },
-          "isNew": {
-            "type": "boolean"
-          },
-          "inStock": {
-            "type": "boolean"
-          },
-          "authorId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "author": {
-            "$ref": "#/components/schemas/Author"
-          },
-          "additionalImages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Image"
-            },
-            "nullable": true
-          },
-          "genres": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Genre"
-            },
-            "nullable": true
-          },
-          "libraryId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "library": {
-            "$ref": "#/components/schemas/Library"
-          }
-        },
-        "additionalProperties": false
-      },
       "BookBorrowDto": {
         "type": "object",
         "properties": {
@@ -841,190 +811,6 @@
           },
           "userEmail": {
             "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "BookCreateDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "publishedDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "mainImageUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "pageCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "rating": {
-            "type": "number",
-            "format": "double"
-          },
-          "isNew": {
-            "type": "boolean"
-          },
-          "inStock": {
-            "type": "boolean"
-          },
-          "authorId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "libraryId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "genreIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "nullable": true
-          },
-          "additionalImageUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Genre": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Image": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "url": {
-            "type": "string",
-            "nullable": true
-          },
-          "bookId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "book": {
-            "$ref": "#/components/schemas/Book"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Librarian": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "phoneNumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "isBlocked": {
-            "type": "boolean"
-          },
-          "isActive": {
-            "type": "boolean"
-          },
-          "libraryId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "library": {
-            "$ref": "#/components/schemas/Library"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Library": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "location": {
-            "type": "string",
-            "nullable": true
-          },
-          "phoneNumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "books": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Book"
-            },
-            "nullable": true
-          },
-          "librarians": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Librarian"
-            },
-            "nullable": true
-          },
-          "studyRooms": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StudyRoom"
-            },
             "nullable": true
           }
         },
@@ -1105,89 +891,6 @@
           },
           "newPassword": {
             "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "RoomReservation": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "studyRoomId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "userId": {
-            "type": "string",
-            "nullable": true
-          },
-          "reservationDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "startTime": {
-            "type": "string",
-            "format": "date-span"
-          },
-          "endTime": {
-            "type": "string",
-            "format": "date-span"
-          },
-          "status": {
-            "type": "string",
-            "nullable": true
-          },
-          "studyRoom": {
-            "$ref": "#/components/schemas/StudyRoom"
-          },
-          "user": {
-            "$ref": "#/components/schemas/AppUser"
-          }
-        },
-        "additionalProperties": false
-      },
-      "StudyRoom": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "capacity": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "isAvailable": {
-            "type": "boolean"
-          },
-          "libraryId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "library": {
-            "$ref": "#/components/schemas/Library"
-          },
-          "roomReservations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RoomReservation"
-            },
             "nullable": true
           }
         },

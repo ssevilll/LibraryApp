@@ -39,6 +39,24 @@ namespace LibraryManagement.DataAccess.Configurations
                 .IsRequired();
              builder.Property(b => b.InStock)
                 .IsRequired();
+            builder
+    .HasMany(b => b.Genres)
+    .WithMany()
+    .UsingEntity<BookGenre>(
+        j => j
+            .HasOne(bg => bg.Genre)
+            .WithMany()
+            .HasForeignKey(bg => bg.GenreId),
+
+        j => j
+            .HasOne(bg => bg.Book)
+            .WithMany()
+            .HasForeignKey(bg => bg.BookId),
+
+        j =>
+        {
+            j.HasKey(bg => new { bg.BookId, bg.GenreId });
+        });
 
             builder.HasData(
                 new Book { 

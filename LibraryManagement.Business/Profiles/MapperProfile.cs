@@ -13,9 +13,11 @@ namespace LibraryManagement.Business.Profiles
     public class MapperProfile : Profile
     {
         public MapperProfile() 
-        { 
+        {
             //Book mappings
-            CreateMap<Book, BookReturnDto>();
+            CreateMap<Book, BookReturnDto>()
+                .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(x => x.Url)))
+                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(x => x.Name)));
             CreateMap<BookCreateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -23,8 +25,17 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Author, opt => opt.Ignore())
                 .ForMember(dest => dest.Library, opt => opt.Ignore())
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
-                .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore());
-          
+                .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
+                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore());
+            CreateMap<BookUpdateDto, Book>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.Author, opt => opt.Ignore())
+                .ForMember(dest => dest.Library, opt => opt.Ignore())
+                .ForMember(dest => dest.Genres, opt => opt.Ignore())
+                .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
+                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();

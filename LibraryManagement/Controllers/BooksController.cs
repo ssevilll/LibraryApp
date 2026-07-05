@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.Interfaces;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -8,109 +9,257 @@ namespace LibraryManagement.API.Controllers
 {
     public class BooksController(IRepository<Book> repository,
         IRepository<Genre> genreRepository,
-        IMapper mapper) : BaseController
+        IMapper mapper,
+        IFileService fileService) : BaseController
     {
         [HttpGet]
         public async Task<IActionResult> GetBooks()
         {
-            var books = await repository.GetAllAsync();
-            
-            var bookReturnDtos = mapper.Map<IEnumerable<BookReturnDto>>(books);
-            return Ok(new { Message = "List of books", Data = bookReturnDtos });
+            var books = await repository.GetAllAsync(
+            nameof(Book.Genres),
+            nameof(Book.AdditionalImages));
+
+            var result = mapper.Map<IEnumerable<BookReturnDto>>(books);
+
+            return Ok(new
+            {
+                Message = "List of books",
+                Data = result
+            });
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetBookById(Guid id)
         {
-            var book = await repository.GetByIdAsync(id);
+            var book = await repository.GetByFilterAsync(
+                b => b.Id == id,
+                nameof(Book.Genres),
+                nameof(Book.AdditionalImages));
+
             if (book == null)
             {
                 return NotFound(new { Message = "Book not found" });
             }
-            
-            var bookReturn = mapper.Map<BookReturnDto>(book);
-            return Ok(new { Message = "Book details", Data = bookReturn });
+
+            var result = mapper.Map<BookReturnDto>(book);
+
+            return Ok(new
+            {
+                Message = "Book details",
+                Data = result
+            });
         }
 
         //todo: authorize
         [HttpPost]
-        public async Task<IActionResult> CreateBook([FromBody] BookCreateDto book)
+        public async Task<IActionResult> CreateBook([FromForm] BookCreateDto book)
         {
             if (book == null)
             {
                 return BadRequest(new { Message = "Invalid book data" });
             }
+
             if (!ModelState.IsValid)
             {
-                return BadRequest(new { Message = "Invalid book data", Errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
+                return BadRequest(new
+                {
+                    Message = "Invalid book data",
+                    Errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
             }
 
             var newBook = mapper.Map<Book>(book);
+
+            // Genres
             newBook.Genres = new List<Genre>();
+
             if (book.GenreIds != null && book.GenreIds.Any())
             {
                 foreach (var genreId in book.GenreIds)
                 {
                     var genre = await genreRepository.GetByIdAsync(genreId);
+
                     if (genre != null)
                     {
                         newBook.Genres.Add(genre);
                     }
                 }
             }
-            newBook.AdditionalImages = new List<Image>();
-            if (book.AdditionalImageUrls != null && book.AdditionalImageUrls.Any())
+
+            // Main image
+            if (book.MainImage != null)
             {
-                foreach (var imageUrl in book.AdditionalImageUrls)
+                newBook.MainImageUrl = await fileService.SaveFileAsync(book.MainImage, "books");
+            }
+
+            // Additional Images
+            newBook.AdditionalImages = new List<Image>();
+
+            if (book.AdditionalImages != null && book.AdditionalImages.Any())
+            {
+                foreach (var image in book.AdditionalImages)
                 {
-                    newBook.AdditionalImages.Add(new Image { Url = imageUrl });
+                    var imagePath = await fileService.SaveFileAsync(image, "books");
+
+                    newBook.AdditionalImages.Add(new Image
+                    {
+                        Url = imagePath
+                    });
                 }
             }
+
             newBook.CreatedAt = DateTime.UtcNow;
+
             await repository.AddAsync(newBook);
             await repository.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetBookById), new { id = newBook.Id }, new { Message = "Book created successfully", Data = newBook });
+
+            var response = mapper.Map<BookReturnDto>(newBook);
+
+            return CreatedAtAction(
+                nameof(GetBookById),
+                new { id = newBook.Id },
+                new
+                {
+                    Message = "Book created successfully",
+                    Data = response
+                });
         }
 
         //todo: authorize
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateBook(Guid id, [FromBody] Book book)
+        public async Task<IActionResult> UpdateBook(Guid id, [FromForm] BookUpdateDto book)
         {
-            if (book == null || id != book.Id)
+            if (book == null)
             {
                 return BadRequest(new { Message = "Invalid book data" });
             }
+
             if (!ModelState.IsValid)
             {
-                return BadRequest(new { Message = "Invalid book data", Errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
+                return BadRequest(new
+                {
+                    Message = "Invalid book data",
+                    Errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
             }
-            var existingBook = await repository.GetByIdAsync(id);
+
+            var existingBook = await repository.GetByFilterAsync(
+                b => b.Id == id,
+                nameof(Book.Genres),
+                nameof(Book.AdditionalImages));
+
             if (existingBook == null)
             {
                 return NotFound(new { Message = "Book not found" });
             }
-            if (await repository.IsExistAsync(b => b.Title == book.Title && b.AuthorId == book.AuthorId && b.Id != id))
+
+            existingBook.Genres.Clear();
+
+            if (await repository.IsExistAsync(b =>
+                b.Title == book.Title &&
+                b.AuthorId == book.AuthorId &&
+                b.Id != id))
             {
-                return Conflict(new { Message = "A book with the same title and author already exists" });
+                return Conflict(new
+                {
+                    Message = "A book with the same title and author already exists"
+                });
             }
-            book.UpdatedAt = DateTime.UtcNow;
-            repository.Update(book);
+
+            // Update basic properties
+            mapper.Map(book, existingBook);
+
+            // Update genres
+            existingBook.Genres.Clear();
+
+            if (book.GenreIds != null && book.GenreIds.Any())
+            {
+                foreach (var genreId in book.GenreIds)
+                {
+                    var genre = await genreRepository.GetByIdAsync(genreId);
+
+                    if (genre != null)
+                    {
+                        existingBook.Genres.Add(genre);
+                    }
+                }
+            }
+
+            // Update main image
+            if (book.MainImage != null)
+            {
+                fileService.DeleteFile(existingBook.MainImageUrl);
+
+                existingBook.MainImageUrl =
+                    await fileService.SaveFileAsync(book.MainImage, "books");
+            }
+
+            // Update additional images
+            if (book.AdditionalImages != null && book.AdditionalImages.Any())
+            {
+                // Delete old image files
+                foreach (var image in existingBook.AdditionalImages)
+                {
+                    fileService.DeleteFile(image.Url);
+                }
+
+                existingBook.AdditionalImages.Clear();
+
+                // Save new images
+                foreach (var image in book.AdditionalImages)
+                {
+                    var imagePath = await fileService.SaveFileAsync(image, "books");
+
+                    existingBook.AdditionalImages.Add(new Image
+                    {
+                        Url = imagePath
+                    });
+                }
+            }
+
+            existingBook.UpdatedAt = DateTime.UtcNow;
+
+            repository.Update(existingBook);
             await repository.SaveChangesAsync();
-            return Ok(new { Message = "Book updated successfully", Data = book });
+
+            var response = mapper.Map<BookReturnDto>(existingBook);
+
+            return Ok(new
+            {
+                Message = "Book updated successfully",
+                Data = response
+            });
         }
 
         //todo: authorize
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBook(Guid id)
         {
-            var existingBook = await repository.GetByIdAsync(id);
-            if (existingBook == null)
+            var book = await repository.GetByIdAsync(id);
+
+            if (book == null)
             {
                 return NotFound(new { Message = "Book not found" });
             }
+
+            fileService.DeleteFile(book.MainImageUrl);
+
+            foreach (var image in book.AdditionalImages)
+            {
+                fileService.DeleteFile(image.Url);
+            }
+
             repository.Delete(id);
             await repository.SaveChangesAsync();
-            return Ok(new { Message = "Book deleted successfully" });
+
+            return Ok(new
+            {
+                Message = "Book deleted successfully"
+            });
         }
 
     }
