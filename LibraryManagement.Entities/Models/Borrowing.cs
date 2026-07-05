@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using LibraryManagement.DataAccess.Enums;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagement.DataAccess.Models
 {

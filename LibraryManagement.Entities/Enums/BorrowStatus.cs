@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement.DataAccess
+﻿namespace LibraryManagement.DataAccess.Enums
 {
     public enum BorrowStatus
     {
