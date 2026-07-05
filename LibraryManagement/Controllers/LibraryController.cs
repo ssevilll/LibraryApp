@@ -2,6 +2,7 @@
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.Business.DTOs.StudyRoomDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Http;
@@ -29,7 +30,9 @@ namespace LibraryManagement.API.Controllers
                         .ThenInclude(bl => bl.Language)
                     .Include(l => l.Librarians)
                         .ThenInclude(lb => lb.User)
-                    .Include(l => l.StudyRooms));
+                    .Include(l => l.StudyRooms)
+                        .ThenInclude(sr => sr.RoomAmenities)
+                        .ThenInclude(ra => ra.Amenity));
 
             var libraryReturn = mapper.Map<List<LibraryReturnDto>>(libraries);
 
@@ -50,7 +53,9 @@ namespace LibraryManagement.API.Controllers
                         .ThenInclude(bl => bl.Language)
                     .Include(l => l.Librarians)
                         .ThenInclude(lb => lb.User)
-                    .Include(l => l.StudyRooms));
+                    .Include(l => l.StudyRooms)
+                        .ThenInclude(sr => sr.RoomAmenities)
+                        .ThenInclude(ra => ra.Amenity));
 
             if (library == null)
                 return NotFound();
@@ -87,6 +92,7 @@ namespace LibraryManagement.API.Controllers
                 return NotFound();
             }
             repository.Delete(id);
+            repository.SaveChangesAsync();
             return NoContent();
         }
         [HttpGet("{id}/books")]
@@ -119,6 +125,22 @@ namespace LibraryManagement.API.Controllers
                 librarian.LibraryName = (await repository.GetByIdAsync(id)).Name;
             }
             return Ok(librarianReturn);
+        }
+        //get study rooms by library id
+        [HttpGet("{id}/studyrooms")]
+        public async Task<IActionResult> GetStudyRoomsByLibraryId(Guid id)
+        {
+            var library = await repository.GetByFilterAsync(
+                l => l.Id == id,
+                q => q.Include(l => l.StudyRooms)
+                      .ThenInclude(sr => sr.RoomAmenities)
+                      .ThenInclude(ra => ra.Amenity));
+            if (library == null)
+            {
+                return NotFound();
+            }
+            var studyRoomReturnDtos = mapper.Map<List<StudyRoomReturnDto>>(library.StudyRooms);
+            return Ok(studyRoomReturnDtos);
         }
     }
 }

@@ -48,13 +48,7 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Books, opt => opt.Ignore());
 
             //Library mappings
-            CreateMap<Library, LibraryReturnDto>()
-                .ForMember(dest=>dest.StudyRooms, opt => opt.MapFrom(src => src.StudyRooms.Select(x => new StudyRoomReturnDto
-                {
-                    Name = x.Name,
-                    Capacity = x.Capacity,
-                    IsAvailable = x.IsAvailable
-                })));
+            CreateMap<Library, LibraryReturnDto>();
             CreateMap<LibraryCreateDto, Library>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Books, opt => opt.Ignore())
@@ -134,6 +128,7 @@ namespace LibraryManagement.Business.Profiles
 
             CreateMap<StudyRoom, StudyRoomReturnDto>()
                 .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.Library.Name))
+                .ForMember(d => d.LibraryId, o => o.MapFrom(s => s.Library.Id))
                 .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()));
         }
     }
