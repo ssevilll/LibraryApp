@@ -62,7 +62,7 @@ namespace LibraryManagement.API.Controllers
                 return BadRequest(result.Errors.Select(x => x.Description));
             }
 
-            await userManager.AddToRoleAsync(user, "Librarian");
+            await userManager.AddToRoleAsync(user, "LIBRARIAN");
 
             var librarian = new Librarian
             {
@@ -70,7 +70,8 @@ namespace LibraryManagement.API.Controllers
                 Salary = dto.Salary,
                 LibraryId = dto.LibraryId,
                 IsActive = true,
-                IsBlocked = false
+                IsBlocked = false,
+                CreatedAt = DateTime.UtcNow,
             };
 
             await librarianRepository.AddAsync(librarian);
@@ -116,7 +117,7 @@ namespace LibraryManagement.API.Controllers
             librarianRepository.Update(librarian);
             await librarianRepository.SaveChangesAsync();
 
-            return NoContent();
+            return Ok("Librarian updated successfully.");
         }
 
         [HttpDelete("{id}")]
@@ -129,12 +130,12 @@ namespace LibraryManagement.API.Controllers
             if (librarian == null)
                 return NotFound();
 
-            await userManager.DeleteAsync(librarian.User);
-
             librarianRepository.Delete(id);
             await librarianRepository.SaveChangesAsync();
 
-            return NoContent();
+            await userManager.DeleteAsync(librarian.User);
+
+            return Ok("Librarian deleted successfully.");
         }
     }
 }
