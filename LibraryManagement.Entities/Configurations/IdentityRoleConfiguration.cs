@@ -11,19 +11,19 @@ namespace LibraryManagement.DataAccess.Configurations
             builder.HasData(
                 new IdentityRole
                 {
-                    Id = "1",
+                    Id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
                     Name = "ADMIN",
                     NormalizedName = "ADMIN"
                 },
                 new IdentityRole
                 {
-                    Id = "2",
+                    Id = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
                     Name = "MEMBER",
                     NormalizedName = "MEMBER"
                 },
                 new IdentityRole
                 {
-                    Id = "3",
+                    Id = "cccccccc-cccc-cccc-cccc-cccccccccccc",
                     Name = "LIBRARIAN",
                     NormalizedName = "LIBRARIAN"
                 }

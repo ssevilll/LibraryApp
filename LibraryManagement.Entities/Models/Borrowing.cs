@@ -12,6 +12,7 @@ namespace LibraryManagement.DataAccess.Models
 
         [NotMapped]
         public bool IsReturned => ReturnedDate.HasValue;
+        public string BookStatus { get; set; } = "Pending"; // e.g., "Pending", "Returned", "Overdue", "Cancelled"
 
     }
 }

@@ -13,13 +13,10 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public bool IsNew { get; set; }
         public bool InStock { get; set; }
 
-        public string AuthorName { get; set; } = null!;
-        public string LibraryName { get; set; } = null!;
+        public Guid AuthorId { get; set; }
+        public Guid LibraryId { get; set; }
 
-        public List<string> Genres { get; set; } = new();
         public List<string> AdditionalImages { get; set; } = new();
-
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
+        public List<string> Genres { get; set; } = new();
     }
 }

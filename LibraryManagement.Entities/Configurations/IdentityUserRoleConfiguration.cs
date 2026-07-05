@@ -11,13 +11,13 @@ namespace LibraryManagement.DataAccess.Configurations
             builder.HasData(
                 new IdentityUserRole<string>
                 {
-                    UserId = "1",
-                    RoleId = "1"
+                    UserId = "11111111-1111-1111-1111-111111111111",
+                    RoleId = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
                 },
                 new IdentityUserRole<string>
                 {
-                    UserId = "2",
-                    RoleId = "3"
+                    UserId = "22222222-2222-2222-2222-222222222222",
+                    RoleId = "cccccccc-cccc-cccc-cccc-cccccccccccc"
                 }
             );
         }
