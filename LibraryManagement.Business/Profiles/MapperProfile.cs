@@ -6,6 +6,7 @@ using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.Business.DTOs.StudyRoomDTOs;
 using LibraryManagement.DataAccess.Models;
 
 namespace LibraryManagement.Business.Profiles
@@ -17,7 +18,8 @@ namespace LibraryManagement.Business.Profiles
             //Book mappings
             CreateMap<Book, BookReturnDto>()
                 .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(x => x.Url)))
-                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(x => x.Name)));
+                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(x => x.Name)))
+                .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.Languages.Select(x => x.Name)));
             CreateMap<BookCreateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -26,7 +28,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Library, opt => opt.Ignore())
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
-                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore());
+                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
+                .ForMember(dest => dest.Languages, opt => opt.Ignore());
             CreateMap<BookUpdateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -35,7 +38,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Library, opt => opt.Ignore())
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
-                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore());
+                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
+                .ForMember(dest => dest.Languages, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();
@@ -44,7 +48,14 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Books, opt => opt.Ignore());
 
             //Library mappings
-            CreateMap<Library, LibraryReturnDto>();
+            CreateMap<Library, LibraryReturnDto>()
+                .ForMember(dest=>dest.StudyRooms, opt => opt.MapFrom(src => src.StudyRooms.Select(x => new StudyRoomReturnDto
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Capacity = x.Capacity,
+                    IsAvailable = x.IsAvailable
+                })));
             CreateMap<LibraryCreateDto, Library>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Books, opt => opt.Ignore())
