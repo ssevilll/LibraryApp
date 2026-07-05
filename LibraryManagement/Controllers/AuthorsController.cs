@@ -22,7 +22,10 @@ namespace LibraryManagement.API.Controllers
                     .Include(a => a.Books)
                         .ThenInclude(b => b.Genres)
                     .Include(a => a.Books)
-                        .ThenInclude(b => b.AdditionalImages));
+                        .ThenInclude(b => b.AdditionalImages)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language));
 
             var authorReturn = mapper.Map<IEnumerable<AuthorReturnDto>>(authors);
 
@@ -38,7 +41,10 @@ namespace LibraryManagement.API.Controllers
                      .Include(a => a.Books)
                          .ThenInclude(b => b.Genres)
                      .Include(a => a.Books)
-                         .ThenInclude(b => b.AdditionalImages));
+                         .ThenInclude(b => b.AdditionalImages)
+                     .Include(a => a.Books)
+                        .ThenInclude(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language));
 
             if (author == null)
             {
@@ -156,7 +162,10 @@ namespace LibraryManagement.API.Controllers
                     .Include(a => a.Books)
                         .ThenInclude(b => b.Genres)
                     .Include(a => a.Books)
-                        .ThenInclude(b => b.AdditionalImages));
+                        .ThenInclude(b => b.AdditionalImages)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language));
 
             if (author == null)
             {
