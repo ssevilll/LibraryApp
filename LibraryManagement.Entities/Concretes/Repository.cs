@@ -39,6 +39,16 @@ namespace LibraryManagement.DataAccess.Concretes
             return await query.ToListAsync();
         }
 
+        public async Task<IList<T>> GetAllAsync(Func<IQueryable<T>, IQueryable<T>>? include = null)
+        {
+            IQueryable<T> query = table;
+
+            if (include != null)
+                query = include(query);
+
+            return await query.ToListAsync();
+        }
+
         public async Task<IList<T>> GetAllAsync(Expression<Func<T, bool>> filter)
         {
             var query = table.AsQueryable();
@@ -54,14 +64,12 @@ namespace LibraryManagement.DataAccess.Concretes
             return await table.FindAsync(id);
         }
 
-        public async Task<T?> GetByFilterAsync(Expression<Func<T, bool>> filter, params string[] include)
+        public async Task<T?> GetByFilterAsync(Expression<Func<T, bool>> filter, Func<IQueryable<T>, IQueryable<T>>? include = null)
         {
-            var query = table.AsQueryable();
+            IQueryable<T> query = table;
 
-            foreach (var item in include)
-            {
-                query = query.Include(item);
-            }
+            if (include != null)
+                query = include(query);
 
             return await query.FirstOrDefaultAsync(filter);
         }

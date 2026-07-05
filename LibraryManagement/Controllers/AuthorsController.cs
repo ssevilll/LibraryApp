@@ -6,6 +6,7 @@ using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using LibraryManagement.DataAccess.Models.Response;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -16,7 +17,12 @@ namespace LibraryManagement.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAllAuthors()
         {
-            var authors = await authorrepo.GetAllAsync(nameof(Author.Books));
+            var authors = await authorrepo.GetAllAsync(
+                q => q
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.Genres)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.AdditionalImages));
 
             var authorReturn = mapper.Map<IEnumerable<AuthorReturnDto>>(authors);
 
@@ -27,8 +33,12 @@ namespace LibraryManagement.API.Controllers
         public async Task<IActionResult> GetAuthorById(Guid id)
         {
             var author = await authorrepo.GetByFilterAsync(
-                a => a.Id == id,
-                nameof(Author.Books));
+                 a => a.Id == id,
+                 q => q
+                     .Include(a => a.Books)
+                         .ThenInclude(b => b.Genres)
+                     .Include(a => a.Books)
+                         .ThenInclude(b => b.AdditionalImages));
 
             if (author == null)
             {
@@ -142,7 +152,11 @@ namespace LibraryManagement.API.Controllers
         {
             var author = await authorrepo.GetByFilterAsync(
                 a => a.Id == id,
-                "Books");
+                q => q
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.Genres)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.AdditionalImages));
 
             if (author == null)
             {
