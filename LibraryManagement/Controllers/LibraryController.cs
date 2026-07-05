@@ -6,6 +6,7 @@ using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -17,19 +18,38 @@ namespace LibraryManagement.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAllLibraries()
         {
-            var libraries = await repository.GetAllAsync();
+            var libraries = await repository.GetAllAsync(
+                q => q
+                    .Include(l => l.Books)
+                        .ThenInclude(b => b.Genres)
+                    .Include(l => l.Books)
+                        .ThenInclude(b => b.AdditionalImages)
+                    .Include(l => l.Librarians)
+                    .Include(l => l.StudyRooms));
+
             var libraryReturn = mapper.Map<List<LibraryReturnDto>>(libraries);
+
             return Ok(libraryReturn);
         }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetLibraryById(Guid id)
         {
-            var library = await repository.GetByIdAsync(id);
+            var library = await repository.GetByFilterAsync(
+                l => l.Id == id,
+                q => q
+                    .Include(l => l.Books)
+                        .ThenInclude(b => b.Genres)
+                    .Include(l => l.Books)
+                        .ThenInclude(b => b.AdditionalImages)
+                    .Include(l => l.Librarians)
+                    .Include(l => l.StudyRooms));
+
             if (library == null)
-            {
                 return NotFound();
-            }
+
             var libraryReturn = mapper.Map<LibraryReturnDto>(library);
+
             return Ok(libraryReturn);
         }
         [HttpPost]
@@ -62,13 +82,18 @@ namespace LibraryManagement.API.Controllers
             repository.Delete(id);
             return NoContent();
         }
-        //get books by library id
         [HttpGet("{id}/books")]
-        public async Task<IActionResult> GetBooksByLibraryId(string libraryName)
+        public async Task<IActionResult> GetBooksByLibraryId(Guid id)
         {
-            var books = await bookRepository.GetAllAsync(b => b.Library.Name == libraryName);
-            var bookReturn = mapper.Map<List<BookReturnDto>>(books);
-            return Ok(bookReturn);
+            var books = await bookRepository.GetAllAsync(
+                q => q
+                    .Where(b => b.LibraryId == id)
+                    .Include(b => b.Genres)
+                    .Include(b => b.AdditionalImages));
+
+            var result = mapper.Map<List<BookReturnDto>>(books);
+
+            return Ok(result);
         }
         //get librarians by library id
         [HttpGet("{id}/librarians")]

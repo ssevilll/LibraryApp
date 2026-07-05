@@ -18,5 +18,6 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
 
         public List<string> AdditionalImages { get; set; } = new();
         public List<string> Genres { get; set; } = new();
+        public List<string> Languages { get; set; } = new();
     }
 }
