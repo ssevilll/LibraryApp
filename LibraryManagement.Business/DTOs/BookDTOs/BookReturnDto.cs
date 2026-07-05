@@ -16,8 +16,8 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public Guid AuthorId { get; set; }
         public Guid LibraryId { get; set; }
 
-        public List<string> AdditionalImages { get; set; } = new();
-        public List<string> Genres { get; set; } = new();
-        public List<string> Languages { get; set; } = new();
+        public List<string> AdditionalImages { get; set; } = new List<string>();
+        public List<string> Genres { get; set; } = new List<string>();
+        public List<string> Languages { get; set; } = new List<string>();
     }
 }

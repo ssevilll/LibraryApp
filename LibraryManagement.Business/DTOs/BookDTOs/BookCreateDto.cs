@@ -22,13 +22,12 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public Guid LibraryId { get; set; }
 
         public List<Guid> GenreIds { get; set; } = new();
+        public List<Guid> LanguageIds { get; set; } = new();
         public IFormFile? MainImage { get; set; }
 
         public List<IFormFile>? AdditionalImages { get; set; }
         //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
-
-    //validator for BookCreateDto
     public class BookCreateDtoValidator : AbstractValidator<BookCreateDto>
     {
         public BookCreateDtoValidator()
@@ -37,6 +36,7 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
             RuleFor(x => x.Description).NotEmpty();
             RuleFor(x => x.PublishedDate).LessThanOrEqualTo(DateTime.UtcNow);
             RuleFor(x => x.MainImage).Must(file => file != null && file.Length > 0).WithMessage("Main image must not be empty.");
+            RuleFor(x => x.LanguageIds).NotEmpty();
             RuleFor(x => x.PageCount).GreaterThan(0);
             RuleFor(x => x.Rating).InclusiveBetween(0, 5);
             RuleFor(x => x.AuthorId).NotEmpty();

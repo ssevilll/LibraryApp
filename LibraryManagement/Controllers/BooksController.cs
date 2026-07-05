@@ -8,8 +8,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
+    //todo: add languages thing
     public class BooksController(IRepository<Book> repository,
         IRepository<Genre> genreRepository,
+        IRepository<Language> languageRepository,
         IMapper mapper,
         IFileService fileService) : BaseController
     {
@@ -17,8 +19,11 @@ namespace LibraryManagement.API.Controllers
         public async Task<IActionResult> GetBooks()
         {
             var books = await repository.GetAllAsync(
-            nameof(Book.Genres),
-            nameof(Book.AdditionalImages));
+                q => q
+                    .Include(b => b.BookLanguages)
+                    .ThenInclude(bl => bl.Language)
+                    .Include(b => b.Genres)
+                    .Include(b => b.AdditionalImages));
 
             var result = mapper.Map<IEnumerable<BookReturnDto>>(books);
 
@@ -35,6 +40,8 @@ namespace LibraryManagement.API.Controllers
             var book = await repository.GetByFilterAsync(
                 b => b.Id == id,
                 q => q
+                    .Include(b => b.BookLanguages)
+                    .ThenInclude(bl => bl.Language)
                     .Include(b => b.Genres)
                     .Include(b => b.AdditionalImages));
 
@@ -86,6 +93,26 @@ namespace LibraryManagement.API.Controllers
                     if (genre != null)
                     {
                         newBook.Genres.Add(genre);
+                    }
+                }
+            }
+
+            // Languages
+            newBook.BookLanguages = new List<BookLanguage>();
+
+            if (book.LanguageIds != null && book.LanguageIds.Any())
+            {
+                foreach (var languageId in book.LanguageIds)
+                {
+                    var language = await languageRepository.GetByIdAsync(languageId);
+
+                    if (language != null)
+                    {
+                        newBook.BookLanguages.Add(new BookLanguage
+                        {
+                            LanguageId = languageId,
+                            Language = language
+                        });
                     }
                 }
             }
@@ -153,12 +180,14 @@ namespace LibraryManagement.API.Controllers
                 b => b.Id == id,
                 q => q
                     .Include(b => b.Genres)
-                    .Include(b => b.AdditionalImages));
+                    .Include(b => b.AdditionalImages)
+                    .Include(b => b.BookLanguages));
 
             if (existingBook == null)
             {
                 return NotFound(new { Message = "Book not found" });
             }
+
 
             existingBook.Genres.Clear();
 
@@ -188,6 +217,26 @@ namespace LibraryManagement.API.Controllers
                     if (genre != null)
                     {
                         existingBook.Genres.Add(genre);
+                    }
+                }
+            }
+
+            // Update languages
+            existingBook.BookLanguages.Clear();
+
+            if (book.LanguageIds != null && book.LanguageIds.Any())
+            {
+                foreach (var languageId in book.LanguageIds)
+                {
+                    var language = await languageRepository.GetByIdAsync(languageId);
+
+                    if (language != null)
+                    {
+                        existingBook.BookLanguages.Add(new BookLanguage
+                        {
+                            LanguageId = languageId,
+                            Language = language
+                        });
                     }
                 }
             }

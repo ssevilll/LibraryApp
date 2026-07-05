@@ -1,12 +1,15 @@
 ﻿namespace LibraryManagement.DataAccess.Models
 {
-    public class Librarian: AuditableEntity
+    public class Librarian : AuditableEntity
     {
-        public string Name { get; set; } = null!;
-        public string Email { get; set; } = null!;
-        public string PhoneNumber { get; set; } = null!;
-        public bool IsBlocked { get; set; } = false;
-        public bool IsActive { get; set; } = true;
+        public string UserId { get; set; } = null!;
+        public AppUser User { get; set; } = null!;
+
+        public decimal Salary { get; set; }
+
+        public bool IsBlocked { get; set; }
+        public bool IsActive { get; set; }
+
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
     }

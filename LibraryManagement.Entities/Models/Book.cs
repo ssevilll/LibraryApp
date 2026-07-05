@@ -20,7 +20,7 @@ namespace LibraryManagement.DataAccess.Models
         public Author Author { get; set; } = null!;
         public List<Image> AdditionalImages { get; set; } = new List<Image>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
-        public List<Language> Languages { get; set; } = new List<Language>();
+        public List<BookLanguage> BookLanguages { get; set; } = new List<BookLanguage>();
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
     }

@@ -417,6 +417,13 @@
                       "format": "uuid"
                     }
                   },
+                  "LanguageIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
                   "MainImage": {
                     "type": "string",
                     "format": "binary"
@@ -459,6 +466,9 @@
                   "style": "form"
                 },
                 "GenreIds": {
+                  "style": "form"
+                },
+                "LanguageIds": {
                   "style": "form"
                 },
                 "MainImage": {
@@ -560,6 +570,13 @@
                       "format": "uuid"
                     }
                   },
+                  "LanguageIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
                   "MainImage": {
                     "type": "string",
                     "format": "binary"
@@ -604,6 +621,9 @@
                 "GenreIds": {
                   "style": "form"
                 },
+                "LanguageIds": {
+                  "style": "form"
+                },
                 "MainImage": {
                   "style": "form"
                 },
@@ -634,6 +654,18 @@
               "format": "uuid"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Language": {
+      "get": {
+        "tags": [
+          "Language"
         ],
         "responses": {
           "200": {
