@@ -51,7 +51,6 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<Library, LibraryReturnDto>()
                 .ForMember(dest=>dest.StudyRooms, opt => opt.MapFrom(src => src.StudyRooms.Select(x => new StudyRoomReturnDto
                 {
-                    Id = x.Id,
                     Name = x.Name,
                     Capacity = x.Capacity,
                     IsAvailable = x.IsAvailable
@@ -119,6 +118,23 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore())
                 .ForMember(d => d.RoomReservations, o => o.Ignore())
                 .ForMember(d => d.Borrowings, o => o.Ignore());
+
+            //StudyRoom mappings
+            CreateMap<StudyRoomCreateDto, StudyRoom>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.Library, o => o.Ignore())
+                .ForMember(d => d.RoomReservations, o => o.Ignore())
+                .ForMember(d => d.RoomAmenities, o => o.Ignore());
+
+            CreateMap<StudyRoomUpdateDto, StudyRoom>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.Library, o => o.Ignore())
+                .ForMember(d => d.RoomReservations, o => o.Ignore())
+                .ForMember(d => d.RoomAmenities, o => o.Ignore());
+
+            CreateMap<StudyRoom, StudyRoomReturnDto>()
+                .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.Library.Name))
+                .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()));
         }
     }
 }

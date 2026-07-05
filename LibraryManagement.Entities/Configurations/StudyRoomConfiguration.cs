@@ -23,6 +23,13 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasForeignKey(sr => sr.LibraryId)
                 .OnDelete(DeleteBehavior.Cascade);
             builder.HasKey(sr => sr.Id);
+            builder.HasMany(sr => sr.RoomReservations)
+                .WithOne(rr => rr.StudyRoom)
+                .HasForeignKey(rr => rr.StudyRoomId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasMany(r => r.RoomAmenities)
+               .WithOne(ra => ra.Room)
+               .HasForeignKey(ra => ra.RoomId);
         }
     }
 }

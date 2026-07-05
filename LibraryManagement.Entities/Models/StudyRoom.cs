@@ -8,6 +8,7 @@
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
         public List<RoomReservation> RoomReservations { get; set; } = new List<RoomReservation>();
+        public List<RoomAmenities> RoomAmenities { get; set; } = new List<RoomAmenities>();
 
     }
 }
