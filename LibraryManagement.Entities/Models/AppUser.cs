@@ -11,6 +11,7 @@ namespace LibraryManagement.DataAccess.Models
         public decimal Loan { get; set; } = 0;
         public bool IsSubscribed { get; set; }
         public List<RoomReservation> RoomReservations { get; set; } = new List<RoomReservation>();
+        public List<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
 
     }
 }

@@ -17,9 +17,9 @@ namespace LibraryManagement.Business.Profiles
         {
             //Book mappings
             CreateMap<Book, BookReturnDto>()
-                .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(x => x.Url)))
-                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(x => x.Name)))
-                .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.Languages.Select(x => x.Name)));
+                .ForMember(dest => dest.Languages,opt => opt.MapFrom(src => src.BookLanguages.Where(bl => bl.Language != null).Select(bl => bl.Language.Name).ToList()))
+                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(g => g.Name).ToList()))
+                .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(ai => ai.Url).ToList()));
             CreateMap<BookCreateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -29,7 +29,7 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
-                .ForMember(dest => dest.Languages, opt => opt.Ignore());
+                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore());
             CreateMap<BookUpdateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -39,7 +39,7 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
-                .ForMember(dest => dest.Languages, opt => opt.Ignore());
+                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();
@@ -73,7 +73,15 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
 
             //Librarian mappings
-            CreateMap<Librarian, LibrarianReturnDto>();
+            CreateMap<Librarian, LibrarianReturnDto>()
+                .ForMember(d => d.FullName,
+                    o => o.MapFrom(s => s.User.FullName))
+                .ForMember(d => d.Email,
+                    o => o.MapFrom(s => s.User.Email))
+                .ForMember(d => d.PhoneNumber,
+                    o => o.MapFrom(s => s.User.PhoneNumber))
+                .ForMember(d => d.LibraryName,
+                    o => o.MapFrom(s => s.Library.Name));
 
             //User mappings
             CreateMap<RegisterDto, AppUser>()
@@ -98,7 +106,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.IsSubscribed, o => o.Ignore())
                 .ForMember(d => d.RefreshToken, o => o.Ignore())
                 .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore())
-                .ForMember(d => d.RoomReservations, o => o.Ignore());
+                .ForMember(d => d.RoomReservations, o => o.Ignore())
+                .ForMember(d => d.Borrowings, o => o.Ignore());
         }
     }
 }

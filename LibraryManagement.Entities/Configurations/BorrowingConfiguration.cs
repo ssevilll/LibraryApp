@@ -9,14 +9,30 @@ namespace LibraryManagement.DataAccess.Configurations
         public void Configure(EntityTypeBuilder<Borrowing> builder)
         {
             builder.HasKey(b => new { b.BookId, b.UserId });
-            builder.Property(b=>b.BorrowedDate)
-                .IsRequired()
+
+            builder.Property(b => b.BorrowedDate)
                 .HasColumnType("datetime2");
-            builder.Property(b=>b.DueDate)
+
+            builder.Property(b => b.DueDate)
                 .HasColumnType("datetime2");
-            builder.Property(b=>b.ReturnedDate)
+
+            builder.Property(b => b.ReturnedDate)
                 .HasColumnType("datetime2");
+
+            builder.Property(b => b.Fine)
+                .HasColumnType("decimal(18,2)");
+
             builder.Ignore(b => b.IsReturned);
+
+            builder
+                .HasOne(b => b.User)
+                .WithMany(u => u.Borrowings)
+                .HasForeignKey(b => b.UserId);
+
+            builder
+                .HasOne(b => b.Book)
+                .WithMany()
+                .HasForeignKey(b => b.BookId);
         }
     }
 }

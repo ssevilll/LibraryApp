@@ -37,6 +37,10 @@ namespace LibraryManagement.DataAccess.Configurations
                 .HasForeignKey(r => r.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(u => u.Borrowings)
+                .WithOne(b => b.User)
+                .HasForeignKey(b => b.UserId);
+
             var hasher = new PasswordHasher<AppUser>();
 
             var admin = new AppUser
