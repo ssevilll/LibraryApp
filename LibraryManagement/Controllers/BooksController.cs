@@ -313,5 +313,92 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [HttpGet("filter")]
+        public async Task<IActionResult> Filter([FromQuery] BookFilterDto filter)
+        {
+            var books = await repository.GetAllAsync(
+                q => q
+                    .Include(b => b.BookLanguages)
+                    .ThenInclude(bl => bl.Language)
+                    .Include(b => b.Genres)
+                    .Include(b => b.AdditionalImages)
+                    .Include(b => b.Author));
+
+            IQueryable<Book> query = books.AsQueryable();
+
+            // Search by book title
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                query = query.Where(x =>
+                    x.Title.ToLower().Contains(filter.Search.ToLower()) || x.Author.Name.ToLower().Contains(filter.Search.ToLower()));
+            }
+
+            // Author
+            if (filter.AuthorId.HasValue)
+            {
+                query = query.Where(x => x.Author.Id == filter.AuthorId);
+            }
+
+            // Genres
+            if (filter.GenreIds != null && filter.GenreIds.Any())
+            {
+                query = query.Where(x =>
+                    x.Genres.Any(g => filter.GenreIds.Contains(g.Id)));
+            }
+
+            // Language
+            if (filter.LanguageId.HasValue)
+            {
+                query = query.Where(x =>
+                    x.BookLanguages.Any(bl => bl.LanguageId == filter.LanguageId));
+            }
+
+            // Page count
+            if (filter.MinPages.HasValue)
+            {
+                query = query.Where(x => x.PageCount >= filter.MinPages);
+            }
+
+            if (filter.MaxPages.HasValue)
+            {
+                query = query.Where(x => x.PageCount <= filter.MaxPages);
+            }
+
+            // Published year
+            if (filter.FromYear.HasValue)
+            {
+                query = query.Where(x => x.PublishedDate.Year >= filter.FromYear);
+            }
+
+            if (filter.ToYear.HasValue)
+            {
+                query = query.Where(x => x.PublishedDate.Year <= filter.ToYear);
+            }
+
+            //todo: implement after comment rating filter
+            // Rating
+            //if (filter.MinRating.HasValue)
+            //{
+            //    query = query.Where(x => x.Rating >= filter.MinRating);
+            //}
+
+            // Available
+            if (filter.AvailableNow == true)
+            {
+                query = query.Where(x =>
+                    !x.Borrowings.Any(b => b.ReturnedDate == null));
+            }
+
+
+            var result = mapper.Map<IEnumerable<BookReturnDto>>(query);
+
+            if (!result.Any())
+            {
+                return NotFound(new { Message = "No books found matching the filter criteria" });
+            }
+
+            return Ok(result);
+        }
+
     }
 }

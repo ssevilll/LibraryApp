@@ -21,6 +21,7 @@ namespace LibraryManagement.DataAccess.Models
         public List<Image> AdditionalImages { get; set; } = new List<Image>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
         public List<BookLanguage> BookLanguages { get; set; } = new List<BookLanguage>();
+        public List<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
     }
