@@ -29,7 +29,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
-                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore());
+                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
             CreateMap<BookUpdateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -39,7 +40,27 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
-                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore());
+                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
+            CreateMap<BookFilterDto, Book>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Title, opt => opt.Ignore())
+                .ForMember(dest => dest.Description, opt => opt.Ignore())
+                .ForMember(dest => dest.PublishedDate, opt => opt.Ignore())
+                .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
+                .ForMember(dest => dest.PageCount, opt => opt.Ignore())
+                .ForMember(dest => dest.Rating, opt => opt.Ignore())
+                .ForMember(dest => dest.IsNew, opt => opt.Ignore())
+                .ForMember(dest => dest.InStock, opt => opt.Ignore())
+                .ForMember(dest => dest.LibraryId, opt => opt.Ignore())
+                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.Author, opt => opt.Ignore())
+                .ForMember(dest => dest.Library, opt => opt.Ignore())
+                .ForMember(dest => dest.Genres, opt => opt.Ignore())
+                .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
+                .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();
