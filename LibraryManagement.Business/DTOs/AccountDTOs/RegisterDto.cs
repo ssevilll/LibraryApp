@@ -9,6 +9,7 @@ namespace LibraryManagement.Business.DTOs.AccountDTOs
         public string Password { get; set; } = null!;
         public string Username { get; set; } = null!;
         public string ConfirmPassword { get; set; } = null!;
+        public bool IsSubscriber { get; set; } = false;
     }
 
     public class RegisterDtoValidator : AbstractValidator<RegisterDto>
