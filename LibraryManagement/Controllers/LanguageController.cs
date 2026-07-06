@@ -10,16 +10,89 @@ namespace LibraryManagement.API.Controllers
         IMapper mapper) : BaseController
     {
         [HttpGet]
-            public async Task<IActionResult> GetLanguages()
+        public async Task<IActionResult> GetLanguages()
+        {
+            var languages = await repository.GetAllAsync();
+
+
+            return Ok(new
             {
-                var languages = await repository.GetAllAsync();
+                Message = "List of languages",
+                Data = languages
+            });
+        }
 
-
-                return Ok(new
+        [HttpPost]
+        public async Task<IActionResult> CreateLanguage(string languageName)
+        {
+            if (string.IsNullOrWhiteSpace(languageName))
+            {
+                return BadRequest(new
                 {
-                    Message = "List of languages",
-                    Data = languages
+                    Message = "Language name is null or empty"
                 });
+            }
+
+            languageName = languageName.Trim();
+
+            if (await repository.IsExistAsync(x => x.Name == languageName))
+            {
+                return Conflict(new
+                {
+                    Message = "Language already exists"
+                });
+            }
+
+            var language = new Language
+            {
+                Name = languageName
+            };
+
+            await repository.AddAsync(language);
+            await repository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message = "Language created successfully",
+                Data = language
+            });
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetLanguageById(Guid id)
+        {
+            var language = await repository.GetByIdAsync(id);
+            if (language == null)
+            {
+                return NotFound(new
+                {
+                    Message = "Language not found"
+                });
+            }
+            return Ok(new
+            {
+                Message = "Language found",
+                Data = language
+            });
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLanguage(Guid id)
+        {
+            var language = await repository.GetByIdAsync(id);
+            if (language == null)
+            {
+                return NotFound(new
+                {
+                    Message = "Language not found"
+                });
+            }
+            repository.Delete(id);
+            await repository.SaveChangesAsync();
+            return Ok(new
+            {
+                Message = "Language deleted successfully"
+            });
         }
     }
 }
