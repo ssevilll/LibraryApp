@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using LibraryManagement.Business.DTOs.AccountDTOs;
+using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Profiles;
 using LibraryManagement.Business.Services;
@@ -86,8 +87,6 @@ namespace LibraryManagement.API
             services.AddFluentValidationAutoValidation();
             services.AddScoped<BorrowingService>();
             //todo: exception handling 
-            //services.AddValidatorsFromAssemblyContaining<EventCreateDtoValidator>();
-            services.AddFluentValidationAutoValidation();
             services.AddValidatorsFromAssemblyContaining<RegisterDtoValidator>();
 
 
