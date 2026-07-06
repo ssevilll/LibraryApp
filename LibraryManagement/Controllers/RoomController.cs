@@ -46,6 +46,17 @@ namespace LibraryManagement.API.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateRoom([FromBody] StudyRoomCreateDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    Message = "Invalid filter data",
+                    Errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+            }
+
             var room = mapper.Map<StudyRoom>(dto);
 
             if (roomRepository.IsExistAsync(r => r.Name == room.Name && r.LibraryId == room.LibraryId).Result)
@@ -84,6 +95,17 @@ namespace LibraryManagement.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateRoom(Guid id, [FromBody] StudyRoomUpdateDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    Message = "Invalid filter data",
+                    Errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+            }
+
             var room = await roomRepository.GetByFilterAsync(
                 r => r.Id == id,
                 q => q.Include(r => r.RoomAmenities));
