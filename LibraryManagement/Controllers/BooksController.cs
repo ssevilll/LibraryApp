@@ -316,6 +316,16 @@ namespace LibraryManagement.API.Controllers
         [HttpGet("filter")]
         public async Task<IActionResult> Filter([FromQuery] BookFilterDto filter)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    Message = "Invalid filter data",
+                    Errors = ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+            }
             var books = await repository.GetAllAsync(
                 q => q
                     .Include(b => b.BookLanguages)
