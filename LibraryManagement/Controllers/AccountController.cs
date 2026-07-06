@@ -4,7 +4,9 @@ using LibraryManagement.Business.DTOs.AccountDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.Helpers;
 using LibraryManagement.Business.Services;
+using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using MailKit;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
@@ -19,7 +21,8 @@ namespace LibraryManagement.API.Controllers
         IConfiguration config,
         JWTService jwtService,
         EmailService emailService,
-        BorrowingService borrowingService
+        BorrowingService borrowingService,
+        IRepository<Subscriber> subscriberRepository
         ) : BaseController
     {
 
@@ -38,6 +41,11 @@ namespace LibraryManagement.API.Controllers
             {
                 return BadRequest(ResponseModelHelper.CreateConflictResponse<string>("User with this email already exists."));
             }
+
+            //if (registerDto.IsSubscriber)
+            //{
+            //    await subscriberRepository.AddAsync(new Subscriber{ Email = registerDto.Email }); 
+            //}
 
             var newUser = mapper.Map<AppUser>(registerDto);
 
