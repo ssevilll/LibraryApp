@@ -42,10 +42,10 @@ namespace LibraryManagement.API.Controllers
                 return BadRequest(ResponseModelHelper.CreateConflictResponse<string>("User with this email already exists."));
             }
 
-            //if (registerDto.IsSubscriber)
-            //{
-            //    await subscriberRepository.AddAsync(new Subscriber{ Email = registerDto.Email }); 
-            //}
+            if (registerDto.IsSubscriber)
+            {
+                await subscriberRepository.AddAsync(new Subscriber { Email = registerDto.Email });
+            }
 
             var newUser = mapper.Map<AppUser>(registerDto);
 
