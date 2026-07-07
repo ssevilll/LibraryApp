@@ -6,6 +6,7 @@ using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.Business.DTOs.ReservationDTOs;
 using LibraryManagement.Business.DTOs.StudyRoomDTOs;
 using LibraryManagement.DataAccess.Models;
 
@@ -151,6 +152,17 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.Library.Name))
                 .ForMember(d => d.LibraryId, o => o.MapFrom(s => s.Library.Id))
                 .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()));
+
+            //Reservation mappings
+            CreateMap<ReservationCreateDto, RoomReservation>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore())
+                .ForMember(d => d.StudyRoom, o => o.Ignore())
+                .ForMember(d => d.Status, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.UpdatedAt, o => o.Ignore())
+                .ForMember(d => d.UserId, o => o.Ignore())
+                .ForMember(d => d.EndTime, o => o.Ignore());
         }
     }
 }
