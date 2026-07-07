@@ -74,6 +74,11 @@ namespace LibraryManagement.DataAccess.Concretes
             return await query.FirstOrDefaultAsync(filter);
         }
 
+        public IQueryable<T> Query()
+        {
+            return table.AsQueryable();
+        }
+
         public void Update(T entity)
         {
             table.Update(entity);

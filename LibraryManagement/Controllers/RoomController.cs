@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.StudyRoomDTOs;
+using LibraryManagement.Business.Helpers;
+using LibraryManagement.DataAccess.Concretes;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -152,6 +154,78 @@ namespace LibraryManagement.API.Controllers
             await roomRepository.SaveChangesAsync();
 
             return NoContent();
+        }
+
+        [HttpGet("filter")]
+        public async Task<IActionResult> Filter([FromQuery] StudyRoomFilterDto filter)
+        {
+
+            IQueryable<StudyRoom> query = roomRepository.Query();
+
+            query = query
+                .Include(r => r.Library)
+                .Include(r => r.RoomAmenities)
+                    .ThenInclude(ra => ra.Amenity)
+                .Include(r => r.RoomReservations);
+
+            if (filter.LibraryId.HasValue)
+            {
+                query = query.Where(r => r.LibraryId == filter.LibraryId);
+            }
+
+            if (filter.MinCapacity.HasValue)
+            {
+                query = query.Where(r => r.Capacity >= filter.MinCapacity);
+            }
+
+            if (filter.AmenityIds?.Any() == true)
+            {
+                query = query.Where(r =>
+                    filter.AmenityIds.All(id =>
+                        r.RoomAmenities.Any(ra => ra.AmenityId == id)));
+            }
+
+            var rooms = await query.ToListAsync();
+
+            // Optional availability badge
+            if (filter.Date.HasValue)
+            {
+                foreach (var room in rooms)
+                {
+                    room.IsAvailable = !room.RoomReservations.Any(r =>
+                        r.ReservationDate == filter.Date.Value);
+                }
+            }
+
+            return Ok(mapper.Map<IEnumerable<StudyRoomReturnDto>>(rooms));
+        }
+
+        [HttpGet("{id}/available-hours")]
+        public async Task<IActionResult> GetAvailableHours(Guid id, [FromQuery] DateOnly date)
+        {
+            var room = await roomRepository.GetByFilterAsync(
+                r => r.Id == id,
+                q => q.Include(r => r.RoomReservations));
+
+            if (room == null)
+                return NotFound();
+
+            var openingHour = 8;
+            var closingHour = 20;
+
+            var reservedHours = room.RoomReservations
+                .Where(r => r.ReservationDate == date)
+                .Select(r => r.StartTime.Hours)
+                .ToHashSet();
+
+            var hours = Enumerable.Range(openingHour, closingHour - openingHour)
+                .Select(hour => new AvailableHourDto
+                {
+                    Hour = $"{hour:00}:00",
+                    Available = !reservedHours.Contains(hour)
+                });
+
+            return Ok(hours);
         }
     }
 }
