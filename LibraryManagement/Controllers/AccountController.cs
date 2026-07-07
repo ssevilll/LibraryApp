@@ -238,7 +238,10 @@ namespace LibraryManagement.API.Controllers
             var token = await userManager.GeneratePasswordResetTokenAsync(user);
             var encodedToken = WebUtility.UrlEncode(token);
             //todo: change the link to the frontend reset password page
-            var resetLink = $"https://localhost:5033/api/Account/resetpassword?email={user.Email}&token={encodedToken}";
+            var frontendUrl = config["Frontend:BaseUrl"];
+
+            var resetLink =
+                $"{frontendUrl}/Account/ResetPassword?email={Uri.EscapeDataString(user.Email!)}&token={encodedToken}";
 
             await emailService.SendEmailAsync(email,
                                               "Reset your password",
