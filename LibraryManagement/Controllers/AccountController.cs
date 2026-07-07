@@ -22,7 +22,8 @@ namespace LibraryManagement.API.Controllers
         JWTService jwtService,
         EmailService emailService,
         BorrowingService borrowingService,
-        IRepository<Subscriber> subscriberRepository
+        IRepository<Subscriber> subscriberRepository,
+        IRepository<EmailVerification> emailVerificationRepository
         ) : BaseController
     {
 
@@ -36,20 +37,25 @@ namespace LibraryManagement.API.Controllers
                 return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(error));
             }
 
-            var user = await userManager.FindByEmailAsync(registerDto.Email);
-            if (user != null)
+            var existingUser = await userManager.FindByEmailAsync(registerDto.Email);
+            if (existingUser != null)
             {
-                return BadRequest(ResponseModelHelper.CreateConflictResponse<string>("User with this email already exists."));
+                return BadRequest(ResponseModelHelper.CreateConflictResponse<string>(
+                    "User with this email already exists."));
             }
 
             if (registerDto.IsSubscriber)
             {
-                await subscriberRepository.AddAsync(new Subscriber { Email = registerDto.Email });
+                await subscriberRepository.AddAsync(new Subscriber
+                {
+                    Email = registerDto.Email
+                });
             }
 
             var newUser = mapper.Map<AppUser>(registerDto);
 
             var result = await userManager.CreateAsync(newUser, registerDto.Password);
+
             if (!result.Succeeded)
             {
                 var errors = result.Errors.Select(e => e.Description).ToList();
@@ -58,16 +64,36 @@ namespace LibraryManagement.API.Controllers
 
             await userManager.AddToRoleAsync(newUser, "Member");
 
-            var token = await userManager.GenerateEmailConfirmationTokenAsync(newUser);
-            var encodedToken = WebUtility.UrlEncode(token);
-            var confirmationLink = $"https://localhost:5033/api/Account/confirmemail?email={newUser.Email}&token={encodedToken}";
+            // Generate a 6-digit code
+            var random = new Random();
+            var code = random.Next(100000, 1000000).ToString();
 
-            await emailService.SendEmailAsync(newUser.Email,
-                                              "Confirm your email",
-                                              $"Please confirm your email by clicking <a href='{confirmationLink}'>here</a>.");
+            // Save verification
+            await emailVerificationRepository.AddAsync(new EmailVerification
+            {
+                UserId = newUser.Id,
+                Code = code,
+                ExpiresAt = DateTime.UtcNow.AddMinutes(10),
+                IsUsed = false
+            });
+            await emailVerificationRepository.SaveChangesAsync();
 
-            var responseData = new { Message = "User registered successfully. Please check your email to confirm your account." };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+            // Send email
+            await emailService.SendEmailAsync(
+                newUser.Email!,
+                "Email Verification",
+                $@"
+                <h2>Library Management</h2>
+                <p>Thank you for registering.</p>
+                <p>Your verification code is:</p>
+                <h1>{code}</h1>
+                <p>This code expires in <strong>10 minutes</strong>.</p>
+                <p>If you didn't create this account, you can ignore this email.</p>");
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Registration successful. Please enter the verification code sent to your email."
+            }));
         }
 
 
@@ -104,29 +130,106 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
         }
 
-
-        [HttpGet("confirmemail")]
-        public async Task<IActionResult> ConfirmEmail([FromQuery] string email, [FromQuery] string token)
+        [HttpPost("verify-email")]
+        public async Task<IActionResult> VerifyEmail([FromBody] VerifyEmailDto dto)
         {
-            var user = await userManager.FindByEmailAsync(email);
-            if (user is null)
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
+            var user = await userManager.FindByEmailAsync(dto.Email);
 
-            var decodedToken = WebUtility.UrlDecode(token);
-            var result = await userManager.ConfirmEmailAsync(user, decodedToken);
-
-            if (!result.Succeeded)
+            if (user == null)
             {
-                var errors = result.Errors.Select(e => e.Description).ToList();
-                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(errors));
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>("Invalid email."));
             }
 
-            var responseData = new { Message = "Email confirmed successfully" };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+            var verification = await emailVerificationRepository.GetByFilterAsync(v =>
+                v.UserId == user.Id &&
+                !v.IsUsed);
+
+            if (verification == null)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>("Verification code not found."));
+            }
+
+            if (verification.ExpiresAt < DateTime.UtcNow)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>("Verification code has expired."));
+            }
+
+            if (verification.Code != dto.Code)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>("Invalid verification code."));
+            }
+
+            verification.IsUsed = true;
+            emailVerificationRepository.Update(verification);
+            await emailVerificationRepository.SaveChangesAsync();
+
+            user.EmailConfirmed = true;
+            await userManager.UpdateAsync(user);
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Email verified successfully."
+            }));
         }
 
-        [HttpGet("forgotpassword")]
-        public async Task<IActionResult> ForgotPassword([FromQuery] string email)
+        [HttpPost("resend-verification-code")]
+        public async Task<IActionResult> ResendVerificationCode([FromBody] ResendVerificationDto dto)
+        {
+
+            var user = await userManager.FindByEmailAsync(dto.Email);
+
+            var latestCode = emailVerificationRepository
+                .Query()
+                .Where(v => v.UserId == user.Id)
+                .OrderByDescending(v => v.CreatedAt)
+                .FirstOrDefault();
+
+            if (latestCode != null && latestCode.CreatedAt.AddSeconds(60) > DateTime.UtcNow)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
+                    "Please wait 60 seconds before requesting another code."));
+            }
+
+            if (user == null)
+                return BadRequest("User not found.");
+
+            if (user.EmailConfirmed)
+                return BadRequest("Email is already verified.");
+
+
+            // Invalidate previous unused codes
+            var oldCodes = await emailVerificationRepository.GetAllAsync(v =>
+                v.UserId == user.Id && !v.IsUsed);
+
+            foreach (var code in oldCodes)
+            {
+                code.IsUsed = true;
+                emailVerificationRepository.Update(code);
+            }
+
+            var newCode = Random.Shared.Next(100000, 1000000).ToString();
+
+            await emailVerificationRepository.AddAsync(new EmailVerification
+            {
+                UserId = user.Id,
+                Code = newCode,
+                ExpiresAt = DateTime.UtcNow.AddMinutes(10),
+                IsUsed = false
+            });
+
+            await emailVerificationRepository.SaveChangesAsync();
+
+            await emailService.SendEmailAsync(
+                user.Email!,
+                "Email Verification",
+                $"Your new verification code is <b>{newCode}</b>.");
+
+            return Ok("A new verification code has been sent.");
+        }
+
+
+        [HttpPost("forgotpassword")]
+        public async Task<IActionResult> ForgotPassword([FromBody] string email)
         {
             var user = await userManager.FindByEmailAsync(email);
             if (user is null)

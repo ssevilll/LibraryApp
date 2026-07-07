@@ -1,37 +1,16 @@
 [
   {
     "ContainingType": "LibraryManagement.API.Controllers.AccountController",
-    "Method": "ConfirmEmail",
-    "RelativePath": "api/Account/confirmemail",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "email",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "token",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
     "Method": "ForgotPassword",
     "RelativePath": "api/Account/forgotpassword",
-    "HttpMethod": "GET",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "email",
         "Type": "System.String",
-        "IsRequired": false
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
@@ -63,6 +42,22 @@
       {
         "Name": "registerDto",
         "Type": "LibraryManagement.Business.DTOs.AccountDTOs.RegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "ResendVerificationCode",
+    "RelativePath": "api/Account/resend-verification-code",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.AccountDTOs.ResendVerificationDto",
         "IsRequired": true
       }
     ],
@@ -111,6 +106,22 @@
       {
         "Name": "returnBookDto",
         "Type": "LibraryManagement.Business.DTOs.BookDTOs.BookBorrowDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "VerifyEmail",
+    "RelativePath": "api/Account/verify-email",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.AccountDTOs.VerifyEmailDto",
         "IsRequired": true
       }
     ],
