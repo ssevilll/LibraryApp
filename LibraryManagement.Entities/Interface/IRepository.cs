@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq.Expressions;
 
 namespace LibraryManagement.DataAccess.Interface
 {
@@ -14,6 +9,7 @@ namespace LibraryManagement.DataAccess.Interface
         Task<IList<T>> GetAllAsync(Func<IQueryable<T>, IQueryable<T>>? include = null);
         Task<T?> GetByFilterAsync(Expression<Func<T, bool>> filter, Func<IQueryable<T>, IQueryable<T>>? include = null);
         Task<T?> GetByIdAsync(Guid id);
+        IQueryable<T> Query();
         Task AddAsync(T entity);
         void Delete(Guid id);
         void Update(T entity);
