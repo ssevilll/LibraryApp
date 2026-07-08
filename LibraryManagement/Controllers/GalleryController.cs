@@ -60,6 +60,20 @@ namespace LibraryManagement.API.Controllers
             return CreatedAtAction(nameof(GetGalleryById), new { id = newGallery.Id }, returnDto);
         }
 
-        //todo: delete gallery
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteGallery(Guid id)
+        {
+            var gallery = await galleryRepository.GetByIdAsync(id);
+
+            if (gallery == null)
+                return NotFound();
+
+            fileService.DeleteFile(gallery.Url);
+
+            galleryRepository.Delete(id);
+            await galleryRepository.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }
