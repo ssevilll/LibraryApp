@@ -59,5 +59,7 @@ namespace LibraryManagement.API.Controllers
             var returnDto = mapper.Map<GalleryReturnDto>(newGallery);
             return CreatedAtAction(nameof(GetGalleryById), new { id = newGallery.Id }, returnDto);
         }
+
+        //todo: delete gallery
     }
 }

@@ -11,8 +11,6 @@
 
         public TimeSpan EndTime { get; set; }
 
-        public string Status { get; set; } = "Pending";
-
         public StudyRoom StudyRoom { get; set; } = null!;
         public AppUser User { get; set; } = null!;
     }
