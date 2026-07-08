@@ -8,9 +8,6 @@ namespace LibraryManagement.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<RoomReservation> builder)
         {
-            builder.Property(r => r.Status)
-                .HasMaxLength(20)
-                .IsRequired();
             builder.Property(r => r.ReservationDate)
                 .HasColumnType("date")
                 .IsRequired();

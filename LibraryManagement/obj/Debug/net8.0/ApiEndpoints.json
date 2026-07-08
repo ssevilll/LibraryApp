@@ -454,24 +454,8 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.BooksController",
-    "Method": "ReserveBook",
-    "RelativePath": "api/Books/{id}/reserve",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LibraryManagement.API.Controllers.BooksController",
-    "Method": "ReturnBook",
-    "RelativePath": "api/Books/{id}/return",
+    "Method": "BorrowBook",
+    "RelativePath": "api/Books/{id}/borrow",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -901,6 +885,26 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ReservationController",
+    "Method": "GetAllReservations",
+    "RelativePath": "api/Reservation",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ReservationController",
+    "Method": "GetUserReservations",
+    "RelativePath": "api/Reservation/user",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

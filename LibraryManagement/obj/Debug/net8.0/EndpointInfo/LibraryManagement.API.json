@@ -842,30 +842,7 @@
         }
       }
     },
-    "/api/Books/{id}/reserve": {
-      "post": {
-        "tags": [
-          "Books"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Books/{id}/return": {
+    "/api/Books/{id}/borrow": {
       "post": {
         "tags": [
           "Books"
@@ -1420,6 +1397,28 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Reservation"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Reservation/user": {
+      "get": {
+        "tags": [
+          "Reservation"
+        ],
         "responses": {
           "200": {
             "description": "OK"

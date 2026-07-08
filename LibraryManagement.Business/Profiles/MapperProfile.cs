@@ -164,11 +164,18 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.User, o => o.Ignore())
                 .ForMember(d => d.StudyRoom, o => o.Ignore())
-                .ForMember(d => d.Status, o => o.Ignore())
                 .ForMember(d => d.CreatedAt, o => o.Ignore())
                 .ForMember(d => d.UpdatedAt, o => o.Ignore())
                 .ForMember(d => d.UserId, o => o.Ignore())
                 .ForMember(d => d.EndTime, o => o.Ignore());
+
+            CreateMap<RoomReservation, ReservationReturnDto>()
+                .ForMember(d => d.RoomName, o => o.MapFrom(s => s.StudyRoom.Name))
+                .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.StudyRoom.Library.Name))
+                .ForMember(d => d.UserName, o => o.MapFrom(s => s.User.FullName))
+                .ForMember(d => d.ReservationDate, o => o.MapFrom(s => s.ReservationDate))
+                .ForMember(d => d.StartTime, o => o.MapFrom(s => s.StartTime))
+                .ForMember(d => d.EndTime, o => o.MapFrom(s => s.EndTime));
 
             //Announcement mappings
             CreateMap<Announcement, AnnouncementReturnDto>()

@@ -5,6 +5,7 @@ using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -30,8 +31,7 @@ namespace LibraryManagement.API.Controllers
             bool isReserved = await reservationRepository.IsExistAsync(r =>
                 r.StudyRoomId == dto.StudyRoomId &&
                 r.ReservationDate == dto.ReservationDate &&
-                r.StartTime == dto.StartTime &&
-                r.Status != "Cancelled");
+                r.StartTime == dto.StartTime);
 
             if (isReserved)
                 return BadRequest("This time slot is already reserved.");
@@ -43,11 +43,37 @@ namespace LibraryManagement.API.Controllers
 
             var reservation = mapper.Map<RoomReservation>(dto);
             reservation.UserId = userId;
+            reservation.EndTime = dto.StartTime.Add(TimeSpan.FromHours(1));
 
             await reservationRepository.AddAsync(reservation);
             await reservationRepository.SaveChangesAsync();
 
             return Ok("Reservation created successfully.");
+        }
+
+        [HttpGet("user")]
+        public async Task<IActionResult> GetUserReservations()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId is null)
+                return Unauthorized();
+            var reservations = await reservationRepository.GetAllAsync(r => r.UserId == userId);
+            var reservationDtos = mapper.Map<List<ReservationReturnDto>>(reservations);
+            return Ok(reservationDtos);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllReservations()
+        {
+            var reservations = await reservationRepository.GetAllAsync(q =>
+                q.Include(r => r.StudyRoom)
+                 .ThenInclude(sr => sr.Library)
+                 .Include(r => r.User));
+
+            var reservationDtos = mapper.Map<List<ReservationReturnDto>>(reservations);
+
+            return Ok(reservationDtos);
         }
     }
 }
