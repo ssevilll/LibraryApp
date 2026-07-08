@@ -8,6 +8,7 @@ using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.Business.DTOs.MemberDTOs;
 using LibraryManagement.Business.DTOs.ReservationDTOs;
 using LibraryManagement.Business.DTOs.StudyRoomDTOs;
 using LibraryManagement.DataAccess.Models;
@@ -135,7 +136,9 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.RefreshToken, o => o.Ignore())
                 .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore())
                 .ForMember(d => d.RoomReservations, o => o.Ignore())
-                .ForMember(d => d.Borrowings, o => o.Ignore());
+                .ForMember(d => d.Borrowings, o => o.Ignore())
+                .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber));
+
 
             //StudyRoom mappings
             CreateMap<StudyRoomCreateDto, StudyRoom>()
@@ -197,6 +200,16 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<GalleryCreateDto, Gallery>()
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.Url, o => o.MapFrom(s => s.Photo.FileName));
+
+            //Member mappings
+            CreateMap<AppUser, MemberReturnDto>()
+                .ForMember(d => d.FullName, o => o.MapFrom(s => s.FullName))
+                .ForMember(d => d.Email, o => o.MapFrom(s => s.Email))
+                .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscribed))
+                .ForMember(d => d.Loan, o => o.MapFrom(s => s.Loan))
+                .ForMember(d => d.Balance, o => o.MapFrom(s => s.Balance));
+
+
 
         }
     }
