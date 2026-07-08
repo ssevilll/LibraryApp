@@ -3,6 +3,7 @@ using LibraryManagement.Business.DTOs.AccountDTOs;
 using LibraryManagement.Business.DTOs.AnnouncementDTOs;
 using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.GalleryDTOs;
 using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
@@ -188,6 +189,15 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
                 .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
                 .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
+
+            //Gallery mappings
+            CreateMap<Gallery, GalleryReturnDto>()
+                .ForMember(d => d.Url, o => o.MapFrom(s => s.Url));
+
+            CreateMap<GalleryCreateDto, Gallery>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.Url, o => o.MapFrom(s => s.Photo.FileName));
+
         }
     }
 }
