@@ -414,9 +414,8 @@ namespace LibraryManagement.API.Controllers
             return Ok(result);
         }
 
-        //reserving books
-        [HttpPost("{id}/reserve")]
-        public async Task<IActionResult> ReserveBook(Guid id)
+        [HttpPost("{id}/borrow")]
+        public async Task<IActionResult> BorrowBook(Guid id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             await borrowingService.BorrowBookAsync(userId, id);
@@ -427,16 +426,5 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
-        //returning books
-        [HttpPost("{id}/return")]
-        public async Task<IActionResult> ReturnBook(Guid id)
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            await borrowingService.ReturnBookAsync(userId, id);
-            return Ok(new
-            {
-                Message = "Book returned successfully."
-            });
-        }
     }
 }

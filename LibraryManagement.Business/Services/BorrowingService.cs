@@ -14,8 +14,6 @@ namespace LibraryManagement.Business.Services
     {
         public async Task BorrowBookAsync(string userId, Guid id)
         {
-            // Implement the logic to borrow a book for the user.
-            // This might involve checking if the book is available, creating a borrowing record, etc.
             var user = await userManager.FindByIdAsync(userId);
             if (user == null)
             {
@@ -50,8 +48,6 @@ namespace LibraryManagement.Business.Services
             {
                 UserId = user.Id,
                 BookId = book.Id,
-                BorrowedDate = DateTime.UtcNow,
-                DueDate = DateTime.UtcNow.AddDays(7), // a 7-day borrowing period
                 BookStatus = BorrowStatus.Pending
             });
             book.InStock = false;

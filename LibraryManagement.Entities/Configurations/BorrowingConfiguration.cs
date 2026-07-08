@@ -8,7 +8,7 @@ namespace LibraryManagement.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<Borrowing> builder)
         {
-            builder.HasKey(b => new { b.BookId, b.UserId });
+            builder.HasKey(b => b.Id);
 
             builder.Property(b => b.BorrowedDate)
                 .HasColumnType("datetime2");
