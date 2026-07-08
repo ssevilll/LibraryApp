@@ -1,17 +1,21 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.Interfaces;
+using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace LibraryManagement.API.Controllers
 {
     public class BooksController(IRepository<Book> repository,
         IRepository<Genre> genreRepository,
         IRepository<Language> languageRepository,
+        IRepository<AppUser> userRepository,
         IMapper mapper,
+        BorrowingService borrowingService,
         IFileService fileService) : BaseController
     {
         [HttpGet]
@@ -410,5 +414,29 @@ namespace LibraryManagement.API.Controllers
             return Ok(result);
         }
 
+        //reserving books
+        [HttpPost("{id}/reserve")]
+        public async Task<IActionResult> ReserveBook(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            await borrowingService.BorrowBookAsync(userId, id);
+
+            return Ok(new
+            {
+                Message = "Book borrowing suggestion created successfully. You may pick up your book in 24 hours"
+            });
+        }
+
+        //returning books
+        [HttpPost("{id}/return")]
+        public async Task<IActionResult> ReturnBook(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            await borrowingService.ReturnBookAsync(userId, id);
+            return Ok(new
+            {
+                Message = "Book returned successfully."
+            });
+        }
     }
 }

@@ -268,46 +268,5 @@ namespace LibraryManagement.API.Controllers
             var responseData = new { Message = "Password has been reset successfully." };
             return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
         }
-
-        //reserving a book
-        //todo: authorize member role to reserve a book
-        [HttpPost("reservebook")]
-        public async Task<IActionResult> BorrowBook([FromBody] BookBorrowDto borrowBookDto)
-        {
-            var user = await userManager.FindByEmailAsync(borrowBookDto.UserEmail);
-            if (user is null)
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
-            try
-            {
-                await borrowingService.BorrowBookAsync(borrowBookDto.UserEmail, borrowBookDto.BookTitle);
-            }
-            catch (Exception ex)
-            {
-                //todo: log the exception
-                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(ex.Message));
-            }
-            var responseData = new { Message = "Book has been borrowed successfully." };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
-        }
-
-        //todo: authorize librarian role to return a book
-        [HttpPost("returnbook")]
-        public async Task<IActionResult> ReturnBook([FromBody] BookBorrowDto returnBookDto)
-        {
-            var user = await userManager.FindByEmailAsync(returnBookDto.UserEmail);
-            if (user is null)
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
-            try
-            {
-                await borrowingService.ReturnBookAsync(returnBookDto.UserEmail, returnBookDto.BookTitle);
-            }
-            catch (Exception ex)
-            {
-                //todo : log the exception
-                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(ex.Message));
-            }
-            var responseData = new { Message = "Book has been returned successfully." };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
-        }
     }
 }
