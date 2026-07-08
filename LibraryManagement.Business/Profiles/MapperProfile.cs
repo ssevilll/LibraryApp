@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.AccountDTOs;
+using LibraryManagement.Business.DTOs.AnnouncementDTOs;
 using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.DTOs.GenreDTOs;
@@ -163,6 +164,30 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.UpdatedAt, o => o.Ignore())
                 .ForMember(d => d.UserId, o => o.Ignore())
                 .ForMember(d => d.EndTime, o => o.Ignore());
+
+            //Announcement mappings
+            CreateMap<Announcement, AnnouncementReturnDto>()
+                .ForMember(d => d.AnnounceDate, o => o.MapFrom(s => s.AnnounceDate))
+                .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
+                .ForMember(d => d.Publisher, o => o.MapFrom(s => s.Publisher))
+                .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
+                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
+
+            CreateMap<AnnouncementCreateDto, Announcement>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.AnnounceDate, o => o.Ignore())
+                .ForMember(d => d.Publisher, o => o.MapFrom(s => s.Publisher))
+                .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
+                .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
+                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
+
+            CreateMap<AnnouncementUpdateDto, Announcement>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.AnnounceDate, o => o.MapFrom(s => s.AnnounceDate))
+                .ForMember(d => d.Publisher, o => o.MapFrom(s => s.Publisher))
+                .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
+                .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
+                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
         }
     }
 }
