@@ -3,6 +3,7 @@ using LibraryManagement.Business.DTOs.AccountDTOs;
 using LibraryManagement.Business.DTOs.AnnouncementDTOs;
 using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.BorrowingDTOs;
 using LibraryManagement.Business.DTOs.GalleryDTOs;
 using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
@@ -210,7 +211,28 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Balance, o => o.MapFrom(s => s.Balance));
 
 
+            //Borrowing mappings
+            CreateMap<Borrowing, BorrowingReturnDto>()
+                .ForMember(d => d.BookTitle, o => o.MapFrom(s => s.Book.Title))
+                .ForMember(d => d.UserName, o => o.MapFrom(s => s.User.FullName))
+                .ForMember(d => d.BorrowedDate, o => o.MapFrom(s => s.BorrowedDate))
+                .ForMember(d => d.DueDate, o => o.MapFrom(s => s.DueDate))
+                .ForMember(d => d.ReturnedDate, o => o.MapFrom(s => s.ReturnedDate))
+                .ForMember(d => d.BorrowStatus, o => o.MapFrom(s => s.CurrentStatus))
+                .ForMember(d => d.Fine, o => o.MapFrom(s => s.Fine))
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Id));
 
+            CreateMap<BorrowingUpdateDto, Borrowing>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.Book, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore())
+                .ForMember(d => d.BorrowedDate, o => o.Ignore())
+                .ForMember(d => d.DueDate, o => o.Ignore())
+                .ForMember(d => d.ReturnedDate, o => o.MapFrom(s => s.ReturnedDate))
+                .ForMember(d => d.BookStatus, o => o.MapFrom(s => s.BookStatus))
+                .ForMember(d => d.Fine, o => o.Ignore())
+                .ForMember(d => d.BookId, o => o.Ignore())
+                .ForMember(d => d.UserId, o => o.Ignore());
         }
     }
 }

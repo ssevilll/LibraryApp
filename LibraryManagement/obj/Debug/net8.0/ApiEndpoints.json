@@ -546,6 +546,37 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.BorrowingController",
+    "Method": "GetAllBorrowings",
+    "RelativePath": "api/Borrowing",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.BorrowingController",
+    "Method": "UpdateBorrowing",
+    "RelativePath": "api/Borrowing/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "borrowingDto",
+        "Type": "LibraryManagement.Business.DTOs.BorrowingDTOs.BorrowingUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.GalleryController",
     "Method": "GetAllGalleries",
     "RelativePath": "api/Gallery",
