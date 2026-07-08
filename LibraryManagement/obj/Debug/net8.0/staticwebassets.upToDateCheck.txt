@@ -6,3 +6,6 @@ wwwroot\uploads\books\abc6c33f-6145-43fc-96b2-909ed2e61980.png
 wwwroot\uploads\books\ae1d1393-f343-4911-a8a1-a185a313e7c3.png
 wwwroot\uploads\books\b2d19c2b-9e0b-4915-aaa8-87d4b4cda388.png
 wwwroot\uploads\books\ea1aaa36-6c52-4fd6-9332-91d4fc159efe.png
+wwwroot\uploads\galleries\2467174c-3d04-491e-8f77-d6626004bfe0.png
+wwwroot\uploads\galleries\60402307-74eb-4315-b114-e584d93d14cf.png
+wwwroot\uploads\galleries\7e5001e5-4fc1-4ba3-ab35-a756156bfaf6.png

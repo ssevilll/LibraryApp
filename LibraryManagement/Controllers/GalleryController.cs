@@ -42,6 +42,11 @@ namespace LibraryManagement.API.Controllers
                 return BadRequest();
             }
 
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             var newGallery = mapper.Map<Gallery>(gallery);
 
             if (gallery.Photo != null)
