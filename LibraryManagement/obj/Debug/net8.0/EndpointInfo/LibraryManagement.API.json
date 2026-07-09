@@ -1760,6 +1760,18 @@
           }
         }
       }
+    },
+    "/api/UserStatistics": {
+      "get": {
+        "tags": [
+          "UserStatistics"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {

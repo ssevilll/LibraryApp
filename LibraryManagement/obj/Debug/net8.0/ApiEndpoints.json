@@ -1121,5 +1121,15 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.UserStatisticsController",
+    "Method": "GetStatistics",
+    "RelativePath": "api/UserStatistics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

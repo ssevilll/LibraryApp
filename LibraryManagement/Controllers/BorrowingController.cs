@@ -49,12 +49,15 @@ namespace LibraryManagement.API.Controllers
             {
                 existingBorrowing.ReturnedDate = DateTime.UtcNow;
                 existingBorrowing.BookStatus = BorrowStatus.Returned;
-                existingBorrowing.Fine = (existingBorrowing.DueDate.Value - existingBorrowing.ReturnedDate.Value).Days * 1;
+                existingBorrowing.Book.InStock = true;
+                existingBorrowing.Fine = (existingBorrowing.DueDate.Value < existingBorrowing.ReturnedDate.Value) ? (existingBorrowing.ReturnedDate.Value - existingBorrowing.DueDate.Value).Days * 1 : 0;
+                user.Loan += existingBorrowing.Fine;
             }
 
             if (borrowingDto.BookStatus == BorrowStatus.Borrowed)
             {
                 existingBorrowing.BookStatus = BorrowStatus.Borrowed;
+                existingBorrowing.BorrowedDate = DateTime.UtcNow;
                 existingBorrowing.DueDate = DateTime.UtcNow.AddDays(7); // Example: Set due date to 7 days from now
             }
 
