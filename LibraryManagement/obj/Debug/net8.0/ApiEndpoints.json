@@ -888,6 +888,58 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "GetPayment",
+    "RelativePath": "api/Payment/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "GetHistory",
+    "RelativePath": "api/Payment/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "GetOutstandingBalance",
+    "RelativePath": "api/Payment/outstanding",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "PayLoan",
+    "RelativePath": "api/Payment/pay",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.PaymentDTOs.PayLoanDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.ReservationController",
     "Method": "Reserve",
     "RelativePath": "api/Reservation",

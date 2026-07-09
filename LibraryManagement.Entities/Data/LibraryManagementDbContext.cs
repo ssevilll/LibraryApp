@@ -29,6 +29,7 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<StudyRoom> StudyRooms { get; set; }
         public DbSet<Gallery> Galleries { get; set; }
         public DbSet<EmailVerification> EmailVerifications { get; set; }
+        public DbSet<Payment> Payments { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
