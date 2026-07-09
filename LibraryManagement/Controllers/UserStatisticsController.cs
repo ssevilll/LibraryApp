@@ -1,4 +1,5 @@
 ﻿using LibraryManagement.Business.DTOs.StatisticsDTOs.UserStatisticsDTOs;
+using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -104,7 +105,8 @@ namespace LibraryManagement.API.Controllers
                 DifferenceFromLastYear = borrowedThisYear - borrowedLastYear
             };
 
-            return Ok(dto);
+            return Ok(
+                ResponseModelHelper.CreateSuccessResponse(dto));
         }
     }
 }
