@@ -79,6 +79,9 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<AuthorCreateDto, Author>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Books, opt => opt.Ignore());
+            CreateMap<AuthorUpdateDto, Author>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Books, opt => opt.Ignore());
 
             //Library mappings
             CreateMap<Library, LibraryReturnDto>();
