@@ -17,9 +17,7 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
 
         public List<Guid> GenreIds { get; set; } = [];
         public List<Guid> LanguageIds { get; set; } = [];
-
         public IFormFile? MainImage { get; set; }
 
-        public List<IFormFile>? AdditionalImages { get; set; }
     }
 }

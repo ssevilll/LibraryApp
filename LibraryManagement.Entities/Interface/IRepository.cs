@@ -15,5 +15,7 @@ namespace LibraryManagement.DataAccess.Interface
         void Update(T entity);
         Task<bool> IsExistAsync(Expression<Func<T, bool>> filter);
         Task SaveChangesAsync();
+        void RemoveRange(IEnumerable<T> entities);
+        void Remove(T entity);
     }
 }

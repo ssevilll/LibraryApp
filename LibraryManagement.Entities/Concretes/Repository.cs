@@ -93,5 +93,15 @@ namespace LibraryManagement.DataAccess.Concretes
         {
             return await table.AnyAsync(filter);
         }
+
+        public void RemoveRange(IEnumerable<T> entities)
+        {
+            table.RemoveRange(entities);
+        }
+
+        public void Remove(T entity)
+        {
+            table.Remove(entity);
+        }
     }
 }

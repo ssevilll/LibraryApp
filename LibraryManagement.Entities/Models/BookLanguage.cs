@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace LibraryManagement.DataAccess.Models
+﻿namespace LibraryManagement.DataAccess.Models
 {
-    public class BookLanguage : BaseEntity
+    public class BookLanguage
     {
         public Guid BookId { get; set; }
         public Book Book { get; set; } = null!;
