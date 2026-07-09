@@ -8,8 +8,8 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "email",
-        "Type": "System.String",
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.AccountDTOs.ForgotPasswordDto",
         "IsRequired": true
       }
     ],

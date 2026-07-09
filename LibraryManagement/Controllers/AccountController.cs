@@ -58,8 +58,12 @@ namespace LibraryManagement.API.Controllers
 
             if (!result.Succeeded)
             {
-                var errors = result.Errors.Select(e => e.Description).ToList();
-                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(errors));
+                var errors = result.Errors
+                    .Select(e => e.Description)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
             await userManager.AddToRoleAsync(newUser, "Member");
@@ -95,7 +99,6 @@ namespace LibraryManagement.API.Controllers
                 Message = "Registration successful. Please enter the verification code sent to your email."
             }));
         }
-
 
         [HttpPost("login")]
         public async Task<IActionResult> LoginAsync([FromBody] LoginDto loginDto)
@@ -175,8 +178,19 @@ namespace LibraryManagement.API.Controllers
         [HttpPost("resend-verification-code")]
         public async Task<IActionResult> ResendVerificationCode([FromBody] ResendVerificationDto dto)
         {
-
             var user = await userManager.FindByEmailAsync(dto.Email);
+
+            if (user == null)
+            {
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>(
+                    "User not found."));
+            }
+
+            if (user.EmailConfirmed)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
+                    "Email is already verified."));
+            }
 
             var latestCode = emailVerificationRepository
                 .Query()
@@ -184,20 +198,13 @@ namespace LibraryManagement.API.Controllers
                 .OrderByDescending(v => v.CreatedAt)
                 .FirstOrDefault();
 
-            if (latestCode != null && latestCode.CreatedAt.AddSeconds(60) > DateTime.UtcNow)
+            if (latestCode != null &&
+                latestCode.CreatedAt.AddSeconds(60) > DateTime.UtcNow)
             {
                 return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
                     "Please wait 60 seconds before requesting another code."));
             }
 
-            if (user == null)
-                return BadRequest("User not found.");
-
-            if (user.EmailConfirmed)
-                return BadRequest("Email is already verified.");
-
-
-            // Invalidate previous unused codes
             var oldCodes = await emailVerificationRepository.GetAllAsync(v =>
                 v.UserId == user.Id && !v.IsUsed);
 
@@ -224,49 +231,71 @@ namespace LibraryManagement.API.Controllers
                 "Email Verification",
                 $"Your new verification code is <b>{newCode}</b>.");
 
-            return Ok("A new verification code has been sent.");
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "A new verification code has been sent."
+            }));
         }
 
-
         [HttpPost("forgotpassword")]
-        public async Task<IActionResult> ForgotPassword([FromBody] string email)
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
         {
-            var user = await userManager.FindByEmailAsync(email);
-            if (user is null)
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
+            var user = await userManager.FindByEmailAsync(dto.Email);
+
+            if (user == null)
+            {
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>(
+                    "User not found"));
+            }
 
             var token = await userManager.GeneratePasswordResetTokenAsync(user);
             var encodedToken = WebUtility.UrlEncode(token);
-            //todo: change the link to the frontend reset password page
+
             var frontendUrl = config["Frontend:BaseUrl"];
 
             var resetLink =
                 $"{frontendUrl}/Account/ResetPassword?email={Uri.EscapeDataString(user.Email!)}&token={encodedToken}";
 
-            await emailService.SendEmailAsync(email,
-                                              "Reset your password",
-                                              $"You can reset your password by clicking <a href='{resetLink}'>here</a>.");
+            await emailService.SendEmailAsync(
+                user.Email!,
+                "Reset your password",
+                $"You can reset your password by clicking <a href='{resetLink}'>here</a>.");
 
-            var responseData = new { Message = "Password reset link has been sent to your email." };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Password reset link has been sent to your email."
+            }));
         }
 
         [HttpPost("resetpassword")]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto resetDto)
         {
             var user = await userManager.FindByEmailAsync(resetDto.Email);
-            if (user is null)
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>("User not found"));
 
-            var result = await userManager.ResetPasswordAsync(user, resetDto.Token, resetDto.NewPassword);
-            if (!result.Succeeded)
+            if (user == null)
             {
-                var errors = result.Errors.Select(e => e.Description).ToList();
-                return BadRequest(ResponseModelHelper.CreateErrorResponse<string>(errors));
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>(
+                    "User not found"));
             }
 
-            var responseData = new { Message = "Password has been reset successfully." };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+            var decodedToken = WebUtility.UrlDecode(resetDto.Token);
+
+            var result = await userManager.ResetPasswordAsync(
+                user,
+                decodedToken,
+                resetDto.NewPassword);
+
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
+                    result.Errors.Select(e => e.Description).ToList()));
+            }
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Password has been reset successfully."
+            }));
         }
     }
 }
