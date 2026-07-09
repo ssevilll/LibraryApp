@@ -15,5 +15,11 @@ namespace LibraryManagement.DataAccess.Models
         public List<Payment> Payments { get; set; } = new List<Payment>();
         public List<Comment> Comments { get; set; } = new List<Comment>();
         public List<Shelf> Shelves { get; set; } = new List<Shelf>();
+
+        public List<Conversation> MemberConversations { get; set; } = new();
+
+        public List<Conversation> LibrarianConversations { get; set; } = new();
+
+        public List<Message> MessagesSent { get; set; } = new();
     }
 }
