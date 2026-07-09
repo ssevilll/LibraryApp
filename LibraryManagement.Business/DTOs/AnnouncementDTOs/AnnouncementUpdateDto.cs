@@ -6,7 +6,6 @@ namespace LibraryManagement.Business.DTOs.AnnouncementDTOs
     {
         public string Title { get; set; } = null!;
         public string Content { get; set; } = null!;
-        public DateTime AnnounceDate { get; set; }
         public string Publisher { get; set; } = null!;
         public bool IsImportant { get; set; } = false;
     }
@@ -17,8 +16,6 @@ namespace LibraryManagement.Business.DTOs.AnnouncementDTOs
         {
             RuleFor(x => x.Title).NotEmpty().WithMessage("Title is required.");
             RuleFor(x => x.Content).NotEmpty().WithMessage("Content is required.");
-            RuleFor(x => x.AnnounceDate).NotEmpty().WithMessage("AnnounceDate is required.")
-                .Must(date => date > DateTime.Now).WithMessage("AnnounceDate can not be in the past.");
             RuleFor(x => x.Publisher).NotEmpty().WithMessage("Publisher is required.");
         }
     }

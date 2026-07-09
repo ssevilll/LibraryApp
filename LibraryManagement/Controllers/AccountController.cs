@@ -66,7 +66,7 @@ namespace LibraryManagement.API.Controllers
                     ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
-            await userManager.AddToRoleAsync(newUser, "Member");
+            await userManager.AddToRoleAsync(newUser, "MEMBER");
 
             // Generate a 6-digit code
             var random = new Random();

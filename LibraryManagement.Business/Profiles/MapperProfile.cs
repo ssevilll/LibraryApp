@@ -208,11 +208,11 @@ namespace LibraryManagement.Business.Profiles
 
             CreateMap<AnnouncementUpdateDto, Announcement>()
                 .ForMember(d => d.Id, o => o.Ignore())
-                .ForMember(d => d.AnnounceDate, o => o.MapFrom(s => s.AnnounceDate))
                 .ForMember(d => d.Publisher, o => o.MapFrom(s => s.Publisher))
                 .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
                 .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
-                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
+                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant))
+                .ForMember(d => d.AnnounceDate, o => o.Ignore());
 
             //Gallery mappings
             CreateMap<Gallery, GalleryReturnDto>()
