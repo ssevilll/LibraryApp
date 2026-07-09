@@ -12,6 +12,6 @@ namespace LibraryManagement.DataAccess.Models
         public bool IsSubscribed { get; set; }
         public List<RoomReservation> RoomReservations { get; set; } = new List<RoomReservation>();
         public List<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
-
+        public List<Payment> Payments { get; set; } = new List<Payment>();
     }
 }

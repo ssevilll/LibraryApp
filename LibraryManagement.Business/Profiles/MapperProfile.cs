@@ -138,7 +138,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.RefreshTokenExpiry, o => o.Ignore())
                 .ForMember(d => d.RoomReservations, o => o.Ignore())
                 .ForMember(d => d.Borrowings, o => o.Ignore())
-                .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber));
+                .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber))
+                .ForMember(d => d.Payments, o => o.Ignore());
 
 
             //StudyRoom mappings

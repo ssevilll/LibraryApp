@@ -1,0 +1,143 @@
+﻿using LibraryManagement.Business.DTOs.PaymentDTOs;
+using LibraryManagement.DataAccess.Enums;
+using LibraryManagement.DataAccess.Interface;
+using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibraryManagement.API.Controllers
+{
+    [Authorize]
+    public class PaymentController(
+        UserManager<AppUser> userManager,
+        IRepository<Payment> paymentRepository) : BaseController
+    {
+        [HttpGet("outstanding")]
+        public async Task<IActionResult> GetOutstandingBalance()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            return Ok(new
+            {
+                user.Loan,
+                user.Balance
+            });
+        }
+
+        [HttpGet("history")]
+        public async Task<IActionResult> GetHistory()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var payments = await paymentRepository.Query()
+                .Where(x => x.UserId == user.Id)
+                .OrderByDescending(x => x.CreatedAt)
+                .Select(x => new
+                {
+                    x.Id,
+                    x.CreatedAt,
+                    x.Amount,
+                    Type = x.Type.ToString(),
+                    Status = x.Status.ToString(),
+                    x.Description,
+                    x.TransactionId,
+                    x.CardLast4Digits
+                })
+                .ToListAsync();
+
+            return Ok(payments);
+        }
+
+        [HttpPost("pay")]
+        public async Task<IActionResult> PayLoan(PayLoanDto dto)
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            if (dto.Amount <= 0)
+                return BadRequest("Amount must be greater than zero.");
+
+            if (dto.Amount > user.Loan)
+                return BadRequest("Amount exceeds outstanding loan.");
+
+            if (string.IsNullOrWhiteSpace(dto.CardNumber) || dto.CardNumber.Length < 12)
+                return BadRequest("Invalid card number.");
+
+            if (string.IsNullOrWhiteSpace(dto.Cvc))
+                return BadRequest("Invalid CVC.");
+
+            if (dto.ExpiryMonth < 1 || dto.ExpiryMonth > 12)
+                return BadRequest("Invalid expiry month.");
+
+            if (dto.ExpiryYear < DateTime.UtcNow.Year || dto.ExpiryYear > DateTime.UtcNow.Year + 20)
+                return BadRequest("Invalid expiry year.");
+
+            user.Loan -= dto.Amount;
+
+            var payment = new Payment
+            {
+                Id = Guid.NewGuid(),
+                UserId = user.Id,
+                Amount = dto.Amount,
+                CreatedAt = DateTime.UtcNow,
+                Type = PaymentType.Loan,
+                Status = PaymentStatus.Paid,
+                Description = $"Visa ending {dto.CardNumber[^4..]}",
+                CardLast4Digits = dto.CardNumber[^4..],
+                TransactionId = Guid.NewGuid().ToString()
+            };
+
+            await paymentRepository.AddAsync(payment);
+
+            await userManager.UpdateAsync(user);
+            await paymentRepository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message = "Payment successful.",
+                RemainingLoan = user.Loan,
+                PaymentId = payment.Id,
+                payment.TransactionId
+            });
+        }
+
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetPayment(Guid id)
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var payment = await paymentRepository.Query()
+                .Where(x => x.Id == id && x.UserId == user.Id)
+                .Select(x => new
+                {
+                    x.Id,
+                    x.CreatedAt,
+                    x.Amount,
+                    Type = x.Type.ToString(),
+                    Status = x.Status.ToString(),
+                    x.Description,
+                    x.TransactionId,
+                    x.CardLast4Digits
+                })
+                .FirstOrDefaultAsync();
+
+            if (payment == null)
+                return NotFound();
+
+            return Ok(payment);
+        }
+    }
+}
