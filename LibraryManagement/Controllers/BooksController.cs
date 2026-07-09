@@ -14,6 +14,7 @@ namespace LibraryManagement.API.Controllers
         IRepository<Genre> genreRepository,
         IRepository<Language> languageRepository,
         IRepository<AppUser> userRepository,
+        IRepository<Comment> commentRepository,
         IMapper mapper,
         BorrowingService borrowingService,
         IFileService fileService) : BaseController
@@ -44,9 +45,11 @@ namespace LibraryManagement.API.Controllers
                 b => b.Id == id,
                 q => q
                     .Include(b => b.BookLanguages)
-                    .ThenInclude(bl => bl.Language)
+                        .ThenInclude(bl => bl.Language)
                     .Include(b => b.Genres)
-                    .Include(b => b.AdditionalImages));
+                    .Include(b => b.AdditionalImages)
+                    .Include(b => b.Comments)
+                        .ThenInclude(c => c.AppUser));
 
             if (book == null)
             {
@@ -54,6 +57,7 @@ namespace LibraryManagement.API.Controllers
             }
 
             var result = mapper.Map<BookReturnDto>(book);
+
 
             return Ok(new
             {

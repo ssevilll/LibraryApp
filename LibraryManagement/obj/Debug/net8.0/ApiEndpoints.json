@@ -561,6 +561,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.CommentController",
+    "Method": "AddComment",
+    "RelativePath": "api/Comment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.CommentDTOs.CommentCreateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.GalleryController",
     "Method": "GetAllGalleries",
     "RelativePath": "api/Gallery",

@@ -1,4 +1,5 @@
-﻿using LibraryManagement.DataAccess.Models;
+﻿using LibraryManagement.Business.DTOs.CommentDTOs;
+using LibraryManagement.DataAccess.Models;
 
 namespace LibraryManagement.Business.DTOs.BookDTOs
 {
@@ -19,5 +20,6 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public List<string> AdditionalImages { get; set; } = new List<string>();
         public List<string> Genres { get; set; } = new List<string>();
         public List<string> Languages { get; set; } = new List<string>();
+        public List<CommentReturnDto> Comments { get; set; } = new();
     }
 }

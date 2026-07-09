@@ -4,6 +4,7 @@ using LibraryManagement.Business.DTOs.AnnouncementDTOs;
 using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.DTOs.BorrowingDTOs;
+using LibraryManagement.Business.DTOs.CommentDTOs;
 using LibraryManagement.Business.DTOs.GalleryDTOs;
 using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.Business.DTOs.LanguageDTOs;
@@ -22,7 +23,7 @@ namespace LibraryManagement.Business.Profiles
         {
             //Book mappings
             CreateMap<Book, BookReturnDto>()
-                .ForMember(dest => dest.Languages,opt => opt.MapFrom(src => src.BookLanguages.Where(bl => bl.Language != null).Select(bl => bl.Language.Name).ToList()))
+                .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.BookLanguages.Where(bl => bl.Language != null).Select(bl => bl.Language.Name).ToList()))
                 .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(g => g.Name).ToList()))
                 .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(ai => ai.Url).ToList()));
             CreateMap<BookCreateDto, Book>()
@@ -35,7 +36,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
-                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
+                .ForMember(dest => dest.Comments, opt => opt.Ignore());
             CreateMap<BookUpdateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -46,7 +48,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
-                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
+                .ForMember(dest => dest.Comments, opt => opt.Ignore());
             CreateMap<BookFilterDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Title, opt => opt.Ignore())
@@ -65,7 +68,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
-                .ForMember(dest => dest.Borrowings, opt => opt.Ignore());
+                .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
+                .ForMember(dest => dest.Comments, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();
@@ -139,7 +143,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.RoomReservations, o => o.Ignore())
                 .ForMember(d => d.Borrowings, o => o.Ignore())
                 .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber))
-                .ForMember(d => d.Payments, o => o.Ignore());
+                .ForMember(d => d.Payments, o => o.Ignore())
+                .ForMember(d => d.Comments, o => o.Ignore());
 
 
             //StudyRoom mappings
@@ -241,6 +246,10 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Fine, o => o.Ignore())
                 .ForMember(d => d.BookId, o => o.Ignore())
                 .ForMember(d => d.UserId, o => o.Ignore());
+
+            //comment mappings
+            CreateMap<Comment, CommentReturnDto>()
+                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.AppUser.FullName));
         }
     }
 }

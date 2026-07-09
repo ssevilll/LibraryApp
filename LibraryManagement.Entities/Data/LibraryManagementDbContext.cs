@@ -30,6 +30,7 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<Gallery> Galleries { get; set; }
         public DbSet<EmailVerification> EmailVerifications { get; set; }
         public DbSet<Payment> Payments { get; set; }
+        public DbSet<Comment> Comments { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

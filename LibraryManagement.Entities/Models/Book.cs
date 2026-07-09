@@ -24,5 +24,6 @@ namespace LibraryManagement.DataAccess.Models
         public List<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
+        public List<Comment> Comments { get; set; } = new List<Comment>();
     }
 }
