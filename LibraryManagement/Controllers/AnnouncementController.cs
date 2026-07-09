@@ -1,10 +1,11 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.AnnouncementDTOs;
+using LibraryManagement.Business.Helpers;
 using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using static Org.BouncyCastle.Crypto.Engines.SM2Engine;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -13,77 +14,115 @@ namespace LibraryManagement.API.Controllers
         IMapper mapper,
         EmailService emailService,
         IRepository<Subscriber> subscriberRepository
-        ) : BaseController
+    ) : BaseController
     {
         [HttpGet]
         public async Task<IActionResult> GetAllAnnouncements()
         {
             var announcements = await announcementRepository.GetAllAsync();
             var dto = mapper.Map<List<AnnouncementReturnDto>>(announcements);
-            return Ok(dto);
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateAnnouncement([FromBody] AnnouncementCreateDto createDto)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState);
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(errors));
             }
+
             var announcement = mapper.Map<Announcement>(createDto);
             announcement.AnnounceDate = DateTime.UtcNow;
+
             await announcementRepository.AddAsync(announcement);
             await announcementRepository.SaveChangesAsync();
+
             if (announcement.IsImportant)
             {
                 var subscribers = await subscriberRepository.GetAllAsync();
+
                 foreach (var subscriber in subscribers)
                 {
                     await emailService.SendEmailAsync(
                         subscriber.Email!,
-                        "Email Verification",
+                        "Important Announcement",
                         $@"
                         <h2>Library Management</h2>
                         <p>Dear subscriber,</p>
                         <p>A new announcement has been made:</p>
-                        <h1>{announcement.Title}</h1>
+                        <h3>{announcement.Title}</h3>
                         <p>{announcement.Content}</p>
                         <p>This announcement was made on <strong>{announcement.AnnounceDate}</strong>.</p>");
                 }
             }
+
             var dto = mapper.Map<AnnouncementReturnDto>(announcement);
-            return CreatedAtAction(nameof(GetAllAnnouncements), new { id = announcement.Id }, dto);
+
+            return CreatedAtAction(
+                nameof(GetAllAnnouncements),
+                new { id = announcement.Id },
+                ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAnnouncement(Guid id)
         {
             var announcement = await announcementRepository.GetByIdAsync(id);
+
             if (announcement == null)
             {
-                return NotFound();
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>(
+                    "Announcement not found."));
             }
+
             announcementRepository.Delete(id);
             await announcementRepository.SaveChangesAsync();
-            return NoContent();
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Announcement deleted successfully."
+            }));
         }
 
-        [HttpPut]
+        [Authorize(Roles = "ADMIN")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdateAnnouncement(Guid id, [FromBody] AnnouncementUpdateDto updateDto)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState);
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(errors));
             }
+
             var announcement = await announcementRepository.GetByIdAsync(id);
+
             if (announcement == null)
             {
-                return NotFound();
+                return NotFound(ResponseModelHelper.CreateNotFoundResponse<string>(
+                    "Announcement not found."));
             }
+
             mapper.Map(updateDto, announcement);
+
             announcementRepository.Update(announcement);
             await announcementRepository.SaveChangesAsync();
-            return NoContent();
+
+            var dto = mapper.Map<AnnouncementReturnDto>(announcement);
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
     }
 }

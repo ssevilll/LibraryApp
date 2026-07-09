@@ -230,6 +230,29 @@
             "description": "OK"
           }
         }
+      }
+    },
+    "/api/Announcement/{id}": {
+      "delete": {
+        "tags": [
+          "Announcement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       },
       "put": {
         "tags": [
@@ -238,7 +261,8 @@
         "parameters": [
           {
             "name": "id",
-            "in": "query",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -264,29 +288,6 @@
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Announcement/{id}": {
-      "delete": {
-        "tags": [
-          "Announcement"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -2010,10 +2011,6 @@
           "content": {
             "type": "string",
             "nullable": true
-          },
-          "announceDate": {
-            "type": "string",
-            "format": "date-time"
           },
           "publisher": {
             "type": "string",
