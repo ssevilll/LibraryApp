@@ -25,5 +25,6 @@ namespace LibraryManagement.DataAccess.Models
         public Guid LibraryId { get; set; }
         public Library Library { get; set; } = null!;
         public List<Comment> Comments { get; set; } = new List<Comment>();
+        public List<ShelfBook> ShelfBooks { get; set; } = new List<ShelfBook>();
     }
 }
