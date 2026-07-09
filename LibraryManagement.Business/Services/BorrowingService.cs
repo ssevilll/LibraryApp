@@ -50,7 +50,6 @@ namespace LibraryManagement.Business.Services
                 BookId = book.Id,
                 BookStatus = BorrowStatus.Pending
             });
-            book.InStock = false;
             await borrowingRepository.SaveChangesAsync();
             await bookRepository.SaveChangesAsync();
         }
