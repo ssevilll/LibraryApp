@@ -251,7 +251,7 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.User, o => o.Ignore())
                 .ForMember(d => d.BorrowedDate, o => o.Ignore())
                 .ForMember(d => d.DueDate, o => o.Ignore())
-                .ForMember(d => d.ReturnedDate, o => o.MapFrom(s => s.ReturnedDate))
+                .ForMember(d => d.ReturnedDate, o => o.Ignore())
                 .ForMember(d => d.BookStatus, o => o.MapFrom(s => s.BookStatus))
                 .ForMember(d => d.Fine, o => o.Ignore())
                 .ForMember(d => d.BookId, o => o.Ignore())
