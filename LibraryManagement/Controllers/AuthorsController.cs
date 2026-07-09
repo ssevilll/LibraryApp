@@ -4,20 +4,20 @@ using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
-using LibraryManagement.DataAccess.Models.Response;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
     public class AuthorsController(
-        IRepository<Author> authorrepo,
+        IRepository<Author> authorRepository,
         IMapper mapper) : BaseController
     {
         [HttpGet]
         public async Task<IActionResult> GetAllAuthors()
         {
-            var authors = await authorrepo.GetAllAsync(
+            var authors = await authorRepository.GetAllAsync(
                 q => q
                     .Include(a => a.Books)
                         .ThenInclude(b => b.Genres)
@@ -25,138 +25,165 @@ namespace LibraryManagement.API.Controllers
                         .ThenInclude(b => b.AdditionalImages)
                     .Include(a => a.Books)
                         .ThenInclude(b => b.BookLanguages)
-                        .ThenInclude(bl => bl.Language));
+                        .ThenInclude(bl => bl.Language)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.Comments)
+                        .ThenInclude(c => c.AppUser));
 
-            var authorReturn = mapper.Map<IEnumerable<AuthorReturnDto>>(authors);
+            var authorDtos = mapper.Map<List<AuthorReturnDto>>(authors);
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse(authorReturn));
+            return Ok(ResponseModelHelper.CreateSuccessResponse(authorDtos));
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetAuthorById(Guid id)
         {
-            var author = await authorrepo.GetByFilterAsync(
-                 a => a.Id == id,
-                 q => q
-                     .Include(a => a.Books)
-                         .ThenInclude(b => b.Genres)
-                     .Include(a => a.Books)
-                         .ThenInclude(b => b.AdditionalImages)
-                     .Include(a => a.Books)
+            var author = await authorRepository.GetByFilterAsync(
+                a => a.Id == id,
+                q => q
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.Genres)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.AdditionalImages)
+                    .Include(a => a.Books)
                         .ThenInclude(b => b.BookLanguages)
-                        .ThenInclude(bl => bl.Language));
+                        .ThenInclude(bl => bl.Language)
+                    .Include(a => a.Books)
+                        .ThenInclude(b => b.Comments)
+                        .ThenInclude(c => c.AppUser));
 
             if (author == null)
             {
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<AuthorReturnDto>(
-                    "Author not found."));
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Author not found."));
             }
 
-            var authorReturn = mapper.Map<AuthorReturnDto>(author);
+            var dto = mapper.Map<AuthorReturnDto>(author);
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse(authorReturn));
+            return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
-        //todo: authorize
-        public async Task<IActionResult> CreateAuthor(AuthorCreateDto author)
+        public async Task<IActionResult> CreateAuthor([FromBody] AuthorCreateDto createDto)
         {
-            if (author == null)
+            if (createDto == null)
             {
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<AuthorReturnDto>(
-                    "Request body cannot be null."));
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(
+                        "Request body cannot be null."));
             }
 
             if (!ModelState.IsValid)
             {
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<AuthorReturnDto>(
-                    ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
-                        .ToList()));
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
-            if (await authorrepo.IsExistAsync(a => a.Name == author.Name))
+            if (await authorRepository.IsExistAsync(a => a.Name == createDto.Name))
             {
-                return Conflict(ResponseModelHelper.CreateConflictResponse<AuthorReturnDto>(
-                    "Author with the same name already exists."));
+                return Conflict(
+                    ResponseModelHelper.CreateConflictResponse<string>(
+                        "Author with this name already exists."));
             }
 
-            var authorEntity = mapper.Map<Author>(author);
+            var author = mapper.Map<Author>(createDto);
 
-            await authorrepo.AddAsync(authorEntity);
-            await authorrepo.SaveChangesAsync();
+            await authorRepository.AddAsync(author);
+            await authorRepository.SaveChangesAsync();
 
-            var authorReturn = mapper.Map<AuthorReturnDto>(authorEntity);
+            var dto = mapper.Map<AuthorReturnDto>(author);
 
             return CreatedAtAction(
                 nameof(GetAuthorById),
-                new { id = authorEntity.Id },
-                ResponseModelHelper.CreateSuccessResponse(authorReturn));
+                new { id = author.Id },
+                ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
-        //todo: authorize
-        public async Task<IActionResult> UpdateAuthor(Guid id, AuthorUpdateDto author)
+        public async Task<IActionResult> UpdateAuthor(
+            Guid id,
+            [FromBody] AuthorUpdateDto updateDto)
         {
-            if (author == null)
+            if (updateDto == null)
             {
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(
-                    "Request body cannot be null."));
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(
+                        "Request body cannot be null."));
             }
 
             if (!ModelState.IsValid)
             {
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(
-                    ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
-                        .ToList()));
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
-            var existingAuthor = await authorrepo.GetByIdAsync(id);
+            var author = await authorRepository.GetByIdAsync(id);
 
-            if (existingAuthor == null)
+            if (author == null)
             {
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<object>(
-                    "Author not found."));
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Author not found."));
             }
 
-            if (await authorrepo.IsExistAsync(a => a.Name == author.Name && a.Id != id))
+            if (await authorRepository.IsExistAsync(a =>
+                    a.Name == updateDto.Name &&
+                    a.Id != id))
             {
-                return Conflict(ResponseModelHelper.CreateConflictResponse<object>(
-                    "Author with the same name already exists."));
+                return Conflict(
+                    ResponseModelHelper.CreateConflictResponse<string>(
+                        "Author with this name already exists."));
             }
 
-            existingAuthor.Name = author.Name;
+            mapper.Map(updateDto, author);
 
-            await authorrepo.SaveChangesAsync();
+            authorRepository.Update(author);
+            await authorRepository.SaveChangesAsync();
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse<object>(null));
+            var dto = mapper.Map<AuthorReturnDto>(author);
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
-        //todo: authorize
         public async Task<IActionResult> DeleteAuthor(Guid id)
         {
-            var existingAuthor = await authorrepo.GetByIdAsync(id);
+            var author = await authorRepository.GetByIdAsync(id);
 
-            if (existingAuthor == null)
+            if (author == null)
             {
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<object>(
-                    "Author not found."));
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Author not found."));
             }
 
-            authorrepo.Delete(id);
-            await authorrepo.SaveChangesAsync();
+            authorRepository.Delete(id);
+            await authorRepository.SaveChangesAsync();
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse<object>(null));
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            {
+                Message = "Author deleted successfully."
+            }));
         }
 
         [HttpGet("{id}/books")]
         public async Task<IActionResult> GetBooksByAuthorId(Guid id)
         {
-            var author = await authorrepo.GetByFilterAsync(
+            var author = await authorRepository.GetByFilterAsync(
                 a => a.Id == id,
                 q => q
                     .Include(a => a.Books)
@@ -169,8 +196,9 @@ namespace LibraryManagement.API.Controllers
 
             if (author == null)
             {
-                return NotFound(ResponseModelHelper.CreateNotFoundResponse<object>(
-                    "Author not found."));
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Author not found."));
             }
 
             var books = mapper.Map<List<BookReturnDto>>(author.Books);

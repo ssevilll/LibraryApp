@@ -177,7 +177,7 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "author",
+        "Name": "createDto",
         "Type": "LibraryManagement.Business.DTOs.AuthorDTOs.AuthorCreateDto",
         "IsRequired": true
       }
@@ -214,7 +214,7 @@
         "IsRequired": true
       },
       {
-        "Name": "author",
+        "Name": "updateDto",
         "Type": "LibraryManagement.Business.DTOs.AuthorDTOs.AuthorUpdateDto",
         "IsRequired": true
       }
