@@ -33,6 +33,8 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Shelf> Shelves { get; set; }
         public DbSet<ShelfBook> ShelfBooks { get; set; }
+        public DbSet<Conversation> Conversations { get; set; }
+        public DbSet<Message> Messages { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -41,10 +43,31 @@ namespace LibraryManagement.DataAccess.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Conversation>()
+                .HasOne(c => c.Member)
+                .WithMany(u => u.MemberConversations)
+                .HasForeignKey(c => c.MemberId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Conversation>()
+                .HasOne(c => c.Librarian)
+                .WithMany(u => u.LibrarianConversations)
+                .HasForeignKey(c => c.LibrarianId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Message>()
+                .HasOne(m => m.Conversation)
+                .WithMany(c => c.Messages)
+                .HasForeignKey(m => m.ConversationId);
+
+            modelBuilder.Entity<Message>()
+                .HasOne(m => m.Sender)
+                .WithMany(u => u.MessagesSent)
+                .HasForeignKey(m => m.SenderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(LibraryManagementDbContext).Assembly);
         }
-
-
     }
 }

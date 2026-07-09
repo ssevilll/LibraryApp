@@ -148,7 +148,10 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber))
                 .ForMember(d => d.Payments, o => o.Ignore())
                 .ForMember(d => d.Comments, o => o.Ignore())
-                .ForMember(d => d.Shelves, o => o.Ignore());
+                .ForMember(d => d.Shelves, o => o.Ignore())
+                .ForMember(d => d.MemberConversations, o => o.Ignore())
+                .ForMember(d => d.LibrarianConversations, o => o.Ignore())
+                .ForMember(d => d.MessagesSent, o => o.Ignore());
 
 
             //StudyRoom mappings

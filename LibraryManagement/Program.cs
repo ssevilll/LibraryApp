@@ -1,4 +1,5 @@
 using LibraryManagement.API;
+using LibraryManagement.API.Hubs;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +25,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHub<ChatHub>("/chatHub");
 
 app.Services.GetRequiredService<AutoMapper.IMapper>()
     .ConfigurationProvider.AssertConfigurationIsValid();
