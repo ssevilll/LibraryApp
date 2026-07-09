@@ -31,6 +31,8 @@ namespace LibraryManagement.DataAccess.Data
         public DbSet<EmailVerification> EmailVerifications { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Comment> Comments { get; set; }
+        public DbSet<Shelf> Shelves { get; set; }
+        public DbSet<ShelfBook> ShelfBooks { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

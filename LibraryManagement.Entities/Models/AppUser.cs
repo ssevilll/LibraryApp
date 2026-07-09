@@ -14,5 +14,6 @@ namespace LibraryManagement.DataAccess.Models
         public List<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
         public List<Payment> Payments { get; set; } = new List<Payment>();
         public List<Comment> Comments { get; set; } = new List<Comment>();
+        public List<Shelf> Shelves { get; set; } = new List<Shelf>();
     }
 }
