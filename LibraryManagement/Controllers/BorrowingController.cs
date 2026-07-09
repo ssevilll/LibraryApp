@@ -49,9 +49,42 @@ namespace LibraryManagement.API.Controllers
             {
                 existingBorrowing.ReturnedDate = DateTime.UtcNow;
                 existingBorrowing.BookStatus = BorrowStatus.Returned;
-                existingBorrowing.Book.InStock = true;
                 existingBorrowing.Fine = (existingBorrowing.DueDate.Value < existingBorrowing.ReturnedDate.Value) ? (existingBorrowing.ReturnedDate.Value - existingBorrowing.DueDate.Value).Days * 1 : 0;
                 user.Loan += existingBorrowing.Fine;
+                existingBorrowing.Book.InStock = true;
+                if (existingBorrowing.Fine > 0)
+                {
+                    await emailService.SendEmailAsync(
+                        user.Email!,
+                        "Book Returned with Fine",
+                        $@"
+                        <h2>Library Management</h2>
+                        <p>You have successfully returned {existingBorrowing.Book.Title}.</p>
+                        <p>Your fine for this borrowing is: ${existingBorrowing.Fine}</p>
+                        <p>Please settle your fine at the earliest convenience.</p>
+                        <p>Thank you for using our library services!</p>
+                        ");
+                }
+                else
+                {
+                    await emailService.SendEmailAsync(
+                        user.Email!,
+                        "Book Returned Confirmation",
+                        $@"
+                        <h2>Library Management</h2>
+                        <p>You have successfully returned {existingBorrowing.Book.Title}.</p>
+                        <p>Thank you for using our library services!</p>
+                        ");
+                }
+                await emailService.SendEmailAsync(
+                    user.Email!,
+                    "Book Returned Confirmation",
+                    $@"
+                    <h2>Library Management</h2>
+                    <p>You have successfully returned {existingBorrowing.Book.Title}.</p>
+                    <p>Your fine for this borrowing is: ${existingBorrowing.Fine}</p>
+                    <p>Thank you for using our library services!</p>
+                    ");
             }
 
             if (borrowingDto.BookStatus == BorrowStatus.Borrowed)
@@ -59,6 +92,17 @@ namespace LibraryManagement.API.Controllers
                 existingBorrowing.BookStatus = BorrowStatus.Borrowed;
                 existingBorrowing.BorrowedDate = DateTime.UtcNow;
                 existingBorrowing.DueDate = DateTime.UtcNow.AddDays(7); // Example: Set due date to 7 days from now
+                existingBorrowing.Book.InStock = false;
+                await emailService.SendEmailAsync(
+                    user.Email!,
+                    "Book Borrowing Confirmation",
+                    $@" 
+                     <h2>Library Management</h2>
+                        <p>You have borrowed {existingBorrowing.Book.Title}</p>
+                        <p>Please return the book by {existingBorrowing.DueDate.Value.ToString("MMMM dd, yyyy")} to avoid any late fees.</p>
+                        <p>Thank you for using our library services!</p>
+                    ");
+                
             }
 
             if (borrowingDto.BookStatus == BorrowStatus.Approved)
@@ -74,6 +118,37 @@ namespace LibraryManagement.API.Controllers
                 <p>Thank you for using our library services!</p>
                 ");
 
+            }
+
+            if (borrowingDto.BookStatus == BorrowStatus.Cancelled)
+            {
+                existingBorrowing.BookStatus = BorrowStatus.Cancelled;
+                existingBorrowing.Book.InStock = true;
+                await emailService.SendEmailAsync(
+                user.Email!,
+                "Book Borrowing Cancelled",
+                $@"
+                <h2>Library Management</h2>
+                <p>Your book borrowing request has been cancelled.</p>
+                <p>If you have any questions, please contact the library staff.</p>
+                <p>Thank you for using our library services!</p>
+                ");
+            }
+
+            if (borrowingDto.BookStatus == BorrowStatus.Overdue)
+            {
+                existingBorrowing.BookStatus = BorrowStatus.Overdue;
+                existingBorrowing.Fine = (DateTime.UtcNow - existingBorrowing.DueDate.Value).Days * 1;
+                user.Loan += existingBorrowing.Fine;
+                await emailService.SendEmailAsync(
+                user.Email!,
+                "Book Borrowing Overdue",
+                $@"
+                <h2>Library Management</h2>
+                <p>Your borrowed book is overdue.</p>
+                <p>Please return the book as soon as possible to avoid further fines.</p>
+                <p>Thank you for using our library services!</p>
+                ");
             }
 
             mapper.Map(borrowingDto, existingBorrowing);
