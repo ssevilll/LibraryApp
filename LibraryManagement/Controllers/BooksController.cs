@@ -1,20 +1,25 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.Helpers;
 using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Services;
+using LibraryManagement.DataAccess.Data;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace LibraryManagement.API.Controllers
 {
-    public class BooksController(IRepository<Book> repository,
+    public class BooksController(
+        IRepository<Book> repository,
         IRepository<Genre> genreRepository,
         IRepository<Language> languageRepository,
         IRepository<AppUser> userRepository,
         IRepository<Comment> commentRepository,
+        IRepository<Image> imageRepository,
         IMapper mapper,
         BorrowingService borrowingService,
         IFileService fileService) : BaseController
@@ -25,17 +30,13 @@ namespace LibraryManagement.API.Controllers
             var books = await repository.GetAllAsync(
                 q => q
                     .Include(b => b.BookLanguages)
-                    .ThenInclude(bl => bl.Language)
+                        .ThenInclude(bl => bl.Language)
                     .Include(b => b.Genres)
                     .Include(b => b.AdditionalImages));
 
             var result = mapper.Map<IEnumerable<BookReturnDto>>(books);
 
-            return Ok(new
-            {
-                Message = "List of books",
-                Data = result
-            });
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
         [HttpGet("{id}")]
@@ -53,42 +54,40 @@ namespace LibraryManagement.API.Controllers
 
             if (book == null)
             {
-                return NotFound(new { Message = "Book not found" });
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Book not found."));
             }
 
             var result = mapper.Map<BookReturnDto>(book);
 
-
-            return Ok(new
-            {
-                Message = "Book details",
-                Data = result
-            });
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
-        //todo: authorize
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateBook([FromForm] BookCreateDto book)
         {
             if (book == null)
             {
-                return BadRequest(new { Message = "Invalid book data" });
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(
+                        "Invalid book data."));
             }
 
             if (!ModelState.IsValid)
             {
-                return BadRequest(new
-                {
-                    Message = "Invalid book data",
-                    Errors = ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
-                });
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
             var newBook = mapper.Map<Book>(book);
 
-            // Genres
             newBook.Genres = new List<Genre>();
 
             if (book.GenreIds != null && book.GenreIds.Any())
@@ -104,7 +103,6 @@ namespace LibraryManagement.API.Controllers
                 }
             }
 
-            // Languages
             newBook.BookLanguages = new List<BookLanguage>();
 
             if (book.LanguageIds != null && book.LanguageIds.Any())
@@ -124,13 +122,12 @@ namespace LibraryManagement.API.Controllers
                 }
             }
 
-            // Main image
             if (book.MainImage != null)
             {
-                newBook.MainImageUrl = await fileService.SaveFileAsync(book.MainImage, "books");
+                newBook.MainImageUrl =
+                    await fileService.SaveFileAsync(book.MainImage, "books");
             }
 
-            // Additional Images
             newBook.AdditionalImages = new List<Image>();
 
             if (book.AdditionalImages != null && book.AdditionalImages.Any())
@@ -156,156 +153,116 @@ namespace LibraryManagement.API.Controllers
             return CreatedAtAction(
                 nameof(GetBookById),
                 new { id = newBook.Id },
-                new
-                {
-                    Message = "Book created successfully",
-                    Data = response
-                });
+                ResponseModelHelper.CreateSuccessResponse(response));
         }
 
-        //todo: authorize
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBook(Guid id, [FromForm] BookUpdateDto book)
         {
             if (book == null)
             {
-                return BadRequest(new { Message = "Invalid book data" });
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>("Invalid book data."));
             }
 
             if (!ModelState.IsValid)
             {
-                return BadRequest(new
-                {
-                    Message = "Invalid book data",
-                    Errors = ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
-                });
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
 
             var existingBook = await repository.GetByFilterAsync(
                 b => b.Id == id,
                 q => q
                     .Include(b => b.Genres)
-                    .Include(b => b.AdditionalImages)
-                    .Include(b => b.BookLanguages));
+                    .Include(b => b.BookLanguages)
+                    .Include(b => b.AdditionalImages));
 
             if (existingBook == null)
             {
-                return NotFound(new { Message = "Book not found" });
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>("Book not found."));
             }
-
-
-            existingBook.Genres.Clear();
 
             if (await repository.IsExistAsync(b =>
                 b.Title == book.Title &&
                 b.AuthorId == book.AuthorId &&
                 b.Id != id))
             {
-                return Conflict(new
+                return Conflict(
+                    ResponseModelHelper.CreateConflictResponse<string>(
+                        "A book with the same title and author already exists."));
+            }
+
+            mapper.Map(book, existingBook);
+
+            existingBook.UpdatedAt = DateTime.UtcNow;
+
+            // Genres
+            existingBook.Genres.Clear();
+
+            foreach (var genreId in book.GenreIds.Distinct())
+            {
+                var genre = await genreRepository.GetByIdAsync(genreId);
+
+                if (genre != null)
+                    existingBook.Genres.Add(genre);
+            }
+
+            // Languages
+            existingBook.BookLanguages.Clear();
+
+            foreach (var languageId in book.LanguageIds.Distinct())
+            {
+                existingBook.BookLanguages.Add(new BookLanguage
                 {
-                    Message = "A book with the same title and author already exists"
+                    BookId = existingBook.Id,
+                    LanguageId = languageId
                 });
             }
 
-            // Update basic properties
-            mapper.Map(book, existingBook);
-
-            // Update genres
-            existingBook.Genres.Clear();
-
-            if (book.GenreIds != null && book.GenreIds.Any())
-            {
-                foreach (var genreId in book.GenreIds)
-                {
-                    var genre = await genreRepository.GetByIdAsync(genreId);
-
-                    if (genre != null)
-                    {
-                        existingBook.Genres.Add(genre);
-                    }
-                }
-            }
-
-            // Update languages
-            existingBook.BookLanguages.Clear();
-
-            if (book.LanguageIds != null && book.LanguageIds.Any())
-            {
-                foreach (var languageId in book.LanguageIds)
-                {
-                    var language = await languageRepository.GetByIdAsync(languageId);
-
-                    if (language != null)
-                    {
-                        existingBook.BookLanguages.Add(new BookLanguage
-                        {
-                            LanguageId = languageId,
-                            Language = language
-                        });
-                    }
-                }
-            }
-
-            // Update main image
+            // Main image
             if (book.MainImage != null)
             {
-                fileService.DeleteFile(existingBook.MainImageUrl);
+                if (!string.IsNullOrWhiteSpace(existingBook.MainImageUrl))
+                    fileService.DeleteFile(existingBook.MainImageUrl);
 
                 existingBook.MainImageUrl =
                     await fileService.SaveFileAsync(book.MainImage, "books");
             }
 
-            // Update additional images
-            if (book.AdditionalImages != null && book.AdditionalImages.Any())
-            {
-                // Delete old image files
-                foreach (var image in existingBook.AdditionalImages)
-                {
-                    fileService.DeleteFile(image.Url);
-                }
-
-                existingBook.AdditionalImages.Clear();
-
-                // Save new images
-                foreach (var image in book.AdditionalImages)
-                {
-                    var imagePath = await fileService.SaveFileAsync(image, "books");
-
-                    existingBook.AdditionalImages.Add(new Image
-                    {
-                        Url = imagePath
-                    });
-                }
-            }
-
-            existingBook.UpdatedAt = DateTime.UtcNow;
-
-            repository.Update(existingBook);
             await repository.SaveChangesAsync();
 
             var response = mapper.Map<BookReturnDto>(existingBook);
 
-            return Ok(new
-            {
-                Message = "Book updated successfully",
-                Data = response
-            });
+            return Ok(ResponseModelHelper.CreateSuccessResponse(response));
         }
 
-        //todo: authorize
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBook(Guid id)
         {
-            var book = await repository.GetByIdAsync(id);
+            var book = await repository.GetByFilterAsync(
+                b => b.Id == id,
+                q => q.Include(b => b.AdditionalImages));
 
             if (book == null)
             {
-                return NotFound(new { Message = "Book not found" });
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Book not found."));
             }
 
-            fileService.DeleteFile(book.MainImageUrl);
+            if (!string.IsNullOrEmpty(book.MainImageUrl))
+            {
+                fileService.DeleteFile(book.MainImageUrl);
+            }
 
             foreach (var image in book.AdditionalImages)
             {
@@ -315,10 +272,10 @@ namespace LibraryManagement.API.Controllers
             repository.Delete(id);
             await repository.SaveChangesAsync();
 
-            return Ok(new
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
             {
-                Message = "Book deleted successfully"
-            });
+                Message = "Book deleted successfully."
+            }));
         }
 
         [HttpGet("filter")]
@@ -326,35 +283,38 @@ namespace LibraryManagement.API.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(new
-                {
-                    Message = "Invalid filter data",
-                    Errors = ModelState.Values
-                        .SelectMany(v => v.Errors)
-                        .Select(e => e.ErrorMessage)
-                });
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(errors));
             }
+
             var books = await repository.GetAllAsync(
                 q => q
                     .Include(b => b.BookLanguages)
-                    .ThenInclude(bl => bl.Language)
+                        .ThenInclude(bl => bl.Language)
                     .Include(b => b.Genres)
                     .Include(b => b.AdditionalImages)
-                    .Include(b => b.Author));
+                    .Include(b => b.Author)
+                    .Include(b => b.Borrowings));
 
             IQueryable<Book> query = books.AsQueryable();
 
-            // Search by book title
+            // Search
             if (!string.IsNullOrWhiteSpace(filter.Search))
             {
                 query = query.Where(x =>
-                    x.Title.ToLower().Contains(filter.Search.ToLower()) || x.Author.Name.ToLower().Contains(filter.Search.ToLower()));
+                    x.Title.ToLower().Contains(filter.Search.ToLower()) ||
+                    x.Author.Name.ToLower().Contains(filter.Search.ToLower()));
             }
 
             // Author
             if (filter.AuthorId.HasValue)
             {
-                query = query.Where(x => x.Author.Id == filter.AuthorId);
+                query = query.Where(x => x.AuthorId == filter.AuthorId);
             }
 
             // Genres
@@ -368,67 +328,67 @@ namespace LibraryManagement.API.Controllers
             if (filter.LanguageId.HasValue)
             {
                 query = query.Where(x =>
-                    x.BookLanguages.Any(bl => bl.LanguageId == filter.LanguageId));
+                    x.BookLanguages.Any(bl =>
+                        bl.LanguageId == filter.LanguageId));
             }
 
-            // Page count
+            // Page Count
             if (filter.MinPages.HasValue)
             {
-                query = query.Where(x => x.PageCount >= filter.MinPages);
+                query = query.Where(x =>
+                    x.PageCount >= filter.MinPages.Value);
             }
 
             if (filter.MaxPages.HasValue)
             {
-                query = query.Where(x => x.PageCount <= filter.MaxPages);
+                query = query.Where(x =>
+                    x.PageCount <= filter.MaxPages.Value);
             }
 
-            // Published year
+            // Published Year
             if (filter.FromYear.HasValue)
             {
-                query = query.Where(x => x.PublishedDate.Year >= filter.FromYear);
+                query = query.Where(x =>
+                    x.PublishedDate.Year >= filter.FromYear.Value);
             }
 
             if (filter.ToYear.HasValue)
             {
-                query = query.Where(x => x.PublishedDate.Year <= filter.ToYear);
+                query = query.Where(x =>
+                    x.PublishedDate.Year <= filter.ToYear.Value);
             }
 
-            //todo: implement after comment rating filter
-            // Rating
-            //if (filter.MinRating.HasValue)
-            //{
-            //    query = query.Where(x => x.Rating >= filter.MinRating);
-            //}
-
-            // Available
+            // Available now
             if (filter.AvailableNow == true)
             {
                 query = query.Where(x =>
                     !x.Borrowings.Any(b => b.ReturnedDate == null));
             }
 
-
             var result = mapper.Map<IEnumerable<BookReturnDto>>(query);
 
             if (!result.Any())
             {
-                return NotFound(new { Message = "No books found matching the filter criteria" });
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "No books found matching the filter criteria."));
             }
 
-            return Ok(result);
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
+        [Authorize]
         [HttpPost("{id}/borrow")]
         public async Task<IActionResult> BorrowBook(Guid id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             await borrowingService.BorrowBookAsync(userId, id);
 
-            return Ok(new
+            return Ok(ResponseModelHelper.CreateSuccessResponse(new
             {
-                Message = "Book borrowing suggestion created successfully. You may pick up your book in 24 hours"
-            });
+                Message = "Book borrowing suggestion created successfully."
+            }));
         }
-
     }
 }

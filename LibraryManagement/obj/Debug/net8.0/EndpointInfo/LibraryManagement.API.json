@@ -666,13 +666,6 @@
                   "MainImage": {
                     "type": "string",
                     "format": "binary"
-                  },
-                  "AdditionalImages": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "binary"
-                    }
                   }
                 }
               },
@@ -711,9 +704,6 @@
                   "style": "form"
                 },
                 "MainImage": {
-                  "style": "form"
-                },
-                "AdditionalImages": {
                   "style": "form"
                 }
               }
