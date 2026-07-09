@@ -37,7 +37,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
                 .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
-                .ForMember(dest => dest.Comments, opt => opt.Ignore());
+                .ForMember(dest => dest.Comments, opt => opt.Ignore())
+                .ForMember(dest => dest.ShelfBooks, opt => opt.Ignore());
             CreateMap<BookUpdateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
@@ -49,7 +50,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
                 .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
-                .ForMember(dest => dest.Comments, opt => opt.Ignore());
+                .ForMember(dest => dest.Comments, opt => opt.Ignore())
+                .ForMember(dest => dest.ShelfBooks, opt => opt.Ignore());
             CreateMap<BookFilterDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Title, opt => opt.Ignore())
@@ -69,7 +71,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
                 .ForMember(dest => dest.Borrowings, opt => opt.Ignore())
-                .ForMember(dest => dest.Comments, opt => opt.Ignore());
+                .ForMember(dest => dest.Comments, opt => opt.Ignore())
+                .ForMember(dest => dest.ShelfBooks, opt => opt.Ignore());
 
             //Author mappings
             CreateMap<Author, AuthorReturnDto>();
@@ -144,7 +147,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Borrowings, o => o.Ignore())
                 .ForMember(d => d.IsSubscribed, o => o.MapFrom(s => s.IsSubscriber))
                 .ForMember(d => d.Payments, o => o.Ignore())
-                .ForMember(d => d.Comments, o => o.Ignore());
+                .ForMember(d => d.Comments, o => o.Ignore())
+                .ForMember(d => d.Shelves, o => o.Ignore());
 
 
             //StudyRoom mappings
