@@ -191,6 +191,18 @@
         }
       }
     },
+    "/api/AdminStatistics": {
+      "get": {
+        "tags": [
+          "AdminStatistics"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Announcement": {
       "get": {
         "tags": [
