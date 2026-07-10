@@ -32,3 +32,4 @@ D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\ne
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.genruntimeconfig.cache
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\ref\LibraryManagement.Presentation.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.sourcelink.json
+D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

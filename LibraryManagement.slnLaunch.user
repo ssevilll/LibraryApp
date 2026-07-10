@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "LibraryManagement\\LibraryManagement.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
