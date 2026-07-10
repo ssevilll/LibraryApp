@@ -278,8 +278,8 @@ namespace LibraryManagement.API.Controllers
             }));
         }
 
-        [HttpGet("filter")]
-        public async Task<IActionResult> Filter([FromQuery] BookFilterDto filter)
+        [HttpPost("filter")]
+        public async Task<IActionResult> Filter([FromBody] BookFilterDto filter)
         {
             if (!ModelState.IsValid)
             {

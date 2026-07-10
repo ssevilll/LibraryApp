@@ -5,6 +5,7 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
 {
     public class BookReturnDto
     {
+        public Guid Id { get; set; }
         public string Title { get; set; } = null!;
         public string Description { get; set; } = null!;
         public DateTime PublishedDate { get; set; }

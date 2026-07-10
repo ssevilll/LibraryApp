@@ -1,0 +1,75 @@
+﻿<div class="container section-tight">
+    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-3 mb-3">
+        <div><div class="eyebrow">Catalog</div><h1 class="mb-0 mt-1" style="font-size:2rem">Books</h1></div>
+        <form class="d-flex flex-grow-1" style="max-width:480px" onsubmit="event.preventDefault();applyQ(this.q.value)">
+            <input class="form-control me-2" type="search" name="q" id="q-input" placeholder="Search title or author..." />
+            <button class="btn btn-accent">Search</button>
+        </form>
+    </div>
+
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <div class="filter-panel">
+                <h6>Genre</h6>
+                <div id="genre-list"></div>
+
+                <h6>Author</h6>
+                <select class="form-select" id="f-author"><option value="">All authors</option></select>
+
+                <h6>Language</h6>
+                <select class="form-select" id="f-lang"><option value="">All</option></select>
+
+                <h6>Page count</h6>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number" class="form-control" id="f-min-pages" placeholder="Min" min="0" />
+                    <span class="text-muted-2">–</span>
+                    <input type="number" class="form-control" id="f-max-pages" placeholder="Max" min="0" />
+                </div>
+
+                <h6>Published year</h6>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number" class="form-control" id="f-min-year" placeholder="From" />
+                    <span class="text-muted-2">–</span>
+                    <input type="number" class="form-control" id="f-max-year" placeholder="To" />
+                </div>
+
+                <h6>Min rating</h6>
+                <input type="range" min="0" max="5" step="0.5" value="0" class="form-range" id="f-rating" />
+                <div class="small text-muted-2"><span id="rating-label">Any</span></div>
+
+                <h6>Availability</h6>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="f-avail" />
+                    <label class="form-check-label" for="f-avail">Available now</label>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-accent" onclick="applyFilters()">Apply filters</button>
+                    <button class="btn btn-ghost" onclick="resetFilters()">Reset</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="col-lg-9">
+            <div id="active-chips" class="mb-3"></div>
+            <div id="results-count" class="text-muted-2 small mb-3"></div>
+            <div class="row g-3" id="book-grid">
+                <div class="card-lib book-card h-100">
+                    <div class="cover">
+                        <img src="http://localhost:5156@b.MainImageUrl" alt="b.Title" loading="lazy" />
+                        <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('b.Id',this)">♥</button>
+                    </div>
+                    <a href="/site/book.html?id=b.Id" class="body" style="color:inherit">
+                        <div class="title">b.Title</div>
+                        <div class="author">b.Description</div>
+                        <div class="meta">
+                            @* @Html.StarRow(b.Rating) *@
+                            @* <span class="avail @(b.InStock ? "ok" : "no")">@(b.InStock ? "Available" : "Borrowed")</span> *@
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <nav class="mt-4 d-flex justify-content-center"><ul class="pagination" id="pager"></ul></nav>
+        </div>
+    </div>
+</div>

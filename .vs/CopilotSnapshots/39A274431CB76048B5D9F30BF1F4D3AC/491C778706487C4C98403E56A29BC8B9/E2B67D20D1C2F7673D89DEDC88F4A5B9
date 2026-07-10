@@ -1,0 +1,129 @@
+﻿@using LibraryMaagement.Presentation.Models
+@using LibraryManagement.Presentation.ViewModels
+@{
+    ViewData["Title"] = "Home Page";
+}
+@model HomeViewModel
+
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="eyebrow mb-3">A neighborhood library network</div>
+                <h1>Quiet rooms, generous shelves,<br />and books worth carrying home.</h1>
+                <p class="lead mt-3">Four branches. One membership. Reserve a room, borrow a book, or just come read in the light by the window.</p>
+                <form class="search-shortcut mt-4" onsubmit="event.preventDefault();window.location.href='/site/books.html?q='+encodeURIComponent(this.q.value)">
+                    <input name="q" type="search" placeholder="Search titles, authors — try 'Astronomy'" />
+                    <button class="btn btn-accent rounded-pill px-3">Search</button>
+                </form>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="row g-3">
+                    <div class="col-6"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=500" class="w-100 rounded-4 shadow-sm" alt="" /></div>
+                    <div class="col-6 pt-5"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500" class="w-100 rounded-4 shadow-sm" alt="" /></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <div class="eyebrow mb-2">About us</div>
+                <h2>A library that belongs to its readers.</h2>
+                <p class="text-muted-2 mt-3">Lumen was founded in 1978 as a single reading room above a bakery. Today it's four branches, half a million books, and — most importantly — a place where anyone can spend an afternoon uninterrupted. Membership is free, forever.</p>
+            </div>
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=900" class="w-100 rounded-4 shadow-sm" alt="Library reading room" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:#f0ede4">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="eyebrow">Our services</div>
+            <h2 class="mt-2">What you can do with your card.</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="svc-card"><div class="svc-icon">📚</div><h5>Borrow Books</h5><p class="text-muted-2 mb-0">Up to 8 titles at a time, 21-day loans, one-tap renewals.</p></div></div>
+            <div class="col-md-4"><div class="svc-card"><div class="svc-icon">🪑</div><h5>Reserve Study Rooms</h5><p class="text-muted-2 mb-0">Quiet rooms, group rooms, and media labs — book them online.</p></div></div>
+            <div class="col-md-4"><div class="svc-card"><div class="svc-icon">🎟️</div><h5>Events & Circles</h5><p class="text-muted-2 mb-0">Reading circles, author nights, and weekend story hours.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="eyebrow">Our locations</div>
+            <h2 class="mt-2">Find your branch.</h2>
+        </div>
+        <div class="row g-3" id="locations-mount">
+            <div class="col-md-6 col-lg-3">
+                <a href="/site/books.html?libraryId=${l.id}" class="text-decoration-none">
+                    <div class="loc-card h-100">
+                        <h5 class="mb-1" style="color:var(--ink)">${l.name}</h5>
+                        <div class="addr">${l.location}</div>
+                        <div class="addr mt-2">${l.phoneNumber}</div>
+                        <div class="mt-3 text-accent" style="color:var(--accent-600);font-weight:600">View books at this branch →</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:#f0ede4">
+    <div class="container">
+        <div class="section-title">
+            <div><div class="eyebrow">Most wanted</div><h2 class="mt-1 mb-0">Currently in demand</h2></div>
+            <a href="/site/books.html" class="text-decoration-none">Browse all →</a>
+        </div>
+            <div class="row-scroll" id="most-wanted">
+            </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <div><div class="eyebrow">Highlighted</div><h2 class="mt-1 mb-0">Chosen by our librarians</h2></div>
+            <a href="/site/books.html" class="text-decoration-none">Browse all →</a>
+        </div>
+        <div class="row-scroll" id="highlighted">
+            @foreach (var b in Model.Highlighted)
+            {
+                <div class="card-lib book-card h-100">
+                    <div class="cover">
+                        <img src="@Url.Content("http://localhost:5156" + b.MainImageUrl)" alt="@b.Title" loading="lazy" />
+                        <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
+                    </div>
+                    <a href="/site/book.html?id=@b.Id" class="body" style="color:inherit">
+                        <div class="title">@b.Title</div>
+                        <div class="author">@b.Description</div>
+                        <div class="meta">
+                            @(b.Rating)
+                            <span class="avail @(b.InStock ? "ok" : "no")">@b.InStock ? "Available" : "Borrowed"</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="recommended-section" style="display:none;background:#f0ede4">
+    <div class="container">
+        <div class="section-title">
+            <div><div class="eyebrow">Recommended for you</div><h2 class="mt-1 mb-0" id="rec-title">Because you've been reading...</h2></div>
+        </div>
+        <div class="row-scroll" id="recommended">
+        </div>
+    </div>
+</section>

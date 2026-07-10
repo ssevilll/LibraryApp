@@ -1,0 +1,58 @@
+﻿const API_BASE = "http://localhost:5156/api";
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadMostWanted();
+    loadLocations();
+});
+
+async function loadMostWanted() {
+
+    try {
+
+        const response = await fetch(`${API_BASE}/Books`);
+
+        if (!response.ok)
+            throw new Error("Failed to load books.");
+
+        const result = await response.json();
+
+        // YOUR BOOKS ARE HERE
+        const books = result.data;
+
+        document.getElementById("most-wanted").innerHTML =
+            books.map(bookCard).join("");
+
+    }
+    catch (e) {
+        console.error(e);
+    }
+}
+
+async function loadLocations() {
+    try {
+        const response = await fetch(`${API_BASE}/Library`);
+
+        if (!response.ok)
+            throw new Error("Failed to load library locations.");
+
+        const libraries = await response.json();
+
+        const locationsHtml = libraries.map(lib => `
+            <div class="col-md-6 col-lg-3">
+                <a href="/site/books.html?libraryId=${lib.id}" class="text-decoration-none">
+                    <div class="loc-card h-100">
+                        <h5 class="mb-1" style="color:var(--ink)">${lib.name}</h5>
+                        <div class="addr">${lib.location}</div>
+                        <div class="addr mt-2">${lib.phoneNumber}</div>
+                        <div class="mt-3 text-accent" style="color:var(--accent-600);font-weight:600">View books at this branch →</div>
+                    </div>
+                </a>
+            </div>
+        `).join("");
+
+        document.getElementById("locations-mount").innerHTML = locationsHtml;
+    }
+    catch (e) {
+        console.error(e);
+    }
+}
