@@ -18,6 +18,7 @@ namespace LibraryMaagement.Presentation
             }
             app.UseStaticFiles();
 
+
             app.UseRouting();
 
             app.UseAuthorization();
