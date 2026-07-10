@@ -21,7 +21,7 @@ public class HomeController : Controller
 
         var response =
             await _client.GetFromJsonAsync<ApiResponse<List<ApiBookModel>>>(
-                "http://localhost:5156/api/books");
+                "http://localhost:5156/api/Books");
 
 
         var libraries =

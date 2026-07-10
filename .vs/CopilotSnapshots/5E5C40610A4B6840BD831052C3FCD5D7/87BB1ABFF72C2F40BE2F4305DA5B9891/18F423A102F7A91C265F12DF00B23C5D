@@ -1,0 +1,127 @@
+﻿@{
+    var email = ViewData["Email"]?.ToString() ?? string.Empty;
+}
+
+<div class="auth-shell">
+    <div class="auth-card text-center">
+        <h2>Verify your email.</h2>
+        <div class="sub">We sent a 6-digit code to <strong id="email-ph">@email</strong>. Enter it below. <br /><span class="text-muted-2 small">(demo code: <code>123456</code>)</span></div>
+        <form id="verifyForm">
+            <div class="code-inputs my-4" id="code-inputs">
+                <input inputmode="numeric" maxlength="1" required />
+                <input inputmode="numeric" maxlength="1" required />
+                <input inputmode="numeric" maxlength="1" required />
+                <input inputmode="numeric" maxlength="1" required />
+                <input inputmode="numeric" maxlength="1" required />
+                <input inputmode="numeric" maxlength="1" required />
+            </div>
+            <button type="button" class="btn btn-accent w-100" id="btn" onclick="doVerify()">Verify</button>
+            <div class="mt-3 small text-muted-2">Didn't get it? <a href="#" onclick="event.preventDefault();resendCode()">Resend code</a></div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const email = "@email";
+    const ApiBaseUrl = "http://localhost:5156/api";
+
+    // Auto-focus next input
+    document.querySelectorAll('#code-inputs input').forEach((input, index, inputs) => {
+        input.addEventListener('input', (e) => {
+            if (e.target.value.length > 0 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    async function doVerify() {
+        const inputs = document.querySelectorAll('#code-inputs input');
+        const code = Array.from(inputs).map(input => input.value).join('');
+
+        if (code.length !== 6) {
+            toast('Please enter all 6 digits');
+            return;
+        }
+
+        const btn = document.getElementById('btn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+
+        try {
+            const response = await fetch(`${ApiBaseUrl}/Account/verify-email`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    code: code
+                })
+            });
+
+            if (response.ok) {
+                toast('Email verified successfully!');
+                setTimeout(() => {
+                    window.location.href = '/Account/Login';
+                }, 1500);
+            } else {
+                const errorData = await response.json();
+                const errorMessage = errorData.errors?.[0] || 'Verification failed. Please try again.';
+                toast(errorMessage);
+                btn.disabled = false;
+                btn.textContent = 'Verify';
+            }
+        } catch (error) {
+            toast('An error occurred. Please try again.');
+            btn.disabled = false;
+            btn.textContent = 'Verify';
+            console.error('Error:', error);
+        }
+    }
+
+    async function resendCode() {
+        try {
+            const response = await fetch(`${ApiBaseUrl}/Account/resend-verification-code`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email
+                })
+            });
+
+            if (response.ok) {
+                toast('Code resent to your email');
+                // Clear inputs
+                document.querySelectorAll('#code-inputs input').forEach(input => input.value = '');
+                document.querySelector('#code-inputs input').focus();
+            } else {
+                const errorData = await response.json();
+                const errorMessage = errorData.errors?.[0] || 'Failed to resend code. Please try again.';
+                toast(errorMessage);
+            }
+        } catch (error) {
+            toast('An error occurred. Please try again.');
+            console.error('Error:', error);
+        }
+    }
+
+    function toast(message) {
+        // Assuming toast function is available in common.js
+        if (typeof window.toast === 'function') {
+            window.toast(message);
+        } else {
+            alert(message);
+        }
+    }
+
+    // Focus on first input when page loads
+    document.querySelector('#code-inputs input').focus();
+</script>

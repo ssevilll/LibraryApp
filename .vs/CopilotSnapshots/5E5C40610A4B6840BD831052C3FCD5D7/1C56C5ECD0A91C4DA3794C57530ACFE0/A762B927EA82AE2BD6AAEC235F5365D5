@@ -1,0 +1,25 @@
+﻿
+<div class="auth-shell">
+    <div class="auth-card">
+        <h2>Create your account.</h2>
+        <div class="sub">Free forever. Takes about a minute.</div>
+        <form onsubmit="event.preventDefault();doRegister(this)">
+            <div class="mb-3"><label class="form-label">Full name</label><input class="form-control" name="fullName" required /></div>
+            <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required /></div>
+            <div class="row g-2 mb-3">
+                <div class="col-6"><label class="form-label">Password</label><input class="form-control" type="password" name="pw" required minlength="6" /></div>
+                <div class="col-6"><label class="form-label">Confirm</label><input class="form-control" type="password" name="pw2" required minlength="6" /></div>
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="news" name="news" checked />
+                <label class="form-check-label" for="news">Subscribe to our newsletter</label>
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="news" name="news" checked />
+                <label class="form-check-label" for="news">Subscribe to our newsletter</label>
+            </div>
+            <button class="btn btn-accent w-100">Create account</button>
+        </form>
+        <div class="text-center mt-3 small text-muted-2">Already have an account? <a href="/site/login.html">Log in</a></div>
+    </div>
+</div>

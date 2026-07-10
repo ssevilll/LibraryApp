@@ -1,0 +1,30 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using LibraryManagement.Presentation.ViewModels;
+
+namespace LibraryManagement.Presentation.Controllers
+{
+    public class AccountController : Controller
+    {
+        public IActionResult Register()
+        {
+            var model = new RegisterViewModel();
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Register(RegisterViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                // Handle registration logic here
+                return RedirectToAction("Index", "Home");
+            }
+            return View(model);
+        }
+
+        public IActionResult VerifyEmail()
+        {
+            return View();
+        }
+    }
+}

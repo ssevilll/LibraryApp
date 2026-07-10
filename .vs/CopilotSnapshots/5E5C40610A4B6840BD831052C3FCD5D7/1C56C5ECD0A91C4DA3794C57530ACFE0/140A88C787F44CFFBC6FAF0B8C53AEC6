@@ -1,0 +1,14 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using LibraryManagement.Presentation.ViewModels;
+
+namespace LibraryManagement.Presentation.Controllers
+{
+    public class AccountController : Controller
+    {
+        public IActionResult Register()
+        {
+            var model = new RegisterViewModel();
+            return View(model);
+        }
+    }
+}
