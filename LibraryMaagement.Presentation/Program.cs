@@ -11,6 +11,10 @@ namespace LibraryMaagement.Presentation
 
             builder.Services.AddHttpClient();
 
+            builder.Services.AddDistributedMemoryCache();
+
+            builder.Services.AddSession();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -18,10 +22,12 @@ namespace LibraryMaagement.Presentation
             {
                 app.UseExceptionHandler("/Home/Error");
             }
+
             app.UseStaticFiles();
 
-
             app.UseRouting();
+
+            app.UseSession();
 
             app.UseAuthorization();
 
