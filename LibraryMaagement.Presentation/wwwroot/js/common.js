@@ -43,7 +43,7 @@ function toast(msg, variant="accent"){
 function bookCard(b){
   return `<div class="card-lib book-card h-100">
     <div class="cover">
-      <img src="http://localhost:5156${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
+      <img src="http://localhost:5156/${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
       <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('${b.id}',this)">♥</button>
     </div>
     <a href="/site/book.html?id=${b.id}" class="body" style="color:inherit">

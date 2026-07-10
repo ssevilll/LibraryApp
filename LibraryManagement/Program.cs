@@ -22,6 +22,9 @@ app.MapScalarApiReference(options =>
 app.UseStaticFiles();
 app.UseSwagger();
 app.UseSwaggerUI();
+
+app.UseCors("MvcPolicy");
+
 app.UseAuthentication();
 app.UseAuthorization();
 

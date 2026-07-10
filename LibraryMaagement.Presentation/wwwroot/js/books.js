@@ -370,6 +370,8 @@ function displayActiveChips(filterDto) {
     if (filterDto.minRating > 0) chips.push(`Rating: ${filterDto.minRating}+`);
     if (filterDto.availableNow) chips.push("Available now");
 
+    console.log(filterDto.minRating);
+
     if (chips.length > 0) {
         chipsContainer.innerHTML = chips.map(chip => 
             `<span class="chip">${chip}</span>`
