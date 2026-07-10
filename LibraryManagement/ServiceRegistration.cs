@@ -24,6 +24,17 @@ namespace LibraryManagement.API
         public static IServiceCollection AddServices (this IServiceCollection services, IConfiguration configuration)
         {
             services.AddControllers();
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("MvcPolicy", policy =>
+                {
+                    policy.WithOrigins("http://localhost:5136")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             services.AddSignalR();
             services.AddEndpointsApiExplorer();
             services.Configure<ApiBehaviorOptions>(options =>

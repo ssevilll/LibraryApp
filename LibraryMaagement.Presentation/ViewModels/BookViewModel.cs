@@ -19,8 +19,8 @@
 
         public bool InStock { get; set; }
 
-        //public List<string> Genres { get; set; } = new();
+        public List<string> Genres { get; set; } = new();
 
-        //public List<string> Languages { get; set; } = new();
+        public List<string> Languages { get; set; } = new();
     }
 }

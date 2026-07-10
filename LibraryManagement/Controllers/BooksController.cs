@@ -361,8 +361,13 @@ namespace LibraryManagement.API.Controllers
             // Available now
             if (filter.AvailableNow == true)
             {
-                query = query.Where(x =>
-                    !x.Borrowings.Any(b => b.ReturnedDate == null));
+                query = query.Where(x => x.InStock == true);
+            }
+
+            // Rating
+            if (filter.MinRating.HasValue)
+            {
+                query = query.Where(x => x.Rating >= (decimal)filter.MinRating.Value);
             }
 
             var result = mapper.Map<IEnumerable<BookReturnDto>>(query);
