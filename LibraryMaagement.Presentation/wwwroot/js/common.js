@@ -46,7 +46,7 @@ function bookCard(b){
       <img src="http://localhost:5156/${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
       <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('${b.id}',this)">♥</button>
     </div>
-    <a href="/site/book.html?id=${b.id}" class="body" style="color:inherit">
+    <a href="/Books/Details/${b.id}" class="body" style="color:inherit">
       <div class="title">${b.title}</div>
       <div class="author">${b.description}</div>
       <div class="meta">

@@ -1,0 +1,189 @@
+﻿@model LibraryManagement.Presentation.ViewModels.BookDetailsViewModel
+
+<div class="container book-hero">
+    <div class="row g-5">
+
+        <!-- LEFT -->
+        <div class="col-md-4 text-center">
+
+            <div class="book-cover-lg mx-auto zoom-cover">
+                <img id="mainCover"
+                     src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")"
+                     alt="@Model.Title" />
+            </div>
+
+            @if (Model.AdditionalImages.Any())
+            {
+                <div class="thumb-row mt-3">
+
+                    <button type="button"
+                            class="thumb active"
+                            data-src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")">
+                        <img src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")"
+                             alt="@Model.Title" />
+                    </button>
+
+                    @foreach (var image in Model.AdditionalImages)
+                    {
+                        <button type="button"
+                                class="thumb"
+                                data-src="http://localhost:5156/@image.TrimStart('/')">
+                            <img src="http://localhost:5156/@image.TrimStart('/')"
+                                 alt="@Model.Title" />
+                        </button>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-md-8">
+
+            @if (Model.IsNew)
+            {
+                <div class="eyebrow">New Arrival</div>
+            }
+
+            <h1 class="mt-2">@Model.Title</h1>
+
+            <div class="mb-3">
+                Rating:
+                <strong>@Model.Rating.ToString("0.0")</strong> ⭐
+            </div>
+
+            <div class="mb-3">
+                @foreach (var genre in Model.Genres)
+                {
+                    <span class="chip-genre">@genre</span>
+                }
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mt-3">
+
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (Model.Rating >= i)
+                    {
+                        <span style="color:gold">★</span>
+                    }
+                    else
+                    {
+                        <span style="color:#ccc">☆</span>
+                    }
+                }
+
+                @if (Model.InStock)
+                {
+                    <span class="badge bg-success">Available</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Borrowed</span>
+                }
+
+            </div>
+
+            <p class="mt-4 text-muted-2"
+               style="font-size:1.02rem;line-height:1.6">
+                @Model.Description
+            </p>
+
+            <dl class="row small text-muted-2 mt-3">
+
+                <dt class="col-sm-3">
+                    Published
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.PublishedDate.ToString("MMMM dd, yyyy")
+                </dd>
+
+                <dt class="col-sm-3">
+                    Pages
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.PageCount
+                </dd>
+
+                <dt class="col-sm-3">
+                    Language
+                </dt>
+
+                <dd class="col-sm-9">
+                    @string.Join(", ", Model.Languages)
+                </dd>
+
+            </dl>
+
+            <div class="d-flex gap-2 mt-4">
+
+                <button class="btn btn-accent px-4"
+                        @(Model.InStock ? "" : "disabled")>
+                    Borrow this book
+                </button>
+
+                <button class="btn btn-outline-accent">
+                    ♥ Save to shelf
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="container section-tight">
+    <div class="section-title"><h3 class="mb-0">Reviews</h3></div>
+    <div id="reviews-mount"></div>
+    <div id="review-form-mount" class="mt-4"></div>
+</div>
+
+<div class="container section">
+    <div class="section-title"><h3 class="mb-0">More books like this</h3></div>
+    <div class="row g-3" id="related-mount">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+            <div class="row g-3" id="book-grid">
+                <!-- Books will be rendered here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (async function(){
+    }
+        // reviews
+    const reviews = await window.api.getReviewsForBook(book.id);
+    document.getElementById("reviews-mount").innerHTML = reviews.length
+      ? reviews.map(r=>`<div class="review-item">
+          <div class="d-flex justify-content-between align-items-center">
+            <div><strong>${r.author}</strong> <span class="text-muted-2 small">· ${fmtDate(r.date)}</span></div>
+            <div>${starRow(r.rating)}</div>
+          </div>
+          <p class="mb-0 mt-2 text-muted-2">${r.text}</p>
+        </div>`).join("")
+      : emptyState("No reviews yet — be the first to write one.","✍️");
+
+    // review form (only members who "borrowed & returned" — demo: shown when logged in)
+    if(user){
+      document.getElementById("review-form-mount").innerHTML = `
+        <div class="card-lib p-4">
+          <h5 class="mb-3">Write a review</h5>
+          <div class="mb-3"><label class="form-label">Your rating</label>
+            <select class="form-select" style="max-width:200px"><option>★★★★★ (5)</option><option>★★★★ (4)</option><option>★★★ (3)</option><option>★★ (2)</option><option>★ (1)</option></select>
+          </div>
+          <div class="mb-3"><label class="form-label">Your review</label>
+            <textarea class="form-control" rows="4" placeholder="What did you think?"></textarea>
+          </div>
+          <button class="btn btn-accent" onclick="event.preventDefault();toast('Review submitted — thank you!')">Submit review</button>
+        </div>`;
+    } else {
+      document.getElementById("review-form-mount").innerHTML = `<div class="text-muted-2 small">Log in to write a review (requires that you've borrowed and returned this title).</div>`;
+    }
+    )();
+
+</script>
