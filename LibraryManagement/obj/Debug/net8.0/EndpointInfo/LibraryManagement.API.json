@@ -1326,6 +1326,18 @@
         }
       }
     },
+    "/api/LibrarianStatistics": {
+      "get": {
+        "tags": [
+          "LibrarianStatistics"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Library": {
       "get": {
         "tags": [
