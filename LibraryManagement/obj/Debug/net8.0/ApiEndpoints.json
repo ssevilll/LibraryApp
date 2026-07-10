@@ -835,6 +835,16 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.LibrarianStatisticsController",
+    "Method": "GetStatistics",
+    "RelativePath": "api/LibrarianStatistics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
     "Method": "GetAllLibraries",
     "RelativePath": "api/Library",
