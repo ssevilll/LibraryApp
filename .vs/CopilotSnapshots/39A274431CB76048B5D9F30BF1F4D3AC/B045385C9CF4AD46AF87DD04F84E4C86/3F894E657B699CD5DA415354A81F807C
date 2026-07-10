@@ -1,0 +1,27 @@
+﻿using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace LibraryMaagement.Presentation.Helpers
+{
+    public static class HtmlHelpers
+    {
+        public static IHtmlContent StarRow(this IHtmlHelper helper, decimal rating)
+        {
+            var full = (int)Math.Floor(rating);
+            var half = rating - full >= 0.5m;
+            var output = "";
+
+            for (int i = 0; i < full; i++)
+                output += "★";
+
+            if (half)
+                output += "☆";
+
+            while (output.Length < 5)
+                output += "·";
+
+            var html = $@"<span class=""rating"" title=""{rating}"">{output} <span class=""text-muted-2"">{rating:F1}</span></span>";
+            return new HtmlString(html);
+        }
+    }
+}

@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lumen Library — Read, Reserve, Return</title>
+    <meta name="description" content="A modern multi-branch library system: browse books, reserve study rooms, and stay in touch with your local library." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/styles.css" rel="stylesheet" />
+</head>
+<body data-nav="@(ViewBag.NavActive ?? "main")">
+    <div id="navbar-mount">
+        <nav class="navbar navbar-lib navbar-expand-lg sticky-top">
+            <div class="container">
+                <a class="brand navbar-brand" href="/site/index.html">Lumen<span class="dot">.</span>Library</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navOffcanvas" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="navOffcanvas">
+                    <div class="offcanvas-header">
+                        <span class="brand">Lumen<span class="dot">.</span>Library</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                            <li class="nav-item"><a class="nav-link" href="/site/index.html">Main</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/site/books.html">Books</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/site/gallery.html">Gallery</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/site/rooms.html">Rooms</a></li>
+                            <li class="nav-item ms-lg-2">
+                                <a class="icon-btn" href="/site/announcements.html" title="Announcements" aria-label="Announcements">
+                                    🔔
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="container">
+            @RenderBody()
+    </div>
+
+    <div id="footer-mount">
+        <footer class="footer">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="brand" style="color:#fff;font-size:1.35rem">Lumen<span style="color:#5eead4">.</span>Library</div>
+                        <p class="mt-3" style="max-width:340px;color:#8fa2a5">A network of neighborhood libraries. Free to join, quiet to read in, generous with books.</p>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <h6>Explore</h6>
+                        <div><a href="/site/books.html">Books</a></div>
+                        <div><a href="/site/rooms.html">Study Rooms</a></div>
+                        <div><a href="/site/gallery.html">Gallery</a></div>
+                        <div><a href="/site/announcements.html">Announcements</a></div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <h6>Account</h6>
+                        <div><a href="/site/login.html">Log in</a></div>
+                        <div><a href="/site/register.html">Register</a></div>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Visit</h6>
+                        <div style="color:#8fa2a5">Four branches, seven days a week. Find your nearest on the main page.</div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="d-flex flex-wrap justify-content-between small" style="color:#7f9295">
+                    <div>© 2025 Lumen Library System</div>
+                    <div>Made with quiet joy.</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/common.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

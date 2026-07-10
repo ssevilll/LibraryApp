@@ -751,93 +751,29 @@
       }
     },
     "/api/Books/filter": {
-      "get": {
+      "post": {
         "tags": [
           "Books"
         ],
-        "parameters": [
-          {
-            "name": "Search",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "AuthorId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "GenreIds",
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "format": "uuid"
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookFilterDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookFilterDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookFilterDto"
               }
             }
-          },
-          {
-            "name": "LanguageId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "MinPages",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "MaxPages",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "FromYear",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "ToYear",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "MinRating",
-            "in": "query",
-            "schema": {
-              "type": "number",
-              "format": "double"
-            }
-          },
-          {
-            "name": "AvailableNow",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -1118,6 +1054,18 @@
               "format": "uuid"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Genre": {
+      "get": {
+        "tags": [
+          "Genre"
         ],
         "responses": {
           "200": {
@@ -2051,6 +1999,63 @@
         "properties": {
           "name": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookFilterDto": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "nullable": true
+          },
+          "authorId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "genreIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "languageId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "minPages": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "maxPages": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fromYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "toYear": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "minRating": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "availableNow": {
+            "type": "boolean",
             "nullable": true
           }
         },

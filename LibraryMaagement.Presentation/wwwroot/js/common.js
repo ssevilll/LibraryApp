@@ -2,11 +2,13 @@
 
 function starRow(r){
   const full = Math.floor(r), half = r - full >= 0.5;
-  let out = "";
-  for(let i=0;i<full;i++) out += "★";
-  if(half) out += "☆";
-  while(out.length<5) out += "·";
-  return `<span class="rating" title="${r}">${out} <span class="text-muted-2">${r.toFixed(1)}</span></span>`;
+  let stars = "";
+  for(let i=0;i<5;i++){
+    if(i<full) stars += `<span class="star filled">★</span>`;
+    else if(i===full && half) stars += `<span class="star half">★</span>`;
+    else stars += `<span class="star empty">☆</span>`;
+  }
+  return `<span class="rating d-inline-flex align-items-center gap-2" title="${r} out of 5 stars">${stars} <span class="text-muted-2 small">${r.toFixed(1)}</span></span>`;
 }
 
 function fmtDate(iso){
@@ -41,12 +43,12 @@ function toast(msg, variant="accent"){
 function bookCard(b){
   return `<div class="card-lib book-card h-100">
     <div class="cover">
-      <img src="${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
+      <img src="http://localhost:5156${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
       <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('${b.id}',this)">♥</button>
     </div>
     <a href="/site/book.html?id=${b.id}" class="body" style="color:inherit">
       <div class="title">${b.title}</div>
-      <div class="author">${b.authorName}</div>
+      <div class="author">${b.description}</div>
       <div class="meta">
         ${starRow(b.rating)}
         <span class="avail ${b.inStock?'ok':'no'}">${b.inStock?'Available':'Borrowed'}</span>

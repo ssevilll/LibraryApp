@@ -1,0 +1,28 @@
+﻿const API_BASE = "http://localhost:5156/api";
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadMostWanted();
+});
+
+async function loadMostWanted() {
+
+    try {
+
+        const response = await fetch(`${API_BASE}/Books`);
+
+        if (!response.ok)
+            throw new Error("Failed to load books.");
+
+        const result = await response.json();
+
+        // YOUR BOOKS ARE HERE
+        const books = result.data;
+
+        document.getElementById("most-wanted").innerHTML =
+            books.map(bookCard).join("");
+
+    }
+    catch (e) {
+        console.error(e);
+    }
+}

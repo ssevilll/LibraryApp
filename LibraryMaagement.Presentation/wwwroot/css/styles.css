@@ -70,7 +70,12 @@ a:hover{color:var(--accent-600)}
 .avail{font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:999px}
 .avail.ok{background:#e2f2e6;color:var(--ok)}
 .avail.no{background:#fbe6e4;color:var(--danger)}
-.rating{color:#c8a24a;font-size:.85rem}
+.rating{color:#c8a24a;font-size:.85rem;display:inline-flex;align-items:center;gap:.4rem}
+.rating .star{display:inline-block;font-size:.9rem;line-height:1;transition:transform .2s ease}
+.rating .star.filled{color:#ffc107}
+.rating .star.half{color:#ffc107;opacity:.65}
+.rating .star.empty{color:#d1d5db;opacity:.5}
+.rating .star:hover{transform:scale(1.15)}
 
 /* Location card */
 .loc-card{padding:1.4rem;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);height:100%}
