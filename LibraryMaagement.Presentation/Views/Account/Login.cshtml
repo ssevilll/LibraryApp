@@ -1,0 +1,13 @@
+﻿<div class="auth-shell">
+    <div class="auth-card">
+        <h2>Welcome back.</h2>
+        <div class="sub">Log in to keep reading where you left off.</div>
+        <form onsubmit="event.preventDefault();doLogin(this)">
+            <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required placeholder="you@example.com" /></div>
+            <div class="mb-2"><label class="form-label">Password</label><input class="form-control" type="password" name="pw" required placeholder="••••••••" /></div>
+            <div class="text-end mb-3"><a href="/site/forgot.html" class="small">Forgot password?</a></div>
+            <button class="btn btn-accent w-100" id="btn">Log in</button>
+        </form>
+        <div class="text-center mt-3 small text-muted-2">Don't have an account? <a href="/site/register.html">Register</a></div>
+    </div>
+</div>
