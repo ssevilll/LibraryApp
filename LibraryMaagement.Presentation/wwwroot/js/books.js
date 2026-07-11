@@ -5,10 +5,23 @@ let allBooks = [];
 let filteredBooks = [];
 const activeFilters = {};
 
-document.addEventListener("DOMContentLoaded", () => {
-    initializeFilters();
-    loadBooks();
+document.addEventListener("DOMContentLoaded", async () => {
+
+    await initializeFilters();
+    await loadBooks();
+
+    const search = getQueryParameter("search");
+
+    if (search) {
+        document.getElementById("q-input").value = search;
+        applyFilters();
+    }
+
 });
+
+function getQueryParameter(name) {
+    return new URLSearchParams(window.location.search).get(name);
+}
 
 async function initializeFilters() {
     try {

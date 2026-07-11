@@ -13,7 +13,8 @@
                 <div class="eyebrow mb-3">A neighborhood library network</div>
                 <h1>Quiet rooms, generous shelves,<br />and books worth carrying home.</h1>
                 <p class="lead mt-3">Four branches. One membership. Reserve a room, borrow a book, or just come read in the light by the window.</p>
-                <form class="search-shortcut mt-4" onsubmit="event.preventDefault();window.location.href='/site/books.html?q='+encodeURIComponent(this.q.value)">
+                <form class="search-shortcut mt-4"
+                      onsubmit="event.preventDefault(); window.location.href='@Url.Action("Index", "Books")?search=' + encodeURIComponent(this.q.value)">
                     <input name="q" type="search" placeholder="Search titles, authors — try 'Astronomy'" />
                     <button class="btn btn-accent rounded-pill px-3">Search</button>
                 </form>
