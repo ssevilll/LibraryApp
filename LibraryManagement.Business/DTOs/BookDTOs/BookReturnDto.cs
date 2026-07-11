@@ -16,7 +16,9 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public bool InStock { get; set; }
 
         public Guid AuthorId { get; set; }
+        public string AuthorName { get; set; } = null!;
         public Guid LibraryId { get; set; }
+        public string LibraryName { get; set; }
 
         public List<string> AdditionalImages { get; set; } = new List<string>();
         public List<string> Genres { get; set; } = new List<string>();

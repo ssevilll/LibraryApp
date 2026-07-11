@@ -45,6 +45,8 @@ namespace LibraryManagement.API.Controllers
             var book = await repository.GetByFilterAsync(
                 b => b.Id == id,
                 q => q
+                    .Include(b => b.Author)
+                    .Include(b => b.Library)
                     .Include(b => b.BookLanguages)
                         .ThenInclude(bl => bl.Language)
                     .Include(b => b.Genres)
@@ -370,6 +372,12 @@ namespace LibraryManagement.API.Controllers
                 query = query.Where(x => x.Rating >= (decimal)filter.MinRating.Value);
             }
 
+            if (filter.GenreNames != null && filter.GenreNames.Any())
+            {
+                query = query.Where(x =>
+                    x.Genres.Any(g => filter.GenreNames.Contains(g.Name)));
+            }
+
             var result = mapper.Map<IEnumerable<BookReturnDto>>(query);
 
             if (!result.Any())
@@ -395,5 +403,6 @@ namespace LibraryManagement.API.Controllers
                 Message = "Book borrowing suggestion created successfully."
             }));
         }
+
     }
 }
