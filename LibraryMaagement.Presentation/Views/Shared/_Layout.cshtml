@@ -246,13 +246,23 @@
                     {
                         <div><a asp-controller="Profile" asp-action="Index">Profile</a></div>
 
-                        <div><a asp-controller="Account" asp-action="Logout">Logout</a></div>
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post"
+                              class="m-0">
+
+                            <button type="submit"
+                                    class="dropdown-item">
+                                Logout
+                            </button>
+
+                        </form>
                     }
                     else
                     {
-                        <div><a asp-controller="Account" asp-action="Login">Log in</a></div>
+                        <div><a href="Account/Login">Log in</a></div>
 
-                        <div><a asp-controller="Account" asp-action="Register">Register</a></div>
+                        <div><a href="Account/Register">Register</a></div>
                     }
 
                 </div>
