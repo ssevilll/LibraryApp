@@ -23,6 +23,8 @@
             public Guid AuthorId { get; set; }
 
             public Guid LibraryId { get; set; }
+            public string AuthorName { get; set; }
+            public string LibraryName { get; set; }
 
             public List<string> AdditionalImages { get; set; } = [];
 
@@ -31,7 +33,8 @@
             public List<string> Languages { get; set; } = [];
 
             public List<CommentViewModel> Comments { get; set; } = [];
-        }
+            public List<BookViewModel> RecommendedBooks { get; set; } = [];
+    }
 
         public class CommentViewModel
         {

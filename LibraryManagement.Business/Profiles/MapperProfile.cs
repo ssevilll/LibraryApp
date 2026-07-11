@@ -25,7 +25,9 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<Book, BookReturnDto>()
                 .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.BookLanguages.Where(bl => bl.Language != null).Select(bl => bl.Language.Name).ToList()))
                 .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(g => g.Name).ToList()))
-                .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(ai => ai.Url).ToList()));
+                .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(ai => ai.Url).ToList()))
+                .ForMember(dest => dest.AuthorName, opt => opt.MapFrom(src => src.Author.Name))
+                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name));
             CreateMap<BookCreateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())

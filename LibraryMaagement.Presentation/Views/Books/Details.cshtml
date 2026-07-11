@@ -1,4 +1,4 @@
-﻿@model LibraryManagement.Presentation.ViewModels.BookDetailsViewModel
+﻿@model BookDetailsPageViewModel
 
 <div class="container book-hero">
     <div class="row g-5">
@@ -8,28 +8,28 @@
 
             <div class="book-cover-lg mx-auto zoom-cover">
                 <img id="mainCover"
-                     src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")"
-                     alt="@Model.Title" />
+                     src="http://localhost:5156/@Model.Book.MainImageUrl.Replace("\\", "/")"
+                     alt="@Model.Book.Title" />
             </div>
 
-            @if (Model.AdditionalImages.Any())
+            @if (Model.Book.AdditionalImages.Any())
             {
                 <div class="thumb-row mt-3">
 
                     <button type="button"
                             class="thumb active"
-                            data-src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")">
-                        <img src="http://localhost:5156/@Model.MainImageUrl.Replace("\\", "/")"
-                             alt="@Model.Title" />
+                            data-src="http://localhost:5156/@Model.Book.MainImageUrl.Replace("\\", "/")">
+                        <img src="http://localhost:5156/@Model.Book.MainImageUrl.Replace("\\", "/")"
+                             alt="@Model.Book.Title" />
                     </button>
 
-                    @foreach (var image in Model.AdditionalImages)
+                    @foreach (var image in Model.Book.AdditionalImages)
                     {
                         <button type="button"
                                 class="thumb"
                                 data-src="http://localhost:5156/@image.TrimStart('/')">
                             <img src="http://localhost:5156/@image.TrimStart('/')"
-                                 alt="@Model.Title" />
+                                 alt="@Model.Book.Title" />
                         </button>
                     }
 
@@ -41,20 +41,25 @@
         <!-- RIGHT -->
         <div class="col-md-8">
 
-            @if (Model.IsNew)
+            @if (Model.Book.IsNew)
             {
                 <div class="eyebrow">New Arrival</div>
             }
+            <div class="eyebrow">@Model.Book.LibraryName</div>
 
-            <h1 class="mt-2">@Model.Title</h1>
+            <div class="mb-3">
+                by @Model.Book.AuthorName
+            </div>
+
+            <h1 class="mt-2">@Model.Book.Title</h1>
 
             <div class="mb-3">
                 Rating:
-                <strong>@Model.Rating.ToString("0.0")</strong> ⭐
+                <strong>@Model.Book.Rating.ToString("0.0")</strong> ⭐
             </div>
 
             <div class="mb-3">
-                @foreach (var genre in Model.Genres)
+                @foreach (var genre in Model.Book.Genres)
                 {
                     <span class="chip-genre">@genre</span>
                 }
@@ -64,7 +69,7 @@
 
                 @for (int i = 1; i <= 5; i++)
                 {
-                    if (Model.Rating >= i)
+                    if (Model.Book.Rating >= i)
                     {
                         <span style="color:gold">★</span>
                     }
@@ -74,7 +79,7 @@
                     }
                 }
 
-                @if (Model.InStock)
+                @if (Model.Book.InStock)
                 {
                     <span class="badge bg-success">Available</span>
                 }
@@ -87,7 +92,7 @@
 
             <p class="mt-4 text-muted-2"
                style="font-size:1.02rem;line-height:1.6">
-                @Model.Description
+                @Model.Book.Description
             </p>
 
             <dl class="row small text-muted-2 mt-3">
@@ -97,7 +102,7 @@
                 </dt>
 
                 <dd class="col-sm-9">
-                    @Model.PublishedDate.ToString("MMMM dd, yyyy")
+                    @Model.Book.PublishedDate.ToString("MMMM dd, yyyy")
                 </dd>
 
                 <dt class="col-sm-3">
@@ -105,7 +110,7 @@
                 </dt>
 
                 <dd class="col-sm-9">
-                    @Model.PageCount
+                    @Model.Book.PageCount
                 </dd>
 
                 <dt class="col-sm-3">
@@ -113,7 +118,7 @@
                 </dt>
 
                 <dd class="col-sm-9">
-                    @string.Join(", ", Model.Languages)
+                    @string.Join(", ", Model.Book.Languages)
                 </dd>
 
             </dl>
@@ -121,7 +126,7 @@
             <div class="d-flex gap-2 mt-4">
 
                 <button class="btn btn-accent px-4"
-                        @(Model.InStock ? "" : "disabled")>
+                        @(Model.Book.InStock ? "" : "disabled")>
                     Borrow this book
                 </button>
 
@@ -138,7 +143,26 @@
 
 <div class="container section-tight">
     <div class="section-title"><h3 class="mb-0">Reviews</h3></div>
-    <div id="reviews-mount"></div>
+    <div id="reviews-mount">
+        @if (Model.Book.Comments.Any())
+        {
+            @foreach (var review in Model.Book.Comments)
+            {
+                <div class="review-item">
+                    <strong>@review.UserName</strong>
+                    <span>⭐ @review.Rating</span>
+
+                    <p>@review.Text</p>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty">
+                No reviews yet.
+            </div>
+        }
+    </div>
     <div id="review-form-mount" class="mt-4"></div>
 </div>
 
@@ -147,7 +171,42 @@
     <div class="row g-3" id="related-mount">
         <div class="col-6 col-sm-4 col-md-3 col-lg-2">
             <div class="row g-3" id="book-grid">
-                <!-- Books will be rendered here -->
+                <div class="row g-4">
+                    @foreach (var b in Model.RecommendedBooks)
+                    {
+                        <div class="card-lib book-card h-100">
+                            <div class="cover">
+                                <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)" alt="@b.Title" loading="lazy" />
+                                <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
+                            </div>
+                            <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
+                                <div class="title">@b.Title</div>
+                                <div class="author">@b.Description</div>
+                                <div class="meta">
+                                    <span class="text-warning">
+                                        @{
+                                            int fullStars = (int)Math.Floor(b.Rating);
+                                            bool halfStar = (double)(b.Rating - fullStars) >= 0.5;
+                                        }
+
+                                        @for (int i = 0; i < fullStars; i++)
+                                        {
+                                            <text>★</text>
+                                        }
+
+                                        @if (halfStar)
+                                        {
+                                            <text>☆</text>
+                                        }
+
+                                        <span class="text-dark ms-1">@b.Rating.ToString("0.0")</span>
+                                    </span>
+                                    <span class="avail @(b.InStock ? "ok" : "no")">@(b.InStock ? "Available" : "Borrowed")</span>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
             </div>
         </div>
     </div>

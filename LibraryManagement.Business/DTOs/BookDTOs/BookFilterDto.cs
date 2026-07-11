@@ -23,6 +23,7 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public double? MinRating { get; set; } = 0;
 
         public bool? AvailableNow { get; set; } = false;
+        public List<string>? GenreNames { get; set; }
     }
 
     public class BookFilterDtoValidator : AbstractValidator<BookFilterDto>
