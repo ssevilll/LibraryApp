@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Json;
 
 namespace LibraryManagement.Presentation.Controllers
@@ -46,7 +47,7 @@ namespace LibraryManagement.Presentation.Controllers
 
                 if (response.IsSuccessStatusCode)
                 {
-                    return RedirectToAction("VerifyEmail", new { email = model.Email });
+                    return Redirect($"/Account/VerifyEmail?email={Uri.EscapeDataString(model.Email)}");
                 }
 
                 var errorContent = await response.Content.ReadAsStringAsync();
@@ -91,7 +92,7 @@ namespace LibraryManagement.Presentation.Controllers
 
                 if (response.IsSuccessStatusCode)
                 {
-                    return RedirectToAction("Login");
+                    return Redirect($"/Account/Login");
                 }
 
                 var errorContent = await response.Content.ReadAsStringAsync();
@@ -107,7 +108,62 @@ namespace LibraryManagement.Presentation.Controllers
 
         public IActionResult Login()
         {
-            return View();
+            return View(new LoginViewModel());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var loginDto = new
+            {
+                email = model.Email,
+                password = model.Password
+            };
+
+            var response = await _httpClient.PostAsJsonAsync(
+                $"{ApiBaseUrl}/Account/login",
+                loginDto);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Invalid email or password.");
+                return View(model);
+            }
+
+            var result = await response.Content.ReadFromJsonAsync<ApiResponse<LoginResponseDto>>();
+
+            if (result == null || result.Data == null)
+            {
+                ModelState.AddModelError("", "Login failed.");
+                return View(model);
+            }
+
+            Response.Cookies.Append(
+                "AccessToken",
+                result.Data.AccessToken,
+                new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = false, // change to true in production (HTTPS)
+                    SameSite = SameSiteMode.Lax,
+                    Expires = DateTimeOffset.UtcNow.AddDays(7)
+                });
+
+            Response.Cookies.Append(
+                "RefreshToken",
+                result.Data.RefreshToken,
+                new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = false,
+                    SameSite = SameSiteMode.Lax,
+                    Expires = DateTimeOffset.UtcNow.AddDays(30)
+                });
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }
