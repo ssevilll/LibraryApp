@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Gallery";
+}
+
+<div class="container section-tight">
+    <div class="eyebrow">Gallery</div>
+    <h1 class="mt-1">Life at Lumen.</h1>
+    <p class="text-muted-2 mb-4">
+        Photos from our reading rooms, events, and quiet weekday afternoons.
+    </p>
+
+    <div class="gallery-grid" id="grid">
+        <div class="text-muted">Loading gallery...</div>
+    </div>
+</div>
+
+<div class="modal fade" id="lightbox" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="background:transparent;border:none">
+            <img id="lb-img" style="width:100%;border-radius:14px" alt="Gallery Image" />
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script>
+        (async function () {
+
+            const grid = document.getElementById("grid");
+
+            try {
+
+                const response = await fetch("http://localhost:5156/api/Gallery");
+
+                if (!response.ok)
+                    throw new Error("Failed to load gallery.");
+
+                const items = await response.json();
+
+                if (!items.length) {
+                    grid.innerHTML = `
+                        <div class="text-center py-5">
+                            <h5>Nothing in the gallery yet.</h5>
+                        </div>`;
+                    return;
+                }
+
+                grid.innerHTML = items.map(it => `
+                    <div class="item" onclick="openLB('http://localhost:5156/${it.url}')">
+                        <img
+                            src="http://localhost:5156/${it.url}"
+                            alt="Gallery Image"
+                            loading="lazy">
+                    </div>
+                `).join("");
+
+            } catch (err) {
+                console.error(err);
+
+                grid.innerHTML = `
+                    <div class="text-center py-5">
+                        <h5>Unable to load gallery.</h5>
+                    </div>`;
+            }
+
+        })();
+
+        function openLB(url) {
+            document.getElementById("lb-img").src = url;
+            new bootstrap.Modal(document.getElementById("lightbox")).show();
+        }
+    </script>
+}
