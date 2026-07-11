@@ -1,11 +1,13 @@
 ﻿@using Microsoft.AspNetCore.Http
 
 @{
-    var token = Context.Session.GetString("Token");
-    var fullName = Context.Session.GetString("FullName");
-    var firstLetter = !string.IsNullOrEmpty(fullName)
-        ? fullName.Substring(0, 1).ToUpper()
-        : "U";
+    var token = Context.Request.Cookies["AccessToken"];
+
+    var isLoggedIn = !string.IsNullOrEmpty(token);
+
+    var fullName = Context.Session.GetString("FullName") ?? "User";
+
+    var firstLetter = fullName.Substring(0, 1).ToUpper();
 }
 
 <!doctype html>
@@ -146,31 +148,21 @@
                                     </li>
 
                                     <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Dashboard"
-                                           asp-action="Index">
-                                            Dashboard
-                                        </a>
-                                    </li>
-
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Borrowings"
-                                           asp-action="Index">
-                                            My Borrowings
-                                        </a>
-                                    </li>
-
-                                    <li>
                                         <hr class="dropdown-divider" />
                                     </li>
 
                                     <li>
-                                        <a class="dropdown-item text-danger"
-                                           asp-controller="Account"
-                                           asp-action="Logout">
-                                            Logout
-                                        </a>
+                                        <form asp-controller="Account"
+                                              asp-action="Logout"
+                                              method="post"
+                                              class="m-0">
+
+                                            <button type="submit"
+                                                    class="dropdown-item text-danger">
+                                                Logout
+                                            </button>
+
+                                        </form>
                                     </li>
 
                                 </ul>

@@ -278,24 +278,24 @@ namespace LibraryManagement.API.Controllers
                     "User not found"));
             }
 
-            var decodedToken = WebUtility.UrlDecode(resetDto.Token);
-
             var result = await userManager.ResetPasswordAsync(
                 user,
-                decodedToken,
+                resetDto.Token,
                 resetDto.NewPassword);
 
 
             if (!result.Succeeded)
             {
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
-                    result.Errors.Select(e => e.Description).ToList()));
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(
+                        result.Errors.Select(e => e.Description).ToList()));
             }
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse(new
-            {
-                Message = "Password has been reset successfully."
-            }));
+            return Ok(
+                ResponseModelHelper.CreateSuccessResponse(new
+                {
+                    Message = "Password has been reset successfully."
+                }));
         }
     }
 }

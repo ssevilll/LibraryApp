@@ -1,6 +1,7 @@
 ﻿using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 using System.Net.Http.Json;
 
 namespace LibraryManagement.Presentation.Controllers
@@ -165,5 +166,66 @@ namespace LibraryManagement.Presentation.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Delete("AccessToken");
+            Response.Cookies.Delete("RefreshToken");
+
+            HttpContext.Session.Clear();
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        public IActionResult ForgotPassword()
+        {
+            return View(new ForgotPasswordViewModel());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var dto = new
+            {
+                email = model.Email
+            };
+
+            var response = await _httpClient.PostAsJsonAsync(
+                $"{ApiBaseUrl}/Account/forgotpassword",
+                dto);
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Success"] =
+                    "Password reset link has been sent to your email.";
+
+                return Redirect($"/Account/ForgotPassword");
+
+            }
+
+            ModelState.AddModelError("", "Failed to send reset link.");
+            return View(model);
+        }
+
+        public IActionResult ResetPassword(string email, string token)
+        {
+            Console.WriteLine("GET TOKEN:");
+            Console.WriteLine(token);
+
+
+            var model = new ResetPasswordViewModel
+            {
+                Email = email,
+                Token = WebUtility.UrlEncode(token)
+            };
+
+
+            return View(model);
+        }
+
     }
 }
