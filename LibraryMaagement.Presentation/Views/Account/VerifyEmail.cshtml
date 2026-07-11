@@ -4,7 +4,7 @@
     <div class="auth-card text-center">
         <h2>Verify your email.</h2>
         <div class="sub">We sent a 6-digit code to <strong>@Model.Email</strong>. Enter it below. <br /><span class="text-muted-2 small">(demo code: <code>123456</code>)</span></div>
-        <form method="post" asp-action="VerifyEmail">
+        <form method="post">
             <input type="hidden" asp-for="Email" />
             <div class="code-inputs my-4" id="code-inputs">
                 <input type="text" inputmode="numeric" maxlength="1" class="code-input" required />

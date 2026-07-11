@@ -120,6 +120,8 @@ namespace LibraryManagement.API
             services.AddScoped<BorrowingService>();
             //todo: exception handling 
             services.AddValidatorsFromAssemblyContaining<RegisterDtoValidator>();
+            services.AddScoped<IValidator<RegisterDto>, RegisterDtoValidator>();
+
 
 
             return services;
