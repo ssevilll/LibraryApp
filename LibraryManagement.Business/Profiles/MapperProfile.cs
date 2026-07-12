@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.AccountDTOs;
+using LibraryManagement.Business.DTOs.AmenityDTOs;
 using LibraryManagement.Business.DTOs.AnnouncementDTOs;
 using LibraryManagement.Business.DTOs.AuthorDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
@@ -175,7 +176,11 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<StudyRoom, StudyRoomReturnDto>()
                 .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.Library.Name))
                 .ForMember(d => d.LibraryId, o => o.MapFrom(s => s.Library.Id))
-                .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()));
+                .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()))
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Id));
+
+            //RoomAmenity mappings
+            CreateMap<Amenity, AmenityReturnDto>();
 
             //Reservation mappings
             CreateMap<ReservationCreateDto, RoomReservation>()
@@ -185,7 +190,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.CreatedAt, o => o.Ignore())
                 .ForMember(d => d.UpdatedAt, o => o.Ignore())
                 .ForMember(d => d.UserId, o => o.Ignore())
-                .ForMember(d => d.EndTime, o => o.Ignore());
+                .ForMember(d => d.EndTime, o => o.Ignore())
+                .ForMember(d => d.ReservationDate, o => o.Ignore());
 
             CreateMap<RoomReservation, ReservationReturnDto>()
                 .ForMember(d => d.RoomName, o => o.MapFrom(s => s.StudyRoom.Name))

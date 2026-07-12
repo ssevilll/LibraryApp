@@ -187,14 +187,9 @@ namespace LibraryManagement.API.Controllers
 
             var rooms = await query.ToListAsync();
 
-            // Optional availability badge
-            if (filter.Date.HasValue)
+            if (filter.AvailableOnly == true)
             {
-                foreach (var room in rooms)
-                {
-                    room.IsAvailable = !room.RoomReservations.Any(r =>
-                        r.ReservationDate == filter.Date.Value);
-                }
+                rooms = rooms.Where(r => r.IsAvailable).ToList();
             }
 
             return Ok(mapper.Map<IEnumerable<StudyRoomReturnDto>>(rooms));

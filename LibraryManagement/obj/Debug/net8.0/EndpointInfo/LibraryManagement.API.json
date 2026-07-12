@@ -203,6 +203,18 @@
         }
       }
     },
+    "/api/Amenity": {
+      "get": {
+        "tags": [
+          "Amenity"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Announcement": {
       "get": {
         "tags": [
@@ -1771,6 +1783,13 @@
               "type": "string",
               "format": "date"
             }
+          },
+          {
+            "name": "AvailableOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2306,7 +2325,7 @@
           },
           "reservationDate": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "startTime": {
             "type": "string",

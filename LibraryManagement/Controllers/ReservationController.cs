@@ -19,9 +19,21 @@ namespace LibraryManagement.API.Controllers
         //todo: authorize
         //[Authorize]
         [HttpPost]
-        public async Task<IActionResult> Reserve(ReservationCreateDto dto)
+        public async Task<IActionResult> Reserve([FromBody] ReservationCreateDto dto)
         {
-            // Check room exists
+
+            if (dto == null)
+                return BadRequest("DTO is null");
+
+            if (roomRepository == null)
+                return StatusCode(500, "roomRepository is null");
+
+            if (reservationRepository == null)
+                return StatusCode(500, "reservationRepository is null");
+
+            if (mapper == null)
+                return StatusCode(500, "mapper is null");
+
             var room = await roomRepository.GetByIdAsync(dto.StudyRoomId);
 
             if (room is null)
@@ -30,7 +42,7 @@ namespace LibraryManagement.API.Controllers
             // Check if the selected hour is already reserved
             bool isReserved = await reservationRepository.IsExistAsync(r =>
                 r.StudyRoomId == dto.StudyRoomId &&
-                r.ReservationDate == dto.ReservationDate &&
+                r.ReservationDate == DateOnly.FromDateTime(dto.ReservationDate) &&
                 r.StartTime == dto.StartTime);
 
             if (isReserved)
@@ -42,6 +54,8 @@ namespace LibraryManagement.API.Controllers
                 return Unauthorized();
 
             var reservation = mapper.Map<RoomReservation>(dto);
+
+            reservation.ReservationDate = DateOnly.FromDateTime(dto.ReservationDate);
             reservation.UserId = userId;
             reservation.EndTime = dto.StartTime.Add(TimeSpan.FromHours(1));
 
