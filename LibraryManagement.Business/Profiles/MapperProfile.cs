@@ -207,7 +207,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Title, o => o.MapFrom(s => s.Title))
                 .ForMember(d => d.Publisher, o => o.MapFrom(s => s.Publisher))
                 .ForMember(d => d.Content, o => o.MapFrom(s => s.Content))
-                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant));
+                .ForMember(d => d.IsImportant, o => o.MapFrom(s => s.IsImportant))
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Id));
 
             CreateMap<AnnouncementCreateDto, Announcement>()
                 .ForMember(d => d.Id, o => o.Ignore())
