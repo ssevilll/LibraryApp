@@ -129,7 +129,7 @@ namespace LibraryManagement.API.Controllers
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
             await userManager.UpdateAsync(user);
 
-            var responseData = new { RefreshToken = refreshToken, AccessToken = accessToken };
+            var responseData = new { RefreshToken = refreshToken, AccessToken = accessToken, Role = roles.FirstOrDefault() };
             return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
         }
 
