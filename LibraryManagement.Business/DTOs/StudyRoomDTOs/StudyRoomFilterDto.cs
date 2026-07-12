@@ -6,5 +6,6 @@
         public int? MinCapacity { get; set; }
         public List<Guid>? AmenityIds { get; set; }
         public DateOnly? Date { get; set; }
+        public bool? AvailableOnly { get; set; }
     }
 }
