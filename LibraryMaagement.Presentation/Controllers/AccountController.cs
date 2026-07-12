@@ -164,7 +164,18 @@ namespace LibraryManagement.Presentation.Controllers
                     Expires = DateTimeOffset.UtcNow.AddDays(30)
                 });
 
-            return RedirectToAction("Index", "Home");
+            switch (result.Data.Role.ToUpper())
+            {
+                case "ADMIN":
+                    return Redirect("http://localhost:5136/admin");
+
+                case "LIBRARIAN":
+                    return Redirect("http://localhost:5136/librarian");
+
+                case "MEMBER":
+                default:
+                    return RedirectToAction("Index", "Home");
+            }
         }
 
         [HttpPost]
