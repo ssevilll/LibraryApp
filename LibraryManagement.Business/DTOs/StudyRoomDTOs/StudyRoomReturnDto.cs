@@ -13,6 +13,8 @@
 
         public string LibraryName { get; set; } = null!;
 
+        public List<Guid> AmenityIds { get; set; } = new();
+
         public List<string> Amenities { get; set; } = new();
     }
 }

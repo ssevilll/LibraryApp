@@ -190,7 +190,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.LibraryName, o => o.MapFrom(s => s.Library.Name))
                 .ForMember(d => d.LibraryId, o => o.MapFrom(s => s.Library.Id))
                 .ForMember(d => d.Amenities, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Name).ToList()))
-                .ForMember(d => d.Id, o => o.MapFrom(s => s.Id));
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Id))
+                .ForMember(d => d.AmenityIds, o => o.MapFrom(s => s.RoomAmenities.Select(x => x.Amenity.Id).ToList()));
 
             //RoomAmenity mappings
             CreateMap<Amenity, AmenityReturnDto>();

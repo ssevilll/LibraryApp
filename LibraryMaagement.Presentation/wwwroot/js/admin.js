@@ -3,9 +3,13 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 
 const state = {
-  sort: {}, // per-pane { key, dir }
-  search: {},
-  libraries: [], authors: [], genres: [], languages: [],
+    sort: {},
+    search: {},
+    libraries: [],
+    authors: [],
+    genres: [],
+    languages: [],
+    amenities: []
 };
 
 // ---------- helpers ----------
@@ -421,22 +425,68 @@ async function paneRooms(){
   ];
   const html = paneHeader("Study Rooms","Bookable rooms across libraries", toolbar("rooms","Add Room"))
     + `<div class="admin-card">${tableShell(cols, sorted, {pane:"rooms"})}</div>`;
-  const editOne = (rec)=>{
-    const r = rec || {id:"",name:"",capacity:4,isAvailable:true,libraryId:state.libraries[0]?.id,amenities:[]};
-    const AMEN = ["Wi-Fi","Whiteboard","TV Screen","Power","Recording","Projector","Coffee","Silent Zone"];
-    const amenBoxes = `<div class="amenity-list">${AMEN.map(a=>`<label><input type="checkbox" name="amenity" value="${a}" ${(r.amenities||[]).includes(a)?'checked':''}/> ${a}</label>`).join("")}</div>`;
-    const body = field("Name",`<input class="form-control" name="name" value="${r.name}"/>`)
-      + `<div class="row"><div class="col-md-6">${field("Capacity",`<input type="number" class="form-control" name="capacity" value="${r.capacity}"/>`)}</div>
-         <div class="col-md-6">${field("Library", libSelect("libraryId", r.libraryId))}</div></div>`
-      + field("Amenities (choose all that apply)", amenBoxes)
-      + field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isAvailable" ${r.isAvailable?'checked':''}/><label class="form-check-label">Available for booking</label></div>`);
-    openForm(rec?"Edit Room":"Add Room", body, async()=>{
-      const obj = formToObj();
-      obj.amenities = Array.from(document.querySelectorAll('#formModalBody input[name="amenity"]:checked')).map(c=>c.value);
-      obj.libraryName = state.libraries.find(l=>l.id===obj.libraryId)?.name;
-      await window.api.saveRoom({id:r.id,...obj}); toast("Saved"); renderPane("rooms");
-    });
-  };
+    const editOne = (rec) => {
+        const r = rec || {
+            id: "",
+            name: "",
+            capacity: 4,
+            isAvailable: true,
+            libraryId: state.libraries[0]?.id,
+            amenityIds: []
+        };
+
+        const amenBoxes = `
+    <div class="amenity-list">
+    ${state.amenities.map(a => `
+        <label>
+            <input
+                type="checkbox"
+                name="amenityIds"
+                value="${a.id}"
+                ${(r.amenityIds || []).includes(a.id) ? "checked" : ""}>
+            ${a.name}
+        </label>
+    `).join("")}
+    </div>`;
+
+        const body =
+            field("Name", `<input class="form-control" name="name" value="${r.name}"/>`)
+            + `<div class="row">
+            <div class="col-md-6">
+                ${field("Capacity", `<input type="number" class="form-control" name="capacity" value="${r.capacity}"/>`)}
+            </div>
+            <div class="col-md-6">
+                ${field("Library", libSelect("libraryId", r.libraryId))}
+            </div>
+        </div>`
+            + field("Amenities", amenBoxes)
+            + field("", `
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="isAvailable"
+                       ${r.isAvailable ? "checked" : ""}>
+                <label class="form-check-label">
+                    Available for booking
+                </label>
+            </div>`);
+
+        openForm(rec ? "Edit Room" : "Add Room", body, async () => {
+            const obj = formToObj();
+
+            obj.amenityIds = Array.from(
+                document.querySelectorAll('#formModalBody input[name="amenityIds"]:checked')
+            ).map(c => c.value);
+
+            await window.api.saveRoom({
+                id: r.id,
+                ...obj
+            });
+
+            toast("Saved");
+            renderPane("rooms");
+        });
+    };
   setTimeout(()=>{
     wireToolbar("rooms",()=>renderPane("rooms"),()=>editOne(null));
     wireSort("rooms","name",()=>renderPane("rooms"));
@@ -655,9 +705,19 @@ function currentPane(){ return (location.hash||"#overview").slice(1); }
 
 document.addEventListener("DOMContentLoaded", async ()=>{
   // preload reference lists
-  [state.libraries, state.authors, state.genres, state.languages] = await Promise.all([
-    window.api.getLibraries(), window.api.getAuthors(), window.api.getGenres(), window.api.getLanguages()
-  ]);
+    [
+        state.libraries,
+        state.authors,
+        state.genres,
+        state.languages,
+        state.amenities
+    ] = await Promise.all([
+        window.api.getLibraries(),
+        window.api.getAuthors(),
+        window.api.getGenres(),
+        window.api.getLanguages(),
+        window.api.getAmenities()
+    ]);
   $$(".admin-sidebar .side-link[data-pane]").forEach(a=>a.addEventListener("click", e=>{
     e.preventDefault(); renderPane(a.dataset.pane);
   }));

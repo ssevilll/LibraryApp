@@ -212,14 +212,40 @@ window.api = {
             url: API.replace("/api", "/") + x.url.replaceAll("\\", "/")
         }));
     },
-  async getRooms(filters={}){
-    await delay(150);
-    let out = [...ROOMS];
-    if(filters.libraryId) out = out.filter(r=>r.libraryId===filters.libraryId);
-    if(filters.minCapacity) out = out.filter(r=>r.capacity>=filters.minCapacity);
-    if(filters.availableOnly) out = out.filter(r=>r.isAvailable);
-    return out;
-  },
+    async getRooms(filters = {}) {
+
+        if (
+            filters.libraryId ||
+            filters.minCapacity ||
+            filters.availableOnly ||
+            (filters.amenityIds && filters.amenityIds.length)
+        ) {
+            const params = new URLSearchParams();
+
+            if (filters.libraryId)
+                params.append("LibraryId", filters.libraryId);
+
+            if (filters.minCapacity)
+                params.append("MinCapacity", filters.minCapacity);
+
+            if (filters.availableOnly)
+                params.append("AvailableOnly", true);
+
+            if (filters.amenityIds) {
+                filters.amenityIds.forEach(id =>
+                    params.append("AmenityIds", id)
+                );
+            }
+
+            return await request(`/Room/filter?${params}`);
+        }
+
+        return await request("/Room");
+    },
+    async getAmenities() {
+        await delay(80);
+        return await request("/Amenity");
+    },
   async getAnnouncements(){ await delay(120); const res = await request("/Announcement"); return res.data; },
   async getReviewsForBook(bookId){
     await delay(100);
@@ -586,9 +612,43 @@ Object.assign(window.api, {
 
         return { ok: true };
     },
-  async saveRoom(rec){ await delay(140); const i=ROOMS.findIndex(x=>x.id===rec.id); if(i>=0) ROOMS[i]={...ROOMS[i],...rec}; else ROOMS.push({...rec,id:`r${Date.now()}`,amenities:rec.amenities||[]}); return {ok:true}; },
-  async deleteRoom(id){ await delay(120); const i=ROOMS.findIndex(x=>x.id===id); if(i>=0) ROOMS.splice(i,1); return {ok:true}; },
+    async saveRoom(rec) {
 
+        const body = JSON.stringify({
+            name: rec.name,
+            capacity: Number(rec.capacity),
+            isAvailable: rec.isAvailable,
+            libraryId: rec.libraryId,
+            amenityIds: rec.amenityIds || []
+        });
+
+        if (rec.id) {
+
+            return await request(`/Room/${rec.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body
+            });
+
+        }
+
+        return await request("/Room", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body
+        });
+    },
+    async deleteRoom(id) {
+
+        return await request(`/Room/${id}`, {
+            method: "DELETE"
+        });
+
+    },
   async getAllRoomReservations(){ await delay(150); return [...ROOM_RESERVATIONS]; },
   async setRoomReservationStatus(id, status){ await delay(120); const r=ROOM_RESERVATIONS.find(x=>x.id===id); if(r) r.status=status; return {ok:true}; },
 
