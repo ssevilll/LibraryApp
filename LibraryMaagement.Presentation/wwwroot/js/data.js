@@ -21,6 +21,31 @@
  * @property {string} language
  */
 
+const API = "http://localhost:5156/api";
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+async function request(url, options = {}) {
+
+    options.headers = {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${getToken()}`
+    };
+
+    const response = await fetch(API + url, options);
+
+    if (!response.ok) {
+        throw new Error(await response.text());
+    }
+
+    if (response.status === 204)
+        return null;
+
+    return await response.json();
+}
+
 const COVERS = [
   "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&auto=format&fit=crop",
@@ -152,7 +177,7 @@ const ANNOUNCEMENTS = [
 const delay = (ms) => new Promise(r => setTimeout(r, ms));
 
 window.api = {
-  async getLibraries(){ await delay(120); return LIBRARIES; },
+  async getLibraries() { await delay(120); return await request("/Library"); },
   async getGenres(){ await delay(80); return GENRES; },
   async getAuthors(){ await delay(80); return AUTHORS; },
   async getLanguages(){ await delay(80); return LANGUAGES; },
@@ -374,10 +399,47 @@ Object.assign(window.api, {
   async saveLibrarian(rec){ await delay(180); const i = LIBRARIANS.findIndex(x=>x.id===rec.id); if(i>=0) LIBRARIANS[i]=rec; else LIBRARIANS.push({...rec,id:`lr${Date.now()}`}); return {ok:true}; },
   async deleteLibrarian(id){ await delay(120); const i=LIBRARIANS.findIndex(x=>x.id===id); if(i>=0) LIBRARIANS.splice(i,1); return {ok:true}; },
   async approveLibrarianPayout(id){ await delay(120); const l=LIBRARIANS.find(x=>x.id===id); if(l) l.salaryStatus="Approved"; return {ok:true}; },
+    async saveLibrary(library) {
+        console.log("saveLibrary called", library);
+        await delay(150); if (library.id) {
+            await request(`/Library/${library.id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: library.name,
+                        location: library.location,
+                        phoneNumber: library.phoneNumber,
+                        email: library.email
+                    })
+                });
+            } else {
+                await request("/Library", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: library.name,
+                        location: library.location,
+                        phoneNumber: library.phoneNumber,
+                        email: library.email
+                    })
+                });
+            }
 
-  async saveLibrary(rec){ await delay(150); const i=LIBRARIES.findIndex(x=>x.id===rec.id); if(i>=0) LIBRARIES[i]=rec; else LIBRARIES.push({...rec,id:`lib-${Date.now()}`}); return {ok:true}; },
-  async deleteLibrary(id){ await delay(120); const i=LIBRARIES.findIndex(x=>x.id===id); if(i>=0) LIBRARIES.splice(i,1); return {ok:true}; },
-
+            return { ok: true };
+        
+},
+    async deleteLibrary(id) {
+        console.log("deleteLibrary called", id);
+        await delay(120);
+        await request(`/Library/${id}`, {
+            method: "DELETE"
+        });
+        return { ok: true };
+    },
   async saveBook(rec){ await delay(160); const i=BOOKS.findIndex(x=>x.id===rec.id); if(i>=0) BOOKS[i]={...BOOKS[i],...rec}; else BOOKS.push({...rec,id:`b${Date.now()}`,rating:0,isNew:true,inStock:true,additionalImageUrls:[]}); return {ok:true}; },
   async deleteBook(id){ await delay(120); const i=BOOKS.findIndex(x=>x.id===id); if(i>=0) BOOKS.splice(i,1); return {ok:true}; },
 

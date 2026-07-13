@@ -863,7 +863,28 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
-    "Method": "DeleteLibrary",
+    "Method": "UpdateLibrary",
+    "RelativePath": "api/Library/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "library",
+        "Type": "LibraryManagement.Business.DTOs.LibraryDTOs.LibraryUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "DeleteLibraryAsync",
     "RelativePath": "api/Library/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
