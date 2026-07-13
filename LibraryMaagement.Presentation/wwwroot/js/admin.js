@@ -244,13 +244,13 @@ async function paneMembers(){
 // ---------- BOOKS ----------
 async function paneBooks(){
   const rows = await window.api.getBooks();
-  const filtered = filterRows(rows, "books", ["title","authorName","libraryName","language"]);
+  const filtered = filterRows(rows, "books", ["title","authorName","libraryName","languages"]);
   const sorted = sortRows(filtered, "books", "title");
   sorted.forEach(r => r.__actions = `
     <button class="btn btn-outline-accent btn-sm" data-edit="${r.id}">Edit</button>
     <button class="btn btn-outline-danger btn-sm" data-del="${r.id}">Delete</button>`);
   const cols = [
-    {key:"title", label:"Title", render:r=>`<div class="d-flex align-items-center gap-2"><img src="${r.mainImageUrl}" width="34" height="46" style="object-fit:cover;border-radius:4px"/><div><div class="fw-semibold">${r.title}</div><div class="small text-muted-2">${r.language}</div></div></div>`},
+      { key: "title", label: "Title", render: r => `<div class="d-flex align-items-center gap-2"><img src="${r.mainImageUrl}" width="34" height="46" style="object-fit:cover;border-radius:4px"/><div><div class="fw-semibold">${r.title}</div><div class="small text-muted-2">${(r.languages || []).join(", ")}</div></div></div>`},
     {key:"authorName", label:"Author"},
     {key:"libraryName", label:"Library"},
     {key:"pageCount", label:"Pages"},
@@ -271,17 +271,43 @@ async function paneBooks(){
   return html;
 }
 function editBook(rec){
-  const r = rec || { id:"", title:"", description:"", publishedDate:"2026-01-01", mainImageUrl:"", additionalImageUrls:[], pageCount:200, authorId:state.authors[0]?.id, genreIds:[], libraryId:state.libraries[0]?.id, languages:[state.languages[0]?.name] };
-  const langsCurrent = r.languages || (r.language ? [r.language] : []);
+    const r = rec || { id: "", title: "", description: "", publishedDate: "2026-01-01", mainImageUrl: "", additionalImageUrls: [], pageCount: 200, authorId: state.authors[0]?.id, genreIds: [], libraryId: state.libraries[0]?.id, languageIds: [state.languages[0]?.id] };
+    const selectedLanguages =
+        r.languageIds ??
+        (r.languages || []).map(x => x.id);
+    const langs = state.languages.map(l => `
+<option value="${l.id}"
+    ${selectedLanguages.includes(l.id) ? "selected" : ""}>
+    ${l.name}
+</option>`).join("");
   const authors = state.authors.map(a=>`<option value="${a.id}" ${a.id===r.authorId?'selected':''}>${a.name}</option>`).join("");
-  const genres = state.genres.map(g=>`<option value="${g.id}" ${(r.genreIds||[]).includes(g.id)?'selected':''}>${g.name}</option>`).join("");
-  const langs = state.languages.map(l=>`<option value="${l.name}" ${langsCurrent.includes(l.name)?'selected':''}>${l.name}</option>`).join("");
+    const selectedGenres =
+        r.genreIds ??
+        (r.genres || []).map(x => x.id);
+    const genres = state.genres.map(g => `
+<option value="${g.id}"
+    ${selectedGenres.includes(g.id) ? "selected" : ""}>
+    ${g.name}
+</option>`).join("");
+
   const mainPreview = r.mainImageUrl ? `<img src="${r.mainImageUrl}" id="mainPrev" style="width:80px;height:110px;object-fit:cover;border-radius:6px;margin-top:.5rem"/>` : `<img id="mainPrev" style="display:none;width:80px;height:110px;object-fit:cover;border-radius:6px;margin-top:.5rem"/>`;
   const addlPreview = (r.additionalImageUrls||[]).map(u=>`<img src="${u}" style="width:60px;height:80px;object-fit:cover;border-radius:6px"/>`).join("");
   const body = field("Title",`<input class="form-control" name="title" value="${r.title}"/>`)
     + field("Description",`<textarea class="form-control" name="description" rows="3">${r.description||""}</textarea>`)
-    + `<div class="row"><div class="col-md-6">${field("Published",`<input type="date" class="form-control" name="publishedDate" value="${r.publishedDate}"/>`)}</div>
-       <div class="col-md-6">${field("Pages",`<input type="number" class="form-control" name="pageCount" value="${r.pageCount}"/>`)}</div></div>`
+    + `<div class="row"><div class="col-md-6">${field("Published",`<input type="date" class="form-control" name="publishedDate" value="${(r.publishedDate || "").split("T")[0]}"/>`)}</div>
+       <div class="col-md-6">${field("Pages", `<input type="number" class="form-control" name="pageCount" value="${r.pageCount}"/>`)}</div></div>`
+      + `<div class="row">
+      <div class="col-md-6">
+        ${field("Available in stock",
+          `<div class="form-check mt-2">
+            <input class="form-check-input"
+                   type="checkbox"
+                   name="inStock"
+                   ${r.inStock ? "checked" : ""}>
+            <label class="form-check-label">In Stock</label>
+        </div>`)}
+      </div>
+   </div>`
     + field("Cover image (file)",`<input type="file" accept="image/*" class="form-control" id="mainImgFile"/>${mainPreview}`)
     + (rec ? "" : field("Additional photos (multiple)",`<input type="file" accept="image/*" multiple class="form-control" id="addlImgFiles"/><div id="addlPrev" class="d-flex gap-2 flex-wrap mt-2"></div>`))
     + `<div class="row"><div class="col-md-6">${field("Author",`<select class="form-select" name="authorId">${authors}</select>`)}</div>
@@ -289,18 +315,46 @@ function editBook(rec){
     + `<div class="row"><div class="col-md-6">${field("Genres (hold ⌘/Ctrl)",`<select class="form-select" name="genreIds" multiple size="5">${genres}</select>`)}</div>
        <div class="col-md-6">${field("Languages (hold ⌘/Ctrl for multiple)",`<select class="form-select" name="languages" multiple size="5">${langs}</select>`)}</div></div>`;
   openForm(rec?"Edit Book":"Add Book", body, async()=>{
-    const obj = formToObj();
-    // wire file readers
-    const mainFile = document.getElementById("mainImgFile")?.files?.[0];
-    if(mainFile) obj.mainImageUrl = await fileToDataUrl(mainFile);
-    else obj.mainImageUrl = r.mainImageUrl;
-    const addlFiles = Array.from(document.getElementById("addlImgFiles")?.files||[]);
-    obj.additionalImageUrls = addlFiles.length ? await Promise.all(addlFiles.map(fileToDataUrl)) : (r.additionalImageUrls||[]);
-    obj.language = (obj.languages||[])[0] || "";
-    obj.authorName = state.authors.find(a=>a.id===obj.authorId)?.name;
-    obj.libraryName = state.libraries.find(l=>l.id===obj.libraryId)?.name;
-    obj.genreNames = (obj.genreIds||[]).map(id=>state.genres.find(g=>g.id===id)?.name).filter(Boolean);
-    await window.api.saveBook({ id:r.id, ...obj });
+      const obj = formToObj();
+
+      obj.inStock = document.querySelector("[name='inStock']").checked;
+
+      const fd = new FormData();
+
+      fd.append("Title", obj.title);
+      fd.append("Description", obj.description);
+      fd.append("PublishedDate", obj.publishedDate);
+      fd.append("PageCount", obj.pageCount);
+      fd.append("Rating", obj.rating || 0);
+      fd.append("IsNew", obj.isNew === true || obj.isNew === "true");
+      fd.append("InStock", obj.inStock === true || obj.inStock === "true");
+
+      fd.append("AuthorId", obj.authorId);
+      fd.append("LibraryId", obj.libraryId);
+
+      (obj.genreIds || []).forEach(id =>
+          fd.append("GenreIds", id));
+
+      (obj.languages || []).forEach(id =>
+          fd.append("LanguageIds", id));
+
+      const main = document.getElementById("mainImgFile").files[0];
+
+      if (main)
+          fd.append("MainImage", main);
+
+      const additional =
+          document.getElementById("addlImgFiles")?.files;
+
+      if (additional) {
+          for (const file of additional)
+              fd.append("AdditionalImages", file);
+      }
+
+      await window.api.saveBook(r.id, fd);
+
+      toast(rec ? "Book updated" : "Book added");
+      renderPane("books");
     toast(rec?"Book updated":"Book added"); renderPane("books");
   });
   // live preview

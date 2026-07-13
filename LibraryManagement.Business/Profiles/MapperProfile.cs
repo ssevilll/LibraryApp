@@ -24,11 +24,13 @@ namespace LibraryManagement.Business.Profiles
         {
             //Book mappings
             CreateMap<Book, BookReturnDto>()
-                .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.BookLanguages.Where(bl => bl.Language != null).Select(bl => bl.Language.Name).ToList()))
-                .ForMember(dest => dest.Genres, opt => opt.MapFrom(src => src.Genres.Select(g => g.Name).ToList()))
+                .ForMember(dest => dest.GenreIds, o => o.MapFrom(s => s.Genres.Select(g => g.Id)))
+                .ForMember(dest => dest.LanguageIds, o => o.MapFrom(s => s.BookLanguages.Select(x => x.LanguageId)))
+                .ForMember(dest => dest.Genres, o => o.MapFrom(s => s.Genres.Select(g => g.Name)))
                 .ForMember(dest => dest.AdditionalImages, opt => opt.MapFrom(src => src.AdditionalImages.Select(ai => ai.Url).ToList()))
                 .ForMember(dest => dest.AuthorName, opt => opt.MapFrom(src => src.Author.Name))
-                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name));
+                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name))
+                .ForMember(dest => dest.Languages, opt => opt.MapFrom(src => src.BookLanguages.Select(bl => bl.Language.Name).ToList()));
             CreateMap<BookCreateDto, Book>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())

@@ -20,6 +20,8 @@ namespace LibraryManagement.API.Controllers
         IRepository<AppUser> userRepository,
         IRepository<Comment> commentRepository,
         IRepository<Image> imageRepository,
+        IRepository<Library> libraryRepository,
+        IRepository<Author> authorRepository,
         IMapper mapper,
         BorrowingService borrowingService,
         IFileService fileService) : BaseController
@@ -35,6 +37,14 @@ namespace LibraryManagement.API.Controllers
                     .Include(b => b.AdditionalImages));
 
             var result = mapper.Map<IEnumerable<BookReturnDto>>(books);
+
+            foreach (var book in result)
+            {
+                var author = await authorRepository.GetByIdAsync(book.AuthorId);
+                var library = await libraryRepository.GetByIdAsync(book.LibraryId);
+                book.AuthorName = author?.Name;
+                book.LibraryName = library?.Name;
+            }
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
@@ -62,11 +72,12 @@ namespace LibraryManagement.API.Controllers
             }
 
             var result = mapper.Map<BookReturnDto>(book);
+            result.AuthorName = authorRepository.GetByIdAsync(book.AuthorId).Result?.Name;
+            result.LibraryName = libraryRepository.GetByIdAsync(book.LibraryId).Result?.Name;
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateBook([FromForm] BookCreateDto book)
         {
@@ -158,7 +169,6 @@ namespace LibraryManagement.API.Controllers
                 ResponseModelHelper.CreateSuccessResponse(response));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBook(Guid id, [FromForm] BookUpdateDto book)
         {
@@ -241,12 +251,24 @@ namespace LibraryManagement.API.Controllers
 
             await repository.SaveChangesAsync();
 
+            existingBook = await repository.GetByFilterAsync(
+                b => b.Id == id,
+                q => q
+                    .Include(b => b.Author)
+                    .Include(b => b.Library)
+                    .Include(b => b.Genres)
+                    .Include(b => b.BookLanguages)
+                        .ThenInclude(bl => bl.Language)
+                    .Include(b => b.AdditionalImages)
+                    .Include(b => b.Comments)
+                        .ThenInclude(c => c.AppUser));
+
             var response = mapper.Map<BookReturnDto>(existingBook);
+
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(response));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBook(Guid id)
         {

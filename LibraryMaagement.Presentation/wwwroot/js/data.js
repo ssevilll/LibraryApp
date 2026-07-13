@@ -184,25 +184,17 @@ window.api = {
         return res.data;
     },
   async getLanguages(){ await delay(80); const res = await request("/Language"); return res.data; },
-  async getBooks(filters = {}){
-    await delay(180);
-    let out = [...BOOKS];
-    const {q,genres,author,minPages,maxPages,minYear,maxYear,language,minRating,availableOnly,libraryId} = filters;
-    if(q){ const s = q.toLowerCase(); out = out.filter(b=>b.title.toLowerCase().includes(s) || b.authorName.toLowerCase().includes(s)); }
-    if(genres?.length){ out = out.filter(b=>b.genreIds.some(g=>genres.includes(g))); }
-    if(author){ out = out.filter(b=>b.authorId===author); }
-    if(minPages!=null){ out = out.filter(b=>b.pageCount>=minPages); }
-    if(maxPages!=null){ out = out.filter(b=>b.pageCount<=maxPages); }
-    if(minYear!=null){ out = out.filter(b=>parseInt(b.publishedDate)>=minYear); }
-    if(maxYear!=null){ out = out.filter(b=>parseInt(b.publishedDate)<=maxYear); }
-    if(language){ out = out.filter(b=>b.language===language); }
-    if(minRating!=null){ out = out.filter(b=>b.rating>=minRating); }
-    if(availableOnly){ out = out.filter(b=>b.inStock); }
-    if(libraryId){ out = out.filter(b=>b.libraryId===libraryId); }
-    return out;
-  },
-  async getBookById(id){ await delay(120); return BOOKS.find(b=>b.id===id) || null; },
-  async getRelatedBooks(book, n=6){
+    async getBooks() {
+        const res = await request("/Books");
+
+        return res.data;
+    },
+    async getBookById(id) {
+        const res = await request(`/Books/${id}`);
+
+        return res.data;
+    },
+    async getRelatedBooks(book, n = 6) {
     await delay(100);
     return BOOKS.filter(b => b.id!==book.id && b.genreIds.some(g=>book.genreIds.includes(g))).slice(0,n);
   },
@@ -447,9 +439,32 @@ Object.assign(window.api, {
         });
         return { ok: true };
     },
-  async saveBook(rec){ await delay(160); const i=BOOKS.findIndex(x=>x.id===rec.id); if(i>=0) BOOKS[i]={...BOOKS[i],...rec}; else BOOKS.push({...rec,id:`b${Date.now()}`,rating:0,isNew:true,inStock:true,additionalImageUrls:[]}); return {ok:true}; },
-  async deleteBook(id){ await delay(120); const i=BOOKS.findIndex(x=>x.id===id); if(i>=0) BOOKS.splice(i,1); return {ok:true}; },
+    async saveBook(id, formData) {
 
+        if (id) {
+            await request(`/Books/${id}`, {
+                method: "PUT",
+                body: formData
+            });
+        }
+        else {
+            await request("/Books", {
+                method: "POST",
+                body: formData
+            });
+        }
+
+        return { ok: true };
+    },
+
+    async deleteBook(id) {
+
+        await request(`/Books/${id}`, {
+            method: "DELETE"
+        });
+
+        return { ok: true };
+    },
     async saveAuthor(author) {
         await delay(120);
 
