@@ -108,6 +108,8 @@ namespace LibraryManagement.Business.Profiles
             CreateMap<Language, LanguageReturnDto>();
             CreateMap<LanguageCreateDto, Language>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
+            CreateMap<LanguageUpdateDto, Language>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
 
             //Librarian mappings
             CreateMap<LibrarianCreateDto, Librarian>()
