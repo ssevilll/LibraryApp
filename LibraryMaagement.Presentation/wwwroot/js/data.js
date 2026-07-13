@@ -36,9 +36,8 @@ async function request(url, options = {}) {
 
     const response = await fetch(API + url, options);
 
-    if (!response.ok) {
+    if (!response.ok)
         throw new Error(await response.text());
-    }
 
     if (response.status === 204)
         return null;
@@ -77,10 +76,10 @@ const GALLERY_IMGS = [
 ];
 
 const LIBRARIES = [
-  { id:"lib-1", name:"Central Library", location:"221 Rowan Street, Downtown", phoneNumber:"+1 (415) 555-0110", email:"central@lumen.lib" },
-  { id:"lib-2", name:"Harborview Branch", location:"48 Pier Ave, Harborview", phoneNumber:"+1 (415) 555-0128", email:"harbor@lumen.lib" },
-  { id:"lib-3", name:"Ashgrove Community", location:"9 Elm Circle, Ashgrove", phoneNumber:"+1 (415) 555-0134", email:"ashgrove@lumen.lib" },
-  { id:"lib-4", name:"Northfield Reading Hall", location:"12 Cedar Way, Northfield", phoneNumber:"+1 (415) 555-0177", email:"north@lumen.lib" },
+    { id: "lib-1", name: "Central Library", location: "221 Rowan Street, Downtown", phoneNumber: "+1 (415) 555-0110", email: "central@lumen.lib" },
+    { id: "lib-2", name: "Harborview Branch", location: "48 Pier Ave, Harborview", phoneNumber: "+1 (415) 555-0128", email: "harbor@lumen.lib" },
+    { id: "lib-3", name: "Ashgrove Community", location: "9 Elm Circle, Ashgrove", phoneNumber: "+1 (415) 555-0134", email: "ashgrove@lumen.lib" },
+    { id: "lib-4", name: "Northfield Reading Hall", location: "12 Cedar Way, Northfield", phoneNumber: "+1 (415) 555-0177", email: "north@lumen.lib" },
 ];
 
 const AUTHORS = [
@@ -179,7 +178,11 @@ const delay = (ms) => new Promise(r => setTimeout(r, ms));
 window.api = {
   async getLibraries() { await delay(120); return await request("/Library"); },
   async getGenres(){ await delay(80); return GENRES; },
-  async getAuthors(){ await delay(80); return AUTHORS; },
+  async getAuthors() {
+        await delay(120);
+      const res = await request("/Authors");
+        return res.data;
+    },
   async getLanguages(){ await delay(80); return LANGUAGES; },
   async getBooks(filters = {}){
     await delay(180);
@@ -443,8 +446,42 @@ Object.assign(window.api, {
   async saveBook(rec){ await delay(160); const i=BOOKS.findIndex(x=>x.id===rec.id); if(i>=0) BOOKS[i]={...BOOKS[i],...rec}; else BOOKS.push({...rec,id:`b${Date.now()}`,rating:0,isNew:true,inStock:true,additionalImageUrls:[]}); return {ok:true}; },
   async deleteBook(id){ await delay(120); const i=BOOKS.findIndex(x=>x.id===id); if(i>=0) BOOKS.splice(i,1); return {ok:true}; },
 
-  async saveAuthor(rec){ await delay(120); const i=AUTHORS.findIndex(x=>x.id===rec.id); if(i>=0) AUTHORS[i]=rec; else AUTHORS.push({...rec,id:`a${Date.now()}`}); return {ok:true}; },
-  async deleteAuthor(id){ await delay(100); const i=AUTHORS.findIndex(x=>x.id===id); if(i>=0) AUTHORS.splice(i,1); return {ok:true}; },
+    async saveAuthor(author) {
+        await delay(120);
+
+        if (author.id) {
+            await request(`/Authors/${author.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: author.name
+                })
+            });
+        } else {
+            await request("/Authors", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: author.name
+                })
+            });
+        }
+
+        return { ok: true };
+    },
+    async deleteAuthor(id) {
+        await delay(100);
+
+        await request(`/Authors/${id}`, {
+            method: "DELETE"
+        });
+
+        return { ok: true };
+    },
   async saveGenre(rec){ await delay(120); const i=GENRES.findIndex(x=>x.id===rec.id); if(i>=0) GENRES[i]=rec; else GENRES.push({...rec,id:`g${Date.now()}`}); return {ok:true}; },
   async deleteGenre(id){ await delay(100); const i=GENRES.findIndex(x=>x.id===id); if(i>=0) GENRES.splice(i,1); return {ok:true}; },
   async saveLanguage(rec){ await delay(120); const i=LANGUAGES.findIndex(x=>x.id===rec.id); if(i>=0) LANGUAGES[i]=rec; else LANGUAGES.push({...rec,id:`l${Date.now()}`}); return {ok:true}; },
