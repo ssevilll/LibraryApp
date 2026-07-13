@@ -12,5 +12,6 @@ namespace LibraryManagement.Business.DTOs.BorrowingDTOs
         public DateTime? ReturnedDate { get; set; }
         public decimal Fine { get; set; }
         public BorrowStatus BorrowStatus { get; set; }
+        public string LibraryName { get; set; } = null!;
     }
 }

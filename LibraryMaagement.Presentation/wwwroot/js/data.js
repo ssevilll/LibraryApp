@@ -1,26 +1,3 @@
-/* Mock data + typed shapes (via JSDoc). Each list is wrapped in an async
- * "api" function so a real fetch call can replace it later with 1-line change.
- *
- * @typedef {Object} Book
- * @property {string} id
- * @property {string} title
- * @property {string} description
- * @property {string} publishedDate
- * @property {string} mainImageUrl
- * @property {string[]} additionalImageUrls
- * @property {number} pageCount
- * @property {number} rating
- * @property {boolean} isNew
- * @property {boolean} inStock
- * @property {string} authorId
- * @property {string} authorName
- * @property {string[]} genreIds
- * @property {string[]} genreNames
- * @property {string} libraryId
- * @property {string} libraryName
- * @property {string} language
- */
-
 const API = "http://localhost:5156/api";
 
 function getToken() {
@@ -212,14 +189,40 @@ window.api = {
             url: API.replace("/api", "/") + x.url.replaceAll("\\", "/")
         }));
     },
-  async getRooms(filters={}){
-    await delay(150);
-    let out = [...ROOMS];
-    if(filters.libraryId) out = out.filter(r=>r.libraryId===filters.libraryId);
-    if(filters.minCapacity) out = out.filter(r=>r.capacity>=filters.minCapacity);
-    if(filters.availableOnly) out = out.filter(r=>r.isAvailable);
-    return out;
-  },
+    async getRooms(filters = {}) {
+
+        if (
+            filters.libraryId ||
+            filters.minCapacity ||
+            filters.availableOnly ||
+            (filters.amenityIds && filters.amenityIds.length)
+        ) {
+            const params = new URLSearchParams();
+
+            if (filters.libraryId)
+                params.append("LibraryId", filters.libraryId);
+
+            if (filters.minCapacity)
+                params.append("MinCapacity", filters.minCapacity);
+
+            if (filters.availableOnly)
+                params.append("AvailableOnly", true);
+
+            if (filters.amenityIds) {
+                filters.amenityIds.forEach(id =>
+                    params.append("AmenityIds", id)
+                );
+            }
+
+            return await request(`/Room/filter?${params}`);
+        }
+
+        return await request("/Room");
+    },
+    async getAmenities() {
+        await delay(80);
+        return await request("/Amenity");
+    },
   async getAnnouncements(){ await delay(120); const res = await request("/Announcement"); return res.data; },
   async getReviewsForBook(bookId){
     await delay(100);
@@ -586,15 +589,79 @@ Object.assign(window.api, {
 
         return { ok: true };
     },
-  async saveRoom(rec){ await delay(140); const i=ROOMS.findIndex(x=>x.id===rec.id); if(i>=0) ROOMS[i]={...ROOMS[i],...rec}; else ROOMS.push({...rec,id:`r${Date.now()}`,amenities:rec.amenities||[]}); return {ok:true}; },
-  async deleteRoom(id){ await delay(120); const i=ROOMS.findIndex(x=>x.id===id); if(i>=0) ROOMS.splice(i,1); return {ok:true}; },
+    async saveRoom(rec) {
 
+        const body = JSON.stringify({
+            name: rec.name,
+            capacity: Number(rec.capacity),
+            isAvailable: rec.isAvailable,
+            libraryId: rec.libraryId,
+            amenityIds: rec.amenityIds || []
+        });
+
+        if (rec.id) {
+
+            return await request(`/Room/${rec.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body
+            });
+
+        }
+
+        return await request("/Room", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body
+        });
+    },
+    async deleteRoom(id) {
+
+        return await request(`/Room/${id}`, {
+            method: "DELETE"
+        });
+
+    },
   async getAllRoomReservations(){ await delay(150); return [...ROOM_RESERVATIONS]; },
   async setRoomReservationStatus(id, status){ await delay(120); const r=ROOM_RESERVATIONS.find(x=>x.id===id); if(r) r.status=status; return {ok:true}; },
 
-  async getAllBorrowings(){ await delay(160); return [...BORROWINGS]; },
-  async setBorrowingStatus(id, status){ await delay(120); const b=BORROWINGS.find(x=>x.id===id); if(b){ b.status=status; if(status==="Returned"){b.isReturned=true;b.returnedDate=new Date().toISOString().slice(0,10);} } return {ok:true}; },
+    async getAllBorrowings() {
 
+        const res = await request("/Borrowing");
+
+        return res.data.map(b => ({
+            ...b,
+
+            status: [
+                "Pending",
+                "Approved",
+                "Borrowed",
+                "Returned",
+                "Overdue",
+                "Cancelled"
+            ][b.borrowStatus],
+
+            fineAmount: b.fine
+        }));
+    },
+    async setBorrowingStatus(id, status) {
+
+        return await request(`/Borrowing/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                returnedDate: null,
+                bookStatus: Number(status)
+            })
+        });
+
+    },
   async getSalaryPayments(){ await delay(140); return [...SALARY_PAYMENTS]; },
 
     async saveAnnouncement(rec) {
