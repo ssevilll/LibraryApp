@@ -183,7 +183,7 @@ window.api = {
       const res = await request("/Authors");
         return res.data;
     },
-  async getLanguages(){ await delay(80); return LANGUAGES; },
+  async getLanguages(){ await delay(80); const res = await request("/Language"); return res.data; },
   async getBooks(filters = {}){
     await delay(180);
     let out = [...BOOKS];
@@ -484,9 +484,44 @@ Object.assign(window.api, {
     },
   async saveGenre(rec){ await delay(120); const i=GENRES.findIndex(x=>x.id===rec.id); if(i>=0) GENRES[i]=rec; else GENRES.push({...rec,id:`g${Date.now()}`}); return {ok:true}; },
   async deleteGenre(id){ await delay(100); const i=GENRES.findIndex(x=>x.id===id); if(i>=0) GENRES.splice(i,1); return {ok:true}; },
-  async saveLanguage(rec){ await delay(120); const i=LANGUAGES.findIndex(x=>x.id===rec.id); if(i>=0) LANGUAGES[i]=rec; else LANGUAGES.push({...rec,id:`l${Date.now()}`}); return {ok:true}; },
-  async deleteLanguage(id){ await delay(100); const i=LANGUAGES.findIndex(x=>x.id===id); if(i>=0) LANGUAGES.splice(i,1); return {ok:true}; },
+    async saveLanguage(language) {
+        await delay(120);
 
+        if (language.id) {
+            await request(`/Language/${language.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: language.name
+                })
+            });
+        }
+        else {
+            await request("/Language", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: language.name
+                })
+            });
+        }
+
+        return { ok: true };
+    },
+
+    async deleteLanguage(id) {
+        await delay(100);
+
+        await request(`/Language/${id}`, {
+            method: "DELETE"
+        });
+
+        return { ok: true };
+    },
   async saveRoom(rec){ await delay(140); const i=ROOMS.findIndex(x=>x.id===rec.id); if(i>=0) ROOMS[i]={...ROOMS[i],...rec}; else ROOMS.push({...rec,id:`r${Date.now()}`,amenities:rec.amenities||[]}); return {ok:true}; },
   async deleteRoom(id){ await delay(120); const i=ROOMS.findIndex(x=>x.id===id); if(i>=0) ROOMS.splice(i,1); return {ok:true}; },
 
