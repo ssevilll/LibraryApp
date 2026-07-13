@@ -12,6 +12,15 @@ const state = {
     amenities: []
 };
 
+const STATUS_MAP = {
+    Pending: 0,
+    Approved: 1,
+    Borrowed: 2,
+    Returned: 3,
+    Overdue: 4,
+    Cancelled: 5
+};
+
 // ---------- helpers ----------
 function pill(text, kind="muted"){ return `<span class="pill pill-${kind}">${text}</span>`; }
 function statusPill(s){
@@ -227,18 +236,16 @@ function editLibrarian(rec){
 // ---------- MEMBERS ----------
 async function paneMembers(){
   const rows = await window.api.getMembers();
-  rows.forEach(r => r.libraryName = state.libraries.find(l=>l.id===r.libraryId)?.name || "—");
-  const filtered = filterRows(rows, "members", ["fullName","email","libraryName"]);
+  const filtered = filterRows(rows, "members", ["fullName", "email"]);
   const sorted = sortRows(filtered, "members", "fullName");
   sorted.forEach(r => r.__actions = `<button class="btn btn-outline-accent btn-sm" disabled>View</button>`);
-  const cols = [
-    {key:"fullName", label:"Name"},
-    {key:"email", label:"Email"},
-    {key:"libraryName", label:"Library"},
-    {key:"loan", label:"Loans"},
-    {key:"balance", label:"Balance", render:r=>fmtMoney(r.balance)},
-    {key:"isSubscribed", label:"Newsletter", render:r=>r.isSubscribed?pill("Yes","ok"):pill("No","muted")},
-  ];
+    const cols = [
+        { key: "fullName", label: "Name" },
+        { key: "email", label: "Email" },
+        { key: "loan", label: "Loans", render: r => fmtMoney(r.loan) },
+        { key: "balance", label: "Balance", render: r => fmtMoney(r.balance) },
+        { key: "isSubscribed", label: "Newsletter", render: r => r.isSubscribed ? pill("Yes", "ok") : pill("No", "muted") },
+    ];
   const html = paneHeader("Members", "Registered library members", toolbar("members",""))
     + `<div class="admin-card">${tableShell(cols, sorted, {pane:"members"})}</div>`;
   setTimeout(()=>{ wireToolbar("members", ()=>renderPane("members")); wireSort("members","fullName",()=>renderPane("members")); },0);
@@ -532,16 +539,47 @@ async function paneBorrowings(){
   const filtered = filterRows(rows, "borrowings", ["bookTitle","userName","libraryName","status"]);
   const sorted = sortRows(filtered, "borrowings", "borrowedDate");
   sorted.forEach(r => r.__actions = `<button class="btn btn-outline-accent btn-sm" data-edit-bor="${r.id}">Edit</button>`);
-  const cols = [
-    {key:"bookTitle", label:"Book"},
-    {key:"userName", label:"Member"},
-    {key:"libraryName", label:"Library"},
-    {key:"borrowedDate", label:"Borrowed"},
-    {key:"dueDate", label:"Due"},
-    {key:"returnedDate", label:"Returned", render:r=>r.returnedDate||"—"},
-    {key:"fineAmount", label:"Fine", render:r=>r.fineAmount?fmtMoney(r.fineAmount):"—"},
-    {key:"status", label:"Status", render:r=>statusPill(r.status)},
-  ];
+    const cols = [
+        { key: "bookTitle", label: "Book" },
+        { key: "userName", label: "Member" },
+        { key: "libraryName", label: "Library" },
+
+        {
+            key: "borrowedDate",
+            label: "Borrowed",
+            render: r => new Date(r.borrowedDate).toLocaleDateString()
+        },
+
+        {
+            key: "dueDate",
+            label: "Due",
+            render: r => r.dueDate
+                ? new Date(r.dueDate).toLocaleDateString()
+                : "—"
+        },
+
+        {
+            key: "returnedDate",
+            label: "Returned",
+            render: r => r.returnedDate
+                ? new Date(r.returnedDate).toLocaleDateString()
+                : "—"
+        },
+
+        {
+            key: "fineAmount",
+            label: "Fine",
+            render: r => r.fineAmount
+                ? fmtMoney(r.fineAmount)
+                : "$0.00"
+        },
+
+        {
+            key: "status",
+            label: "Status",
+            render: r => statusPill(r.status)
+        }
+    ];
   const html = paneHeader("Book Borrowing","Approve pending, mark returned, track overdue", toolbar("borrowings",""))
     + `<div class="admin-card">${tableShell(cols, sorted, {pane:"borrowings"})}</div>`;
   setTimeout(()=>{
@@ -549,9 +587,21 @@ async function paneBorrowings(){
     wireSort("borrowings","borrowedDate",()=>renderPane("borrowings"));
     $$("[data-edit-bor]").forEach(b=>b.addEventListener("click",()=>{
       const r = rows.find(x=>x.id===b.dataset.editBor);
-      openStatusEditor(`Borrowing — ${r.bookTitle}`, r.status, ["Pending","Approved","Returned","Overdue"], async(v)=>{
-        await window.api.setBorrowingStatus(r.id, v); toast("Status updated"); renderPane("borrowings");
-      });
+        openStatusEditor(
+            `Borrowing — ${r.bookTitle}`,
+            r.status,
+            ["Pending", "Approved", "Borrowed", "Returned", "Overdue", "Cancelled"],
+            async (v) => {
+
+                await window.api.setBorrowingStatus(
+                    r.id,
+                    STATUS_MAP[v]
+                );
+
+                toast("Status updated");
+                renderPane("borrowings");
+            }
+        );
     }));
   },0);
   return html;

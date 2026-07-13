@@ -21,13 +21,13 @@ namespace LibraryManagement.API.Controllers
         EmailService emailService
     ) : BaseController
     {
-        [Authorize(Roles = "ADMIN, LIBRARIAN")]
         [HttpGet]
         public async Task<IActionResult> GetAllBorrowings()
         {
             var borrowings = await borrowingRepository.GetAllAsync(
                 q => q
                     .Include(b => b.Book)
+                        .ThenInclude(b => b.Library)
                     .Include(b => b.User));
 
             var borrowingDtos = mapper.Map<List<BorrowingReturnDto>>(borrowings);
@@ -36,7 +36,6 @@ namespace LibraryManagement.API.Controllers
                 ResponseModelHelper.CreateSuccessResponse(borrowingDtos));
         }
 
-        [Authorize(Roles = "ADMIN, LIBRARIAN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBorrowing(Guid id, [FromBody] BorrowingUpdateDto borrowingDto)
         {
@@ -104,7 +103,7 @@ namespace LibraryManagement.API.Controllers
             {
                 existingBorrowing.BookStatus = BorrowStatus.Borrowed;
                 existingBorrowing.BorrowedDate = DateTime.UtcNow;
-                existingBorrowing.DueDate = DateTime.UtcNow.AddDays(1);
+                existingBorrowing.DueDate = DateTime.UtcNow.AddDays(5);
 
                 existingBorrowing.Book.InStock = false;
 
@@ -116,7 +115,9 @@ namespace LibraryManagement.API.Controllers
                     <h2>Library Management</h2>
                     <p>You have borrowed {existingBorrowing.Book.Title}</p>
                     <p>Please return the book by 
-                    {existingBorrowing.DueDate.Value:MMMM dd, yyyy}</p>");
+                    {existingBorrowing.DueDate.Value:MMMM dd, yyyy}</p>
+                    <p>Please remember to return the book on time to avoid any late fees.</p>
+                    <p>Late fee is 1$ per late day.</p>");
             }
 
 
@@ -130,7 +131,8 @@ namespace LibraryManagement.API.Controllers
                     $@"
                     <h2>Library Management</h2>
                     <p>Your borrowing request has been approved.</p>
-                    <p>Please collect your book from the library within 24 hours.</p>");
+                    <p>Please collect your book from the library within 24 hours.</p>
+                    <p>Late fee is 1$ per late day.</p>");
             }
 
 

@@ -1,26 +1,3 @@
-/* Mock data + typed shapes (via JSDoc). Each list is wrapped in an async
- * "api" function so a real fetch call can replace it later with 1-line change.
- *
- * @typedef {Object} Book
- * @property {string} id
- * @property {string} title
- * @property {string} description
- * @property {string} publishedDate
- * @property {string} mainImageUrl
- * @property {string[]} additionalImageUrls
- * @property {number} pageCount
- * @property {number} rating
- * @property {boolean} isNew
- * @property {boolean} inStock
- * @property {string} authorId
- * @property {string} authorName
- * @property {string[]} genreIds
- * @property {string[]} genreNames
- * @property {string} libraryId
- * @property {string} libraryName
- * @property {string} language
- */
-
 const API = "http://localhost:5156/api";
 
 function getToken() {
@@ -652,9 +629,39 @@ Object.assign(window.api, {
   async getAllRoomReservations(){ await delay(150); return [...ROOM_RESERVATIONS]; },
   async setRoomReservationStatus(id, status){ await delay(120); const r=ROOM_RESERVATIONS.find(x=>x.id===id); if(r) r.status=status; return {ok:true}; },
 
-  async getAllBorrowings(){ await delay(160); return [...BORROWINGS]; },
-  async setBorrowingStatus(id, status){ await delay(120); const b=BORROWINGS.find(x=>x.id===id); if(b){ b.status=status; if(status==="Returned"){b.isReturned=true;b.returnedDate=new Date().toISOString().slice(0,10);} } return {ok:true}; },
+    async getAllBorrowings() {
 
+        const res = await request("/Borrowing");
+
+        return res.data.map(b => ({
+            ...b,
+
+            status: [
+                "Pending",
+                "Approved",
+                "Borrowed",
+                "Returned",
+                "Overdue",
+                "Cancelled"
+            ][b.borrowStatus],
+
+            fineAmount: b.fine
+        }));
+    },
+    async setBorrowingStatus(id, status) {
+
+        return await request(`/Borrowing/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                returnedDate: null,
+                bookStatus: Number(status)
+            })
+        });
+
+    },
   async getSalaryPayments(){ await delay(140); return [...SALARY_PAYMENTS]; },
 
     async saveAnnouncement(rec) {
