@@ -64,7 +64,6 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateAuthor([FromBody] AuthorCreateDto createDto)
         {
@@ -106,7 +105,6 @@ namespace LibraryManagement.API.Controllers
                 ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateAuthor(
             Guid id,
@@ -158,7 +156,6 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
-        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAuthor(Guid id)
         {
