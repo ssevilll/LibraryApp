@@ -384,20 +384,24 @@ const SALARY_PAYMENTS = [
 ];
 
 Object.assign(window.api, {
-  async getAdminStats(){
-    await delay(150);
-    return {
-      totalReservations: 128,
-      mostReservedGenre: "Fiction",
-      totalPayments: 14820.50,
-      activeLibraries: LIBRARIES.length,
-      activeMembers: MEMBERS.length + 214,
-      totalBooks: BOOKS.length + 1240,
-      pendingBorrows: BORROWINGS.filter(b=>b.status==="Pending").length,
-      overdueBorrows: BORROWINGS.filter(b=>b.status==="Overdue").length,
-      monthly: [22,31,28,35,40,38,44,41,48,52,49,58],
-    };
-  },
+    async getAdminStats() {
+
+        const res = await request("/AdminStatistics");
+
+        const s = res.data;
+
+        return {
+            totalReservations: s.booksReserved,
+            mostReservedGenre: s.mostReservedGenre,
+            totalPayments: s.paymentsCollected,
+            activeLibraries: s.activeLibraries,
+            activeMembers: s.activeMembers,
+            totalBooks: s.booksInCatalog,
+            pendingBorrows: s.pendingBorrows,
+            overdueBorrows: s.overdueBooks,
+            monthly: s.monthlyReservations.map(x => x.count)
+        };
+    },
   async getLibrarians(){ await delay(140); return [...LIBRARIANS]; },
   async saveLibrarian(rec){ await delay(180); const i = LIBRARIANS.findIndex(x=>x.id===rec.id); if(i>=0) LIBRARIANS[i]=rec; else LIBRARIANS.push({...rec,id:`lr${Date.now()}`}); return {ok:true}; },
   async deleteLibrarian(id){ await delay(120); const i=LIBRARIANS.findIndex(x=>x.id===id); if(i>=0) LIBRARIANS.splice(i,1); return {ok:true}; },
@@ -571,7 +575,7 @@ Object.assign(window.api, {
   async saveGalleryItem(rec){ await delay(120); GALLERY_IMGS.push(rec.url); return {ok:true}; },
   async deleteGalleryItem(id){ await delay(100); const idx = parseInt(id.replace('gal',''),10)-1; if(idx>=0 && idx<GALLERY_IMGS.length) GALLERY_IMGS.splice(idx,1); return {ok:true}; },
 
-  async getMembers(){ await delay(140); return [...MEMBERS]; },
+  async getMembers(){ await delay(140); return await request("/Members"); },
 
   // ---- Librarian panel ----
   currentLibrarian(){
