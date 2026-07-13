@@ -507,25 +507,57 @@ async function paneRooms(){
 }
 
 // ---------- ROOM RESERVATIONS ----------
-async function paneReservations(){
-  const rows = await window.api.getAllRoomReservations();
-  const filtered = filterRows(rows, "reservations", ["roomName","userName","libraryName","status"]);
-  const sorted = sortRows(filtered, "reservations", "reservationDate");
-  const cols = [
-    {key:"roomName", label:"Room"},
-    {key:"libraryName", label:"Library"},
-    {key:"userName", label:"Member"},
-    {key:"reservationDate", label:"Date"},
-    {key:"startTime", label:"Start"},
-    {key:"endTime", label:"End"},
-  ];
-  const html = paneHeader("Room Reservations","Bookings across all libraries", toolbar("reservations",""))
-    + `<div class="admin-card">${tableShell(cols, sorted, {pane:"reservations", actions:false})}</div>`;
-  setTimeout(()=>{
-    wireToolbar("reservations",()=>renderPane("reservations"));
-    wireSort("reservations","reservationDate",()=>renderPane("reservations"));
-  },0);
-  return html;
+async function paneReservations() {
+    const rows = await window.api.getAllRoomReservations();
+
+    const filtered = filterRows(
+        rows,
+        "reservations",
+        ["roomName", "userName", "libraryName"]
+    );
+
+    const sorted = sortRows(filtered, "reservations", "reservationDate");
+
+    const cols = [
+        { key: "roomName", label: "Room" },
+        { key: "libraryName", label: "Library" },
+        { key: "userName", label: "Member" },
+        {
+            key: "reservationDate",
+            label: "Date",
+            render: r => new Date(r.reservationDate).toLocaleDateString()
+        },
+        {
+            key: "startTime",
+            label: "Start",
+            render: r => r.startTime.substring(0, 5)
+        },
+        {
+            key: "endTime",
+            label: "End",
+            render: r => r.endTime.substring(0, 5)
+        }
+    ];
+
+    const html =
+        paneHeader(
+            "Room Reservations",
+            "Bookings across all libraries",
+            toolbar("reservations", "")
+        ) +
+        `<div class="admin-card">
+            ${tableShell(cols, sorted, {
+            pane: "reservations",
+            actions: false
+        })}
+        </div>`;
+
+    setTimeout(() => {
+        wireToolbar("reservations", () => renderPane("reservations"));
+        wireSort("reservations", "reservationDate", () => renderPane("reservations"));
+    }, 0);
+
+    return html;
 }
 function openStatusEditor(title, current, options, onSave){
   const body = field("Status",`<select class="form-select" name="status">${options.map(o=>`<option ${o===current?'selected':''}>${o}</option>`).join("")}</select>`);

@@ -626,7 +626,10 @@ Object.assign(window.api, {
         });
 
     },
-  async getAllRoomReservations(){ await delay(150); return [...ROOM_RESERVATIONS]; },
+    async getAllRoomReservations() {
+        await delay(140);
+        return await request("/Reservation");
+    },
   async setRoomReservationStatus(id, status){ await delay(120); const r=ROOM_RESERVATIONS.find(x=>x.id===id); if(r) r.status=status; return {ok:true}; },
 
     async getAllBorrowings() {
