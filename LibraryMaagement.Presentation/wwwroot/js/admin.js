@@ -99,12 +99,12 @@ async function paneOverview(){
   return paneHeader("Overview", "Platform-wide activity and health")
     + `<div class="row g-3 mb-4">
         ${[
-          ["Books reserved", s.totalReservations, "+12 this week"],
+          ["Books reserved", s.totalReservations, "In Total"],
           ["Most reserved genre", s.mostReservedGenre, "Trending"],
-          ["Payments collected", fmtMoney(s.totalPayments), "+$820 this month"],
+          ["Payments collected", fmtMoney(s.totalPayments), "All users"],
           ["Active libraries", s.activeLibraries, "All operational"],
-          ["Active members", s.activeMembers, "+18 new"],
-          ["Books in catalog", s.totalBooks, "24 new arrivals"],
+          ["Active members", s.activeMembers, "Registered"],
+          ["Books in catalog", s.totalBooks, "Updated All"],
           ["Pending borrows", s.pendingBorrows, "Needs review"],
           ["Overdue", s.overdueBorrows, "Follow up"],
         ].map(([l,v,d])=>`<div class="col-6 col-md-4 col-xl-3"><div class="stat-tile"><div class="label">${l}</div><div class="value">${v}</div><div class="delta">${d}</div></div></div>`).join("")}

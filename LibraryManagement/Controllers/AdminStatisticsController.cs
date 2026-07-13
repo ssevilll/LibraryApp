@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
-    [Authorize(Roles = "ADMIN")]
     public class AdminStatisticsController(
         IRepository<Book> bookRepository,
         IRepository<Borrowing> borrowingRepository,
@@ -61,15 +60,19 @@ namespace LibraryManagement.API.Controllers
                 .Select(x => x.Key)
                 .FirstOrDefaultAsync();
 
-            var oneYearAgo = DateTime.UtcNow.AddMonths(-11);
+            var startMonth = new DateTime(
+    DateTime.UtcNow.Year,
+    DateTime.UtcNow.Month,
+    1).AddMonths(-11);
 
             var monthlyData = await borrowings
                 .Where(x =>
-                    x.BorrowedDate >= oneYearAgo)
+                    x.BorrowedDate.HasValue &&
+                    x.BorrowedDate.Value >= startMonth)
                 .GroupBy(x => new
                 {
-                    Year = x.BorrowedDate!.Value.Year,
-                    Month = x.BorrowedDate!.Value.Month
+                    x.BorrowedDate!.Value.Year,
+                    x.BorrowedDate!.Value.Month
                 })
                 .Select(x => new
                 {
@@ -77,20 +80,23 @@ namespace LibraryManagement.API.Controllers
                     x.Key.Month,
                     Count = x.Count()
                 })
-                .OrderBy(x => x.Year)
-                .ThenBy(x => x.Month)
                 .ToListAsync();
 
-            var monthlyReservations = monthlyData
-                .Select(x => new MonthlyReservationDto
+            var monthlyReservations = Enumerable
+                .Range(0, 12)
+                .Select(i =>
                 {
-                    Month = new DateTime(
-                        x.Year,
-                        x.Month,
-                        1)
-                        .ToString("MMM"),
+                    var month = startMonth.AddMonths(i);
 
-                    Count = x.Count
+                    var data = monthlyData.FirstOrDefault(x =>
+                        x.Year == month.Year &&
+                        x.Month == month.Month);
+
+                    return new MonthlyReservationDto
+                    {
+                        Month = month.ToString("MMM"),
+                        Count = data?.Count ?? 0
+                    };
                 })
                 .ToList();
 
