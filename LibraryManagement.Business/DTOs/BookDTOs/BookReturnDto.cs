@@ -21,8 +21,11 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public string LibraryName { get; set; }
 
         public List<string> AdditionalImages { get; set; } = new List<string>();
-        public List<string> Genres { get; set; } = new List<string>();
-        public List<string> Languages { get; set; } = new List<string>();
+        public List<Guid> GenreIds { get; set; } = new();
+        public List<Guid> LanguageIds { get; set; } = new();
+
+        public List<string> Genres { get; set; } = new();
+        public List<string> Languages { get; set; } = new();
         public List<CommentReturnDto> Comments { get; set; } = new();
     }
 }
