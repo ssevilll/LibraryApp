@@ -204,7 +204,14 @@ window.api = {
     await delay(100);
     return BOOKS.filter(b => b.id!==book.id && b.genreIds.some(g=>book.genreIds.includes(g))).slice(0,n);
   },
-  async getGalleryItems(){ await delay(120); return GALLERY_IMGS.map((url,i)=>({id:`gal${i+1}`, url})); },
+    async getGalleryItems() {
+        const data = await request("/Gallery");
+
+        return data.map(x => ({
+            id: x.id,
+            url: API.replace("/api", "/") + x.url.replaceAll("\\", "/")
+        }));
+    },
   async getRooms(filters={}){
     await delay(150);
     let out = [...ROOMS];
@@ -621,9 +628,21 @@ Object.assign(window.api, {
 
         return { ok: true };
     },
-  async saveGalleryItem(rec){ await delay(120); GALLERY_IMGS.push(rec.url); return {ok:true}; },
-  async deleteGalleryItem(id){ await delay(100); const idx = parseInt(id.replace('gal',''),10)-1; if(idx>=0 && idx<GALLERY_IMGS.length) GALLERY_IMGS.splice(idx,1); return {ok:true}; },
+    async saveGalleryItem(file) {
 
+        const form = new FormData();
+        form.append("Photo", file);
+
+        return await request("/Gallery", {
+            method: "POST",
+            body: form
+        });
+    },
+    async deleteGalleryItem(id) {
+        return await request(`/Gallery/${id}`, {
+            method: "DELETE"
+        });
+    },
   async getMembers(){ await delay(140); return await request("/Members"); },
 
   // ---- Librarian panel ----
