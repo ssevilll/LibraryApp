@@ -81,20 +81,45 @@ namespace LibraryManagement.API.Controllers
             }
             var libraryEntity = mapper.Map<Library>(library);
             await repository.AddAsync(libraryEntity);
+            await repository.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetLibraryById), new { id = libraryEntity.Id }, library);
         }
-        [HttpDelete("{id}")]
-        public IActionResult DeleteLibrary(Guid id)
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateLibrary(Guid id, LibraryUpdateDto library)
         {
-            if (!repository.IsExistAsync(l => l.Id == id).Result)
+            if (library == null)
+            {
+                return BadRequest();
+            }
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            var existingLibrary = await repository.GetByIdAsync(id);
+            if (existingLibrary == null)
+            {
+                return NotFound();
+            }
+            mapper.Map(library, existingLibrary);
+            repository.Update(existingLibrary);
+            await repository.SaveChangesAsync();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLibraryAsync(Guid id)
+        {
+            if (!await repository.IsExistAsync(l => l.Id == id))
             {
                 return NotFound();
             }
             repository.Delete(id);
-            repository.SaveChangesAsync();
+            await repository.SaveChangesAsync();
             return NoContent();
         }
+
         [HttpGet("{id}/books")]
         public async Task<IActionResult> GetBooksByLibraryId(Guid id)
         {

@@ -93,6 +93,11 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Books, opt => opt.Ignore())
                 .ForMember(dest => dest.Librarians, opt => opt.Ignore())
                 .ForMember(dest => dest.StudyRooms, opt => opt.Ignore());
+            CreateMap<LibraryUpdateDto, Library>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Books, opt => opt.Ignore())
+                .ForMember(dest => dest.Librarians, opt => opt.Ignore())
+                .ForMember(dest => dest.StudyRooms, opt => opt.Ignore());
 
             //Genre mappings
             CreateMap<Genre, GenreReturnDto>();

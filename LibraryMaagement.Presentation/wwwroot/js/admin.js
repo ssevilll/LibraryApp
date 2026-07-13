@@ -150,7 +150,7 @@ function editLibrary(rec){
     + field("Phone",`<input class="form-control" name="phoneNumber" value="${r.phoneNumber}"/>`)
     + field("Email",`<input class="form-control" name="email" value="${r.email}"/>`);
   openForm(rec?"Edit Library":"Add Library", body, async()=>{
-    const data = Object.fromEntries(new FormData($("#formModalBody").closest(".modal-content").querySelector("form")||formToObj()));
+    
     const obj = formToObj();
     await window.api.saveLibrary({ id:r.id, ...obj });
     toast(rec?"Library updated":"Library added");
