@@ -29,10 +29,17 @@ function getToken() {
 
 async function request(url, options = {}) {
 
-    options.headers = {
-        ...(options.headers || {}),
-        Authorization: `Bearer ${getToken()}`
+    const headers = {
+        Authorization: `Bearer ${getToken()}`,
+        ...(options.headers || {})
     };
+
+    // Only add JSON Content-Type when the body is NOT FormData
+    if (!(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    options.headers = headers;
 
     const response = await fetch(API + url, options);
 
@@ -44,7 +51,6 @@ async function request(url, options = {}) {
 
     return await response.json();
 }
-
 const COVERS = [
   "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&auto=format&fit=crop",
@@ -207,7 +213,7 @@ window.api = {
     if(filters.availableOnly) out = out.filter(r=>r.isAvailable);
     return out;
   },
-  async getAnnouncements(){ await delay(120); return ANNOUNCEMENTS; },
+  async getAnnouncements(){ await delay(120); const res = await request("/Announcement"); return res.data; },
   async getReviewsForBook(bookId){
     await delay(100);
     return [
@@ -584,9 +590,37 @@ Object.assign(window.api, {
 
   async getSalaryPayments(){ await delay(140); return [...SALARY_PAYMENTS]; },
 
-  async saveAnnouncement(rec){ await delay(140); const i=ANNOUNCEMENTS.findIndex(x=>x.id===rec.id); if(i>=0) ANNOUNCEMENTS[i]=rec; else ANNOUNCEMENTS.unshift({...rec,id:`an${Date.now()}`}); return {ok:true}; },
-  async deleteAnnouncement(id){ await delay(100); const i=ANNOUNCEMENTS.findIndex(x=>x.id===id); if(i>=0) ANNOUNCEMENTS.splice(i,1); return {ok:true}; },
+    async saveAnnouncement(rec) {
+        const body = JSON.stringify({
+            title: rec.title,
+            content: rec.content,
+            publisher: rec.publisher,
+            isImportant: rec.isImportant
+        });
 
+        return rec.id
+            ? request(`/Announcement/${rec.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body
+            })
+            : request("/Announcement", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body
+            });
+    },
+    async deleteAnnouncement(id) {
+        await request(`/Announcement/${id}`, {
+            method: "DELETE"
+        });
+
+        return { ok: true };
+    },
   async saveGalleryItem(rec){ await delay(120); GALLERY_IMGS.push(rec.url); return {ok:true}; },
   async deleteGalleryItem(id){ await delay(100); const idx = parseInt(id.replace('gal',''),10)-1; if(idx>=0 && idx<GALLERY_IMGS.length) GALLERY_IMGS.splice(idx,1); return {ok:true}; },
 
