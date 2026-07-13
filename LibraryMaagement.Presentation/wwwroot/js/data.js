@@ -177,7 +177,7 @@ const delay = (ms) => new Promise(r => setTimeout(r, ms));
 
 window.api = {
   async getLibraries() { await delay(120); return await request("/Library"); },
-  async getGenres(){ await delay(80); return GENRES; },
+  async getGenres(){ await delay(80); const res = await request("/Genre"); return res.data; },
   async getAuthors() {
         await delay(120);
       const res = await request("/Authors");
@@ -482,8 +482,40 @@ Object.assign(window.api, {
 
         return { ok: true };
     },
-  async saveGenre(rec){ await delay(120); const i=GENRES.findIndex(x=>x.id===rec.id); if(i>=0) GENRES[i]=rec; else GENRES.push({...rec,id:`g${Date.now()}`}); return {ok:true}; },
-  async deleteGenre(id){ await delay(100); const i=GENRES.findIndex(x=>x.id===id); if(i>=0) GENRES.splice(i,1); return {ok:true}; },
+    async saveGenre(genre) {
+        if (genre.id) {
+            await request(`/Genre/${genre.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: genre.name
+                })
+            });
+        }
+        else {
+            await request("/Genre", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: genre.name
+                })
+            });
+        }
+
+        return { ok: true };
+    },
+
+    async deleteGenre(id) {
+        await request(`/Genre/${id}`, {
+            method: "DELETE"
+        });
+
+        return { ok: true };
+    },
     async saveLanguage(language) {
         await delay(120);
 
