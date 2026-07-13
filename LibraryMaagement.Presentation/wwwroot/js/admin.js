@@ -591,10 +591,17 @@ async function paneGallery(){
       openForm("Add Gallery Image",
         field("Image file",`<input type="file" accept="image/*" class="form-control" id="galFile"/><img id="galPrev" style="display:none;width:120px;margin-top:.5rem;border-radius:8px"/>`),
         async()=>{
-          const f = document.getElementById("galFile")?.files?.[0];
-          if(!f){ toast("Choose an image"); return false; }
-          const url = await fileToDataUrl(f);
-          await window.api.saveGalleryItem({url}); toast("Added"); renderPane("gallery");
+            const file = document.getElementById("galFile")?.files?.[0];
+
+            if (!file) {
+                toast("Choose an image");
+                return false;
+            }
+
+            await window.api.saveGalleryItem(file);
+
+            toast("Added");
+            renderPane("gallery");
         });
       setTimeout(()=>{
         document.getElementById("galFile")?.addEventListener("change", async e=>{
