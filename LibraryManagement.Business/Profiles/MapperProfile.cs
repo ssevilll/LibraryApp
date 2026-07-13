@@ -101,8 +101,12 @@ namespace LibraryManagement.Business.Profiles
 
             //Genre mappings
             CreateMap<Genre, GenreReturnDto>();
+
             CreateMap<GenreCreateDto, Genre>()
-                .ForMember(dest => dest.Id, opt => opt.Ignore());   
+                .ForMember(x => x.Id, opt => opt.Ignore());
+
+            CreateMap<GenreUpdateDto, Genre>()
+                .ForMember(x => x.Id, opt => opt.Ignore());
 
             //Language mappings
             CreateMap<Language, LanguageReturnDto>();
