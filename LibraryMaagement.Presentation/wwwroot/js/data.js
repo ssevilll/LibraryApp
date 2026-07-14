@@ -688,7 +688,7 @@ Object.assign(window.api, {
         });
 
     },
-  async getSalaryPayments(){ await delay(140); return [...SALARY_PAYMENTS]; },
+    async getSalaryPayments() { await delay(140); return await request("/Payment/librarians"); },
 
     async saveAnnouncement(rec) {
         const body = JSON.stringify({
