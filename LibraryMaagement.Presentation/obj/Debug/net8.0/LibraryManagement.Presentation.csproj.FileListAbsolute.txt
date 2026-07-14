@@ -32,7 +32,6 @@ D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\ne
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.genruntimeconfig.cache
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\ref\LibraryManagement.Presentation.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\LibraryManagement.Presentation.sourcelink.json
-D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\LibraryManagement.API.deps.json
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\LibraryManagement.API.runtimeconfig.json
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\LibraryManagement.API.staticwebassets.runtime.json
@@ -287,3 +286,4 @@ D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\ne
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\razdel c\Desktop\LibraryManagement\LibraryMaagement.Presentation\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

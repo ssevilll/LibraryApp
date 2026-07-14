@@ -15,13 +15,6 @@ namespace LibraryManagement.DataAccess.Configurations
         {
             builder.HasKey(bl => new { bl.BookId, bl.LanguageId });
 
-            builder.HasData(
-                new BookLanguage { BookId = Guid.Parse("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"), LanguageId = Guid.Parse("66666666-6666-6666-6666-666666666666") }, // Foundation - English
-                new BookLanguage { BookId = Guid.Parse("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"), LanguageId = Guid.Parse("66666666-6666-6666-6666-666666666666") }, // Harry Potter - English
-                new BookLanguage { BookId = Guid.Parse("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"), LanguageId = Guid.Parse("88888888-8888-8888-8888-888888888888") }, // Murder on Orient - French
-                new BookLanguage { BookId = Guid.Parse("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"), LanguageId = Guid.Parse("66666666-6666-6666-6666-666666666666") }, // History of Time - English
-                new BookLanguage { BookId = Guid.Parse("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"), LanguageId = Guid.Parse("66666666-6666-6666-6666-666666666666") }  // Steve Jobs - English
-            );
         }
     }
 }

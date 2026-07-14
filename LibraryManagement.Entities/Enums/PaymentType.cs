@@ -3,8 +3,6 @@
     public enum PaymentType
     {
         Loan,
-        Membership,
-        RoomReservation,
-        LateFee
+        SalaryPayment
     }
 }

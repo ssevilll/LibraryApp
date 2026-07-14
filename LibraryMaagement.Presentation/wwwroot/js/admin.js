@@ -21,6 +21,12 @@ const STATUS_MAP = {
     Cancelled: 5
 };
 
+const statuses = [
+    { text: "Pending Approval", value: 0 },
+    { text: "Approved", value: 1 },
+    { text: "Paid", value: 2 }
+];
+
 // ---------- helpers ----------
 function pill(text, kind="muted"){ return `<span class="pill pill-${kind}">${text}</span>`; }
 function statusPill(s){
@@ -183,9 +189,19 @@ function formToObj(){
 
 // ---------- LIBRARIANS ----------
 async function paneLibrarians(){
-  const rows = await window.api.getLibrarians();
+    const rows = await window.api.getLibrarians();
+    rows.forEach(r => {
+        r.name = r.fullName;
+
+        const statuses = [
+            "Pending Approval",
+            "Approved",
+            "Paid"
+        ];
+
+        r.salaryStatus = statuses[r.salaryStatus];
+    });
   const libs = state.libraries;
-  rows.forEach(r => r.libraryName = libs.find(l=>l.id===r.libraryId)?.name || "—");
   const filtered = filterRows(rows, "librarians", ["name","email","libraryName","salaryStatus"]);
   const sorted = sortRows(filtered, "librarians", "name");
   sorted.forEach(r => r.__actions = `
@@ -218,19 +234,46 @@ async function paneLibrarians(){
 }
 function editLibrarian(rec){
   const r = rec || { id:"", name:"", email:"", phoneNumber:"", isBlocked:false, isActive:true, libraryId:state.libraries[0]?.id, salary:3000, salaryStatus:"Pending Approval" };
-  const body = field("Name",`<input class="form-control" name="name" value="${r.name}"/>`)
-    + field("Email",`<input class="form-control" name="email" value="${r.email}"/>`)
-    + field("Phone",`<input class="form-control" name="phoneNumber" value="${r.phoneNumber}"/>`)
+    const body = field("Name", `<input class="form-control" name="fullName" value="${r.fullName || r.name}"/>`)
+        + field("Email", `<input class="form-control" name="email" value="${r.email}"/>`)
+        + (!rec
+            ? field("Password",
+                `<input type="password" class="form-control" name="password"/>`)
+            : "")
     + field("Library", libSelect("libraryId", r.libraryId))
     + field("Salary",`<input type="number" class="form-control" name="salary" value="${r.salary}"/>`)
-    + field("Payout status",`<select class="form-select" name="salaryStatus">${["Pending Approval","Approved","Paid"].map(o=>`<option ${o===r.salaryStatus?'selected':''}>${o}</option>`).join("")}</select>`)
+    +field(
+        "Payout Status",
+        `<select class="form-select" name="salaryStatus">
+        ${statuses.map(s => `
+            <option value="${s.value}" ${Number(r.salaryStatus) === s.value ? "selected" : ""}>
+                ${s.text}
+            </option>
+        `).join("")}
+    </select>`
+    )
     + `<div class="row"><div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isActive" ${r.isActive?'checked':''}/><label class="form-check-label">Active</label></div>`)}</div>
        <div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isBlocked" ${r.isBlocked?'checked':''}/><label class="form-check-label">Blocked</label></div>`)}</div></div>`;
-  openForm(rec?"Edit Librarian":"Add Librarian", body, async()=>{
-    const obj = formToObj();
-    await window.api.saveLibrarian({ id:r.id, ...obj });
-    toast(rec?"Updated":"Added"); renderPane("librarians");
-  });
+    openForm(rec ? "Edit Librarian" : "Add Librarian", body, async () => {
+
+        const obj = formToObj();
+
+        const salaryStatusMap = {
+            "Pending Approval": 0,
+            "Approved": 1,
+            "Paid": 2
+        };
+
+        obj.salaryStatus = salaryStatusMap[obj.salaryStatus];
+
+        await window.api.saveLibrarian({
+            id: r.id,
+            ...obj
+        });
+
+        toast(rec ? "Updated" : "Added");
+        renderPane("librarians");
+    });
 }
 
 // ---------- MEMBERS ----------

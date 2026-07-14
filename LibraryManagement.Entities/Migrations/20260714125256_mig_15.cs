@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LibraryManagement.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class mig_14 : Migration
+    public partial class mig_15 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -401,6 +401,7 @@ namespace LibraryManagement.DataAccess.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     Salary = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    SalaryStatus = table.Column<int>(type: "int", nullable: false),
                     IsBlocked = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
                     LibraryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -712,8 +713,8 @@ namespace LibraryManagement.DataAccess.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "Balance", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "IsSubscribed", "Loan", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenExpiry", "SecurityStamp", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { "11111111-1111-1111-1111-111111111111", 0, 0m, "d38924ea-ef8a-494d-8708-1e30752fc6a4", "admin@libraryapp.com", true, "Admin User", false, 0m, false, null, "ADMIN@LIBRARYAPP.COM", "ADMIN@LIBRARYAPP.COM", "AQAAAAIAAYagAAAAEKpV5KSAKwt5mCQZi0n4hIeSxTdOIbltEP/svezBOEDob8N8lBIRVlQjkduEvJSc9g==", null, false, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "ADMIN_SECURITY_STAMP", false, "admin@libraryapp.com" },
-                    { "22222222-2222-2222-2222-222222222222", 0, 0m, "b34d9333-aed2-4da3-8326-26cea05af734", "librarian1@libraryapp.com", true, "Librarian User", false, 0m, false, null, "LIBRARIAN1@LIBRARYAPP.COM", "LIBRARIAN1@LIBRARYAPP.COM", "AQAAAAIAAYagAAAAECermCiK69A107TCRFjLDBHhRLx+JCIprENE/7yJHuWnu5kfEjnlLmFA3gSXkP5qNA==", null, false, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "LIBRARIAN_SECURITY_STAMP", false, "librarian1@libraryapp.com" }
+                    { "11111111-1111-1111-1111-111111111111", 0, 0m, "f039fb1b-bfc4-4f3c-b48c-db10665944ac", "admin@libraryapp.com", true, "Admin User", false, 0m, false, null, "ADMIN@LIBRARYAPP.COM", "ADMIN@LIBRARYAPP.COM", "AQAAAAIAAYagAAAAEGVmZzT71HFXLDav7j8Fh3h9eL2PKnfklAKhD1Ij/tsS9XVGv+Hx0Z5MAxNgbF/Zhg==", null, false, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "ADMIN_SECURITY_STAMP", false, "admin@libraryapp.com" },
+                    { "22222222-2222-2222-2222-222222222222", 0, 0m, "ed694bcd-dcf3-4349-a492-9eb217d43d21", "librarian1@libraryapp.com", true, "Librarian User", false, 0m, false, null, "LIBRARIAN1@LIBRARYAPP.COM", "LIBRARIAN1@LIBRARYAPP.COM", "AQAAAAIAAYagAAAAEO7EVhHIr99c84n8ewbg8OygTwioOvNOaHsJ6ItoBvyCwzb0OP/AVMVNE4+ZTlkOwQ==", null, false, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "LIBRARIAN_SECURITY_STAMP", false, "librarian1@libraryapp.com" }
                 });
 
             migrationBuilder.InsertData(
@@ -774,57 +775,9 @@ namespace LibraryManagement.DataAccess.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Books",
-                columns: new[] { "Id", "AuthorId", "CreatedAt", "Description", "InStock", "IsNew", "LibraryId", "MainImageUrl", "PageCount", "PublishedDate", "Rating", "Title", "UpdatedAt" },
-                values: new object[,]
-                {
-                    { new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3043), "A science fiction novel by Isaac Asimov", true, false, new Guid("10101010-1010-1010-1010-101010101010"), "foundation.jpg", 255, new DateTime(1951, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 4.8m, "Foundation", new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3047) },
-                    { new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"), new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"), new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3059), "A fantasy novel by J.K. Rowling", true, false, new Guid("20202020-2020-2020-2020-202020202020"), "hp1.jpg", 309, new DateTime(1997, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified), 4.9m, "Harry Potter and the Sorcerer's Stone", new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3060) },
-                    { new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"), new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"), new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3160), "A detective novel by Agatha Christie", true, false, new Guid("30303030-3030-3030-3030-303030303030"), "orient_express.jpg", 256, new DateTime(1934, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 4.7m, "Murder on the Orient Express", new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3161) },
-                    { new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"), new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"), new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3171), "A popular-science book on cosmology by Stephen Hawking", true, false, new Guid("40404040-4040-4040-4040-404040404040"), "history_of_time.jpg", 212, new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 4.6m, "A Brief History of Time", new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3172) },
-                    { new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"), new Guid("ffffffff-ffff-ffff-ffff-ffffffffffff"), new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3181), "The authorized self-titled biography of Steve Jobs", true, true, new Guid("50505050-5050-5050-5050-505050505050"), "steve_jobs.jpg", 656, new DateTime(2011, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified), 4.6m, "Steve Jobs", new DateTime(2026, 7, 9, 14, 42, 5, 140, DateTimeKind.Utc).AddTicks(3182) }
-                });
-
-            migrationBuilder.InsertData(
                 table: "Librarians",
-                columns: new[] { "Id", "CreatedAt", "IsActive", "LibraryId", "Salary", "UpdatedAt", "UserId" },
-                values: new object[] { new Guid("aaaaaaaa-1111-1111-1111-111111111111"), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), true, new Guid("10101010-1010-1010-1010-101010101010"), 1200m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "22222222-2222-2222-2222-222222222222" });
-
-            migrationBuilder.InsertData(
-                table: "BookGenres",
-                columns: new[] { "BookId", "GenreId" },
-                values: new object[,]
-                {
-                    { new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"), new Guid("11111111-1111-1111-1111-111111111111") },
-                    { new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"), new Guid("22222222-2222-2222-2222-222222222222") },
-                    { new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"), new Guid("33333333-3333-3333-3333-333333333333") },
-                    { new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"), new Guid("44444444-4444-4444-4444-444444444444") },
-                    { new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"), new Guid("55555555-5555-5555-5555-555555555555") }
-                });
-
-            migrationBuilder.InsertData(
-                table: "BookLanguages",
-                columns: new[] { "BookId", "LanguageId" },
-                values: new object[,]
-                {
-                    { new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"), new Guid("66666666-6666-6666-6666-666666666666") },
-                    { new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"), new Guid("66666666-6666-6666-6666-666666666666") },
-                    { new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"), new Guid("88888888-8888-8888-8888-888888888888") },
-                    { new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"), new Guid("66666666-6666-6666-6666-666666666666") },
-                    { new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"), new Guid("66666666-6666-6666-6666-666666666666") }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Images",
-                columns: new[] { "Id", "BookId", "Url" },
-                values: new object[,]
-                {
-                    { new Guid("5be8a23d-5859-4ff9-9a44-08c3245b32e2"), new Guid("b5b5b5b5-b5b5-b5b5-b5b5-b5b5b5b5b5b5"), "/images/steve_jobs_back.jpg" },
-                    { new Guid("8088d215-c3ca-4e80-9b8d-213e1f81c7f2"), new Guid("b3b3b3b3-b3b3-b3b3-b3b3-b3b3b3b3b3b3"), "/images/orient_express_back.jpg" },
-                    { new Guid("8bf39406-26bb-4b01-bd28-03674e72cd36"), new Guid("b4b4b4b4-b4b4-b4b4-b4b4-b4b4b4b4b4b4"), "/images/history_of_time_back.jpg" },
-                    { new Guid("ae2c35b8-c8b5-40b2-b787-7eafdcb000ef"), new Guid("b1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1"), "/images/foundation_back.jpg" },
-                    { new Guid("dca99007-2b3f-4a28-8370-7c58210dc545"), new Guid("b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"), "/images/hp1_back.jpg" }
-                });
+                columns: new[] { "Id", "CreatedAt", "IsActive", "LibraryId", "Salary", "SalaryStatus", "UpdatedAt", "UserId" },
+                values: new object[] { new Guid("aaaaaaaa-1111-1111-1111-111111111111"), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), true, new Guid("10101010-1010-1010-1010-101010101010"), 1200m, 0, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "22222222-2222-2222-2222-222222222222" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",

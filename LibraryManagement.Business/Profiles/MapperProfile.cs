@@ -126,7 +126,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Library, o => o.Ignore())
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.CreatedAt, o => o.Ignore())
-                .ForMember(d => d.UpdatedAt, o => o.Ignore());
+                .ForMember(d => d.UpdatedAt, o => o.Ignore())
+                .ForMember(d => d.SalaryStatus, o => o.Ignore());
             CreateMap<LibrarianUpdateDto, Librarian>()
                 .ForMember(d => d.UserId, o => o.Ignore())
                 .ForMember(d => d.User, o => o.Ignore())

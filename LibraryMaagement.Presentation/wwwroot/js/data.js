@@ -410,10 +410,33 @@ Object.assign(window.api, {
             monthly: s.monthlyReservations.map(x => x.count)
         };
     },
-  async getLibrarians(){ await delay(140); return [...LIBRARIANS]; },
-  async saveLibrarian(rec){ await delay(180); const i = LIBRARIANS.findIndex(x=>x.id===rec.id); if(i>=0) LIBRARIANS[i]=rec; else LIBRARIANS.push({...rec,id:`lr${Date.now()}`}); return {ok:true}; },
-  async deleteLibrarian(id){ await delay(120); const i=LIBRARIANS.findIndex(x=>x.id===id); if(i>=0) LIBRARIANS.splice(i,1); return {ok:true}; },
-  async approveLibrarianPayout(id){ await delay(120); const l=LIBRARIANS.find(x=>x.id===id); if(l) l.salaryStatus="Approved"; return {ok:true}; },
+  async getLibrarians(){ await delay(140); return await request("/Librarian"); },
+    async saveLibrarian(rec) {
+
+        if (rec.id) {
+
+            return await request(`/Librarian/${rec.id}`, {
+                method: "PUT",
+                body: JSON.stringify(rec)
+            });
+
+        }
+
+        return await request("/Librarian", {
+            method: "POST",
+            body: JSON.stringify(rec)
+        });
+    },
+  async deleteLibrarian(id) {
+        return await request(`/Librarian/${id}`, {
+            method: "DELETE"
+        });
+    },
+    async approveLibrarianPayout(id) {
+        return await request(`/Librarian/${id}/approve-payout`, {
+            method: "PUT"
+        });
+    },
     async saveLibrary(library) {
         console.log("saveLibrary called", library);
         await delay(150); if (library.id) {

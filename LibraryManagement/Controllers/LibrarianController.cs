@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
+using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -68,10 +69,11 @@ namespace LibraryManagement.API.Controllers
             {
                 UserId = user.Id,
                 Salary = dto.Salary,
+                SalaryStatus = SalaryStatus.PendingApproval,
                 LibraryId = dto.LibraryId,
                 IsActive = true,
                 IsBlocked = false,
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow
             };
 
             await librarianRepository.AddAsync(librarian);
@@ -91,6 +93,12 @@ namespace LibraryManagement.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateLibrarian(Guid id, [FromBody] LibrarianUpdateDto dto)
         {
+            if (!ModelState.IsValid){
+                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+                return BadRequest(errors);
+            }
+            if (dto == null)
+                return BadRequest("Invalid data.");
             var librarian = await librarianRepository.GetByFilterAsync(
                 x => x.Id == id,
                 query => query.Include(x => x.User));
@@ -102,6 +110,7 @@ namespace LibraryManagement.API.Controllers
             librarian.LibraryId = dto.LibraryId;
             librarian.IsActive = dto.IsActive;
             librarian.IsBlocked = dto.IsBlocked;
+            librarian.SalaryStatus = dto.SalaryStatus;
 
             librarian.User.FullName = dto.FullName;
             librarian.User.Email = dto.Email;
@@ -118,6 +127,25 @@ namespace LibraryManagement.API.Controllers
             await librarianRepository.SaveChangesAsync();
 
             return Ok("Librarian updated successfully.");
+        }
+
+        [HttpPut("{id}/approve-payout")]
+        public async Task<IActionResult> ApprovePayout(Guid id)
+        {
+            var librarian = await librarianRepository.GetByIdAsync(id);
+
+            if (librarian == null)
+                return NotFound();
+
+            librarian.SalaryStatus = SalaryStatus.Approved;
+
+            librarianRepository.Update(librarian);
+            await librarianRepository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true
+            });
         }
 
         [HttpDelete("{id}")]
