@@ -1,4 +1,6 @@
-﻿namespace LibraryManagement.DataAccess.Models
+﻿using LibraryManagement.DataAccess.Enums;
+
+namespace LibraryManagement.DataAccess.Models
 {
     public class Librarian : AuditableEntity
     {
@@ -6,6 +8,8 @@
         public AppUser User { get; set; } = null!;
 
         public decimal Salary { get; set; }
+
+        public SalaryStatus SalaryStatus { get; set; }
 
         public bool IsBlocked { get; set; }
         public bool IsActive { get; set; }

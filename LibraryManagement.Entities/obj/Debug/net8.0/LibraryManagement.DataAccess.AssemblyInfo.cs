@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2588eafc11640a540643621c2286fbfadb5e5b95")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bc10cc3c37cc5936a37ec46114c7059fc8cd2e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

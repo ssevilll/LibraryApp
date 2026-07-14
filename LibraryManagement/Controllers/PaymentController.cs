@@ -12,8 +12,29 @@ namespace LibraryManagement.API.Controllers
     [Authorize]
     public class PaymentController(
         UserManager<AppUser> userManager,
+        IRepository<Librarian> librarianRepository,
         IRepository<Payment> paymentRepository) : BaseController
     {
+        [HttpGet("librarians")]
+        public async Task<IActionResult> GetLibrarianPayments()
+        {
+            var payments = await paymentRepository.Query()
+                .Include(p=> p.User)
+                .Where(x => x.Type == PaymentType.SalaryPayment)
+                .OrderByDescending(x => x.CreatedAt)
+                .Select(x => new
+                {
+                    x.Id,
+                    LibrarianName = x.User.FullName,
+                    Date = x.CreatedAt,
+                    x.Amount,
+                    Status = x.Status.ToString()
+                })
+                .ToListAsync();
+
+            return Ok(payments);
+        }
+
         [HttpGet("outstanding")]
         public async Task<IActionResult> GetOutstandingBalance()
         {

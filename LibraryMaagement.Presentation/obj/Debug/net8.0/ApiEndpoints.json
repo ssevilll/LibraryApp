@@ -868,6 +868,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.LibrarianController",
+    "Method": "ApprovePayout",
+    "RelativePath": "api/Librarian/{id}/approve-payout",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.LibrarianStatisticsController",
     "Method": "GetStatistics",
     "RelativePath": "api/LibrarianStatistics",
@@ -1050,6 +1066,16 @@
     "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
     "Method": "GetHistory",
     "RelativePath": "api/Payment/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "GetLibrarianPayments",
+    "RelativePath": "api/Payment/librarians",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

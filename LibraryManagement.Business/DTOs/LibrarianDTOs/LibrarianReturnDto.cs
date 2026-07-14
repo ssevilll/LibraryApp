@@ -1,12 +1,18 @@
-﻿namespace LibraryManagement.Business.DTOs.LibrarianDTOs
+﻿using LibraryManagement.DataAccess.Enums;
+
+namespace LibraryManagement.Business.DTOs.LibrarianDTOs
 {
     public class LibrarianReturnDto
     {
+        public Guid Id { get; set; }
+
         public string FullName { get; set; } = null!;
 
         public string Email { get; set; } = null!;
 
         public decimal Salary { get; set; }
+
+        public SalaryStatus SalaryStatus { get; set; }
 
         public bool IsBlocked { get; set; }
 

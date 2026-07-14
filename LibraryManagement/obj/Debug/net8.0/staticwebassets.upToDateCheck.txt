@@ -45,6 +45,7 @@ wwwroot\uploads\galleries\1f574780-210e-42a3-b8de-e12cdd1ee41a.jpg
 wwwroot\uploads\galleries\2467174c-3d04-491e-8f77-d6626004bfe0.png
 wwwroot\uploads\galleries\2a1ed811-0ab6-4036-b399-e817c7c21255.jpg
 wwwroot\uploads\galleries\3346c58b-a905-4739-8bc6-dfa18b75be90.jpg
+wwwroot\uploads\galleries\336f0a35-ff0a-4ca0-bf35-dc12ee2d0afe.jpg
 wwwroot\uploads\galleries\441cb002-687c-463f-9240-3df2a342a45e.jpg
 wwwroot\uploads\galleries\5638aa9f-69f9-4729-a10b-02e759c3fdd2.jpg
 wwwroot\uploads\galleries\5d0c0930-5004-4030-ac7a-b178fbd8e29c.jpg
@@ -54,6 +55,8 @@ wwwroot\uploads\galleries\696b7248-992b-4816-80cc-6650718d8b7b.jpg
 wwwroot\uploads\galleries\7e5001e5-4fc1-4ba3-ab35-a756156bfaf6.png
 wwwroot\uploads\galleries\e066a6e9-1c46-425e-95d4-e1c9d9db4ef3.jpg
 wwwroot\uploads\galleries\e418aeb6-58f9-4c82-9c91-4db37df34e67.jpg
+wwwroot\uploads\galleries\e5bb1779-dfe0-4a6e-88af-cb64fc10ea55.jpg
+wwwroot\uploads\galleries\e68c92a6-944b-4ea3-919b-4079792741bc.jpg
 wwwroot\uploads\galleries\e8ee4487-9270-4fb6-a10e-5de0ce79e821.jpg
 wwwroot\uploads\galleries\f7307124-5913-4023-a543-e184d88f110a.jpg
 wwwroot\uploads\galleries\fda3808b-3436-4205-9129-44803d4e328c.jpg
