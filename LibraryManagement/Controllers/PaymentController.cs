@@ -9,7 +9,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
-    [Authorize]
     public class PaymentController(
         UserManager<AppUser> userManager,
         IRepository<Librarian> librarianRepository,

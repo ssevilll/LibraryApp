@@ -11,6 +11,7 @@ namespace LibraryManagement.API.Controllers
 {
     public class LibrarianController(
         IRepository<Librarian> librarianRepository,
+        IRepository<Payment> paymentRepository,
         UserManager<AppUser> userManager,
         IMapper mapper) : BaseController
     {
@@ -132,20 +133,35 @@ namespace LibraryManagement.API.Controllers
         [HttpPut("{id}/approve-payout")]
         public async Task<IActionResult> ApprovePayout(Guid id)
         {
-            var librarian = await librarianRepository.GetByIdAsync(id);
+            var librarian = await librarianRepository.GetByFilterAsync(
+                x => x.Id == id,
+                q => q.Include(x => x.User));
 
             if (librarian == null)
                 return NotFound();
 
-            librarian.SalaryStatus = SalaryStatus.Approved;
+            librarian.SalaryStatus = SalaryStatus.Paid;
+
+            await paymentRepository.AddAsync(new Payment
+            {
+                Id = Guid.NewGuid(),
+                UserId = librarian.UserId,
+                Amount = librarian.Salary,
+                CreatedAt = DateTime.UtcNow,
+
+                Type = PaymentType.SalaryPayment,
+                Status = PaymentStatus.Paid,
+
+                Description = "Librarian monthly salary",
+                TransactionId = Guid.NewGuid().ToString()
+            });
 
             librarianRepository.Update(librarian);
+
+            await paymentRepository.SaveChangesAsync();
             await librarianRepository.SaveChangesAsync();
 
-            return Ok(new
-            {
-                success = true
-            });
+            return Ok();
         }
 
         [HttpDelete("{id}")]
