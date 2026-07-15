@@ -14,7 +14,11 @@
             <button data-pane="shelves">🔖 Lists &amp; Shelves</button>
             <button data-pane="rooms">🪑 Room Reservations <span class="count" id="cnt-rooms">·</span></button>
             <button data-pane="payments">💳 Payments <span class="count" id="cnt-pay">·</span></button>
-            <button class="logout" id="btn-logout">↪ Logout</button>
+            <form id="logoutForm" method="post" action="/Account/Logout">
+                <button type="submit" class="btn btn-danger" id="btn-logout">
+                    Logout
+                </button>
+            </form>
             <button class="danger" data-pane="delete">🗑 Delete Account</button>
         </nav>
     </aside>
@@ -292,11 +296,6 @@
       };
       buttons.forEach(b=>b.addEventListener("click", ()=>activate(b.dataset.pane)));
 
-      document.getElementById("btn-logout").addEventListener("click", async ()=>{
-        await window.api.logout();
-        toast("Signed out");
-        setTimeout(()=>location.href="/site/index.html", 400);
-      });
 
       // ---------- Account ----------
                       async function renderAccount() {
@@ -446,17 +445,28 @@
 
         </div>`;
     }
-      function historyRow(h){
-        return `<div class="loan-row">
-          <a class="cov" href="/site/book.html?id=${h.id}"><img src="${h.mainImageUrl}" alt=""/></a>
-          <div>
-            <div class="t">${h.title}</div>
-            <div class="a">${h.authorName}</div>
-            <div class="due text-muted-2">Borrowed ${fmtDate(h.borrowedDate)} · Returned ${fmtDate(h.returnedDate)}</div>
-          </div>
-          <div>${starRow(h.rating)}</div>
+          function historyRow(h){
+        return `
+        <div class="loan-row">
+            <a class="cov">
+                <img src="/${h.image}" alt="">
+            </a>
+
+            <div>
+                <div class="t">
+                    <a href="/Books/Details/${h.bookId}" style="color:inherit">
+                        ${h.title}
+                    </a>
+                </div>
+                <div class="a">${h.author}</div>
+                <div class="due text-muted-2">
+                    Borrowed ${h.borrowedDate ? fmtDate(h.borrowedDate) : "-"}
+                    ·
+                    Returned ${h.returnedDate ? fmtDate(h.returnedDate) : "-"}
+                </div>
+            </div>
         </div>`;
-      }
+    }
       async function renderBooksTab(tab){
         const body = document.getElementById("books-tab-body");
         body.innerHTML = `<div class="text-muted-2">Loading…</div>`;
@@ -506,22 +516,17 @@
         `).join("");
 
         // Books per month
-        const monthly = s.booksPerMonth || [];
+                const monthly = s.booksPerMonth || [];
 
-        if (monthly.length === 0) {
-            document.getElementById("bar-chart").innerHTML =
-                `<div class="text-center text-muted py-5">No borrowing activity yet.</div>`;
-        } else {
+    const max = Math.max(...monthly.map(x => x.count), 1);
 
-            const max = Math.max(...monthly.map(x => x.count), 1);
-
-            document.getElementById("bar-chart").innerHTML =
-                monthly.map(x => `
-                    <div class="bar" style="height:${(x.count / max) * 100}%">
-                        <span>${x.month}</span>
-                    </div>
-                `).join("");
-        }
+    document.getElementById("bar-chart").innerHTML =
+        monthly.map(x => `
+            <div class="bar"
+                 style="height:${Math.max(4, (x.count / max) * 100)}%">
+                <span>${x.month}</span>
+            </div>
+        `).join("");
 
         // Genres
         const genres = s.genreStatistics || [];
@@ -872,22 +877,57 @@
         document.getElementById("delete-form").reset();
       }
       document.getElementById("btn-delete-cancel").addEventListener("click", ()=>activate("account"));
-      document.getElementById("delete-form").addEventListener("submit", async (e)=>{
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        if(fd.get("confirm") !== "DELETE"){ toast("Type DELETE to confirm","danger"); return; }
-        await window.api.deleteAccount("DELETE");
-        toast("Account deleted");
-        setTimeout(()=>location.href="/site/index.html", 600);
-      });
+          document.getElementById("delete-form").addEventListener("submit", async (e) => {
 
+        e.preventDefault();
+
+        const fd = new FormData(e.target);
+
+        if (fd.get("confirm") !== "DELETE") {
+            toast("Type DELETE to confirm", "danger");
+            return;
+        }
+
+        try {
+
+            await request("/Account/delete", {
+                method: "DELETE"
+            });
+
+            toast("Account deleted");
+
+            localStorage.removeItem("token");
+
+            setTimeout(() => {
+                location.href = "/";
+            }, 700);
+
+        }
+        catch (err) {
+            toast(err.message, "danger");
+        }
+    });
       // preload counts for sidebar badges
-      Promise.all([window.api.getMyLoans(), window.api.getMyRoomReservations(), window.api.getMyPayments()])
-        .then(([l,r,p])=>{
-          document.getElementById("cnt-books").textContent = l.length;
-          document.getElementById("cnt-rooms").textContent = r.filter(x=>x.status==="upcoming").length;
-          document.getElementById("cnt-pay").textContent = p.balance>0 ? "$"+p.balance.toFixed(0) : "0";
-        });
+          Promise.all([
+        request("/Account/my-current"),
+        request("/Reservation/user"),
+        request("/Payment/outstanding")
+    ]).then(([booksRes, roomsRes, paymentRes]) => {
+
+        const books = booksRes.data;
+        const rooms = roomsRes;
+        const payment = paymentRes;
+
+        document.getElementById("cnt-books").textContent = books.length;
+
+        const today = new Date().toISOString().split("T")[0];
+
+        document.getElementById("cnt-rooms").textContent =
+            rooms.filter(r => r.reservationDate >= today).length;
+
+        document.getElementById("cnt-pay").textContent =
+            payment.loan > 0 ? `$${payment.loan.toFixed(0)}` : "0";
+    });
 
       // initial pane from hash
       const initial = (location.hash||"#account").slice(1);

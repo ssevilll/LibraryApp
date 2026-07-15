@@ -141,7 +141,7 @@
 
                                     <li>
                                         <a class="dropdown-item"
-                                           href="Account/UserProfile">
+                                           href="http://localhost:5136/account/userprofile">
                                             My Profile
                                         </a>
                                     </li>
@@ -243,7 +243,7 @@
 
                     @if (!string.IsNullOrEmpty(token))
                     {
-                        <div><a href="Account/UserProfile">Profile</a></div>
+                        <div><a href="http://localhost:5136/account/userprofile">Profile</a></div>
 
                         <form asp-controller="Account"
                               asp-action="Logout"

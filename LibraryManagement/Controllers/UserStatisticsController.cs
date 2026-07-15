@@ -66,11 +66,26 @@ namespace LibraryManagement.API.Controllers
                 .ThenBy(x => x.Month)
                 .ToListAsync();
 
-            var booksPerMonth = rawBooksPerMonth
-                .Select(x => new BooksPerMonthDto
+            var startMonth = new DateTime(
+                DateTime.UtcNow.Year,
+                DateTime.UtcNow.Month,
+                1).AddMonths(-11);
+
+            var booksPerMonth = Enumerable
+                .Range(0, 12)
+                .Select(i =>
                 {
-                    Month = new DateTime(x.Year, x.Month, 1).ToString("MMM"),
-                    Count = x.Count
+                    var month = startMonth.AddMonths(i);
+
+                    var data = rawBooksPerMonth.FirstOrDefault(x =>
+                        x.Year == month.Year &&
+                        x.Month == month.Month);
+
+                    return new BooksPerMonthDto
+                    {
+                        Month = month.ToString("MMM"),
+                        Count = data?.Count ?? 0
+                    };
                 })
                 .ToList();
 

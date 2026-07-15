@@ -287,6 +287,18 @@
         }
       }
     },
+    "/api/Account/delete": {
+      "delete": {
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/AdminStatistics": {
       "get": {
         "tags": [
