@@ -17,6 +17,16 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "DeleteAccount",
+    "RelativePath": "api/Account/delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
     "Method": "ForgotPassword",
     "RelativePath": "api/Account/forgotpassword",
     "HttpMethod": "POST",

@@ -442,5 +442,38 @@ namespace LibraryManagement.API.Controllers
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
+
+        [Authorize]
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteAccount()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            if (await borrowingRepository.Query()
+                .AnyAsync(x =>
+                    x.UserId == user.Id &&
+                    x.BookStatus == BorrowStatus.Borrowed))
+            {
+                return BadRequest("Return all borrowed books before deleting your account.");
+            }
+
+            if (user.Loan > 0)
+            {
+                return BadRequest("Outstanding balance must be paid before deleting your account.");
+            }
+
+            var result = await userManager.DeleteAsync(user);
+
+            if (!result.Succeeded)
+                return BadRequest(result.Errors);
+
+            return Ok(new
+            {
+                Message = "Account deleted successfully."
+            });
+        }
     }
 }
