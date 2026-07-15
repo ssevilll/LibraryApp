@@ -69,7 +69,7 @@ namespace LibraryManagement.API.Controllers
                     Status = x.Status.ToString(),
                     x.Description,
                     x.TransactionId,
-                    x.CardLast4Digits
+                    x.CardLast4Digits,
                 })
                 .ToListAsync();
 

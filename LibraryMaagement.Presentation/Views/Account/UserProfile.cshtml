@@ -112,12 +112,11 @@
         <div class="pane" id="pane-rooms">
             <div class="d-flex justify-content-between align-items-start mb-2">
                 <div><h2>Room Reservations</h2><div class="sub">Your quiet spaces and group rooms.</div></div>
-                <a class="btn btn-accent" href="/site/rooms.html">+ Book a room</a>
+                <a class="btn btn-accent" href="http://localhost:5136/Rooms">+ Book a room</a>
             </div>
             <div class="tab-bar" id="rooms-tabs">
                 <button class="active" data-tab="upcoming">Upcoming</button>
                 <button data-tab="past">Past</button>
-                <button data-tab="cancelled">Cancelled</button>
             </div>
             <div id="rooms-tab-body"></div>
         </div>
@@ -186,11 +185,40 @@
             <div class="modal-header"><h5 class="modal-title">Pay outstanding balance</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
             <form id="pay-form">
                 <div class="modal-body">
-                    <div class="mb-3"><label class="form-label">Amount</label><input class="form-control" name="amt" id="pay-amt" readonly /></div>
-                    <div class="mb-3"><label class="form-label">Card number</label><input class="form-control" placeholder="4242 4242 4242 4242" required /></div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input class="form-control"
+                               id="pay-amt"
+                               name="amount"
+                               readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Card number</label>
+                        <input class="form-control"
+                               name="cardNumber"
+                               placeholder="4242 4242 4242 4242"
+                               required />
+                    </div>
+
                     <div class="row g-2">
-                        <div class="col-6"><label class="form-label">Expiry</label><input class="form-control" placeholder="MM/YY" required /></div>
-                        <div class="col-6"><label class="form-label">CVC</label><input class="form-control" placeholder="123" required /></div>
+
+                        <div class="col-6">
+                            <label class="form-label">Expiry</label>
+                            <input class="form-control"
+                                   name="expiry"
+                                   placeholder="MM/YY"
+                                   required />
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label">CVC</label>
+                            <input class="form-control"
+                                   name="cvc"
+                                   placeholder="123"
+                                   required />
+                        </div>
+
                     </div>
                 </div><div class="modal-footer"><button class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-accent" type="submit">Pay now</button></div>
             </form>
@@ -640,67 +668,205 @@
           renderRoomsTab(b.dataset.tab);
         });
       });
-      async function renderRoomsTab(tab){
+          async function renderRoomsTab(tab) {
+
         const body = document.getElementById("rooms-tab-body");
-        body.innerHTML = `<div class="text-muted-2">Loading…</div>`;
-        const all = await window.api.getMyRoomReservations();
-        const map = { upcoming:"upcoming", past:"completed", cancelled:"cancelled" };
-        const list = all.filter(r=>r.status===map[tab]);
-        document.getElementById("cnt-rooms").textContent = all.filter(r=>r.status==="upcoming").length;
-        if(!list.length){ body.innerHTML = emptyState("Nothing here yet.","🪑"); return; }
-        body.innerHTML = list.map(r=>`
-          <div class="loan-row" style="grid-template-columns:1fr auto">
-            <div>
-              <div class="t">${r.room.name} <span class="pill ${r.status} ms-2">${r.status}</span></div>
-              <div class="a">${r.room.libraryName} · Capacity ${r.room.capacity}</div>
-              <div class="due text-muted-2">${fmtDate(r.date)} · ${r.start}–${r.end}</div>
-            </div>
-            <div>${r.status==="upcoming"?`<button class="btn btn-ghost btn-sm" data-cancel="${r.id}">Cancel</button>`:""}</div>
-          </div>`).join("");
-        body.querySelectorAll("[data-cancel]").forEach(b=>{
-          b.addEventListener("click", async ()=>{
-            await window.api.cancelRoomReservation(b.dataset.cancel);
-            toast("Reservation cancelled");
-            renderRoomsTab(tab);
-          });
-        });
-      }
 
+        body.innerHTML = `<div class="text-muted-2">Loading...</div>`;
+
+        const reservations = await request("/Reservation/user");
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const filtered = reservations.filter(r => {
+
+            const reservationDate = new Date(r.reservationDate);
+            reservationDate.setHours(0, 0, 0, 0);
+
+            if (tab === "upcoming")
+                return reservationDate >= today;
+
+            return reservationDate < today;
+        });
+
+        document.getElementById("cnt-rooms").textContent =
+            reservations.filter(r => {
+                const d = new Date(r.reservationDate);
+                d.setHours(0, 0, 0, 0);
+                return d >= today;
+            }).length;
+
+        if (!filtered.length) {
+            body.innerHTML = emptyState(
+                tab === "upcoming"
+                    ? "You have no upcoming reservations."
+                    : "You have no past reservations.",
+                "🪑"
+            );
+            return;
+        }
+
+        body.innerHTML = filtered.map(r => `
+
+            <div class="loan-row" style="grid-template-columns:1fr auto">
+
+                <div>
+
+                    <div class="t">
+                        ${r.roomName}
+                        <span class="pill approved ms-2">
+                            ${tab === "upcoming" ? "Upcoming" : "Completed"}
+                        </span>
+                    </div>
+
+                    <div class="a">
+                        ${r.libraryName}
+                    </div>
+
+                    <div class="due text-muted-2">
+                        ${fmtDate(r.reservationDate)}
+                        ·
+                        ${r.startTime.substring(0,5)}
+                        –
+                        ${r.endTime.substring(0,5)}
+                    </div>
+
+                </div>
+
+            </div>
+
+        `).join("");
+    }
       // ---------- Payments ----------
-      async function renderPayments(){
-        const p = await window.api.getMyPayments();
-        document.getElementById("cnt-pay").textContent = p.balance>0 ? "$"+p.balance.toFixed(0) : "0";
-        document.getElementById("pay-hero").innerHTML = `
-          <div class="balance-hero">
-            <div>
-              <div class="lbl">Outstanding balance</div>
-              <div class="amt">$${p.balance.toFixed(2)}</div>
-              <div class="mt-1" style="opacity:.9;font-size:.9rem">${p.balance>0?"Late fees from overdue loans.":"You're all settled up. Thanks!"}</div>
-            </div>
-            <button class="btn btn-light fw-semibold" ${p.balance<=0?"disabled":""} id="btn-pay">Pay now</button>
-          </div>`;
-        document.getElementById("tx-body").innerHTML = p.transactions.map(t=>`
-          <tr>
-            <td>${fmtDate(t.date)}</td>
-            <td>${t.type}</td>
-            <td class="text-end ${t.amount<0?"amt-neg":"amt-pos"}">${t.amount<0?"−":"+"}$${Math.abs(t.amount).toFixed(2)}</td>
-            <td><span class="pill ${t.status}">${t.status}</span></td>
-          </tr>`).join("");
-        const btn = document.getElementById("btn-pay");
-        if(btn) btn.addEventListener("click", ()=>{
-          document.getElementById("pay-amt").value = "$"+p.balance.toFixed(2);
-          new bootstrap.Modal(document.getElementById("payModal")).show();
-        });
-      }
-      document.getElementById("pay-form").addEventListener("submit", async (e)=>{
-        e.preventDefault();
-        await window.api.payBalance();
-        bootstrap.Modal.getInstance(document.getElementById("payModal")).hide();
-        e.target.reset();
-        toast("Payment successful");
-        renderPayments();
-      });
+          async function renderPayments() {
 
+        const outstandingResponse = await request("/Payment/outstanding");
+        const historyResponse = await request("/Payment/history");
+
+        const balance = outstandingResponse.outstandingLoan ?? outstandingResponse.loan ?? 0;
+        const transactions = historyResponse;
+
+        document.getElementById("cnt-pay").textContent =
+            balance > 0 ? `$${balance.toFixed(2)}` : "$0";
+
+        document.getElementById("pay-hero").innerHTML = `
+            <div class="balance-hero">
+
+                <div>
+
+                    <div class="lbl">
+                        Outstanding loan
+                    </div>
+
+                    <div class="amt">
+                        $${balance.toFixed(2)}
+                    </div>
+
+                    <div class="mt-1" style="opacity:.9;font-size:.9rem">
+                        ${
+                            balance > 0
+                            ? "Outstanding library fees."
+                            : "You have no outstanding balance."
+                        }
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-light fw-semibold"
+                    ${balance <= 0 ? "disabled" : ""}
+                    id="btn-pay">
+
+                    Pay now
+
+                </button>
+
+            </div>
+        `;
+
+        document.getElementById("tx-body").innerHTML =
+            transactions.length
+                ? transactions.map(t => `
+                    <tr>
+
+                        <td>${fmtDate(t.createdAt)}</td>
+
+                        <td>${t.type}</td>
+
+                        <td class="text-end">
+                            $${Number(t.amount).toFixed(2)}
+                        </td>
+
+                        <td>
+                            <span class="pill ${t.status.toLowerCase()}">
+                                ${t.status}
+                            </span>
+                        </td>
+
+                    </tr>
+                `).join("")
+                : `
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            No payment history yet.
+                        </td>
+                    </tr>
+                `;
+
+        document.getElementById("btn-pay")
+            ?.addEventListener("click", () => {
+
+                document.getElementById("pay-amt").value =
+                    balance.toFixed(2);
+
+                new bootstrap.Modal(
+                    document.getElementById("payModal")
+                ).show();
+
+            });
+
+    }
+          document.getElementById("pay-form")
+    .addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const fd = new FormData(this);
+
+        const expiry = fd.get("expiry").split("/");
+
+        await request("/Payment/pay", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+
+                amount: Number(fd.get("amount")),
+
+                cardNumber: fd.get("cardNumber"),
+
+                expiryMonth: Number(expiry[0]),
+
+                expiryYear: 2000 + Number(expiry[1]),
+
+                cvc: fd.get("cvc")
+
+            })
+
+        });
+
+        bootstrap.Modal
+            .getInstance(document.getElementById("payModal"))
+            .hide();
+
+        toast("Payment successful");
+
+        this.reset();
+
+        renderPayments();
+
+    });
       // ---------- Delete Account ----------
       function renderDeleteAccount(){
         document.getElementById("delete-form").reset();

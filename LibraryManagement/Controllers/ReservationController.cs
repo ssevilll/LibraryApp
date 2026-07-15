@@ -71,17 +71,6 @@ namespace LibraryManagement.API.Controllers
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId is null)
                 return Unauthorized();
-            //var reservations = await reservationRepository.GetAllAsync(r => r.UserId == userId)
-            //    .Include(r => r.StudyRoom)
-            //    .Include(r => r.StudyRoom.Library)
-            //    .Include(r => r.User);
-
-            //var reservations = await reservationRepository.GetAllAsync
-            //    (q => q,
-            //    r => r.UserId == userId
-            //    .Include(r => r.StudyRoom)
-            //     .ThenInclude(sr => sr.Library)
-            //     .Include(r => r.User);
 
             var reservations = await reservationRepository.Query()
                 .Where(r => r.UserId == userId)
@@ -100,6 +89,7 @@ namespace LibraryManagement.API.Controllers
                     .FirstOrDefault(r => r.Id == reservationDto.Id)?.StudyRoom?.Library?.Name ?? string.Empty;
                 reservationDto.UserName = reservations
                     .FirstOrDefault(r => r.Id == reservationDto.Id)?.User?.UserName ?? string.Empty;
+                
             }
 
             return Ok(reservationDtos);
