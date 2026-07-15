@@ -1,6 +1,22 @@
 [
   {
     "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "ChangePassword",
+    "RelativePath": "api/Account/changePassword",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.ProfileDTOs.ChangePasswordDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
     "Method": "ForgotPassword",
     "RelativePath": "api/Account/forgotpassword",
     "HttpMethod": "POST",
@@ -26,6 +42,52 @@
       {
         "Name": "loginDto",
         "Type": "LibraryManagement.Business.DTOs.AccountDTOs.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "GetMyCurrentBooks",
+    "RelativePath": "api/Account/my-current",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "GetMyHistory",
+    "RelativePath": "api/Account/my-history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "GetProfile",
+    "RelativePath": "api/Account/profile",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "UpdateProfile",
+    "RelativePath": "api/Account/profile",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.ProfileDTOs.UpdateProfileDto",
         "IsRequired": true
       }
     ],
@@ -1324,6 +1386,43 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
+    "Method": "DeleteShelf",
+    "RelativePath": "api/Shelf/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
+    "Method": "RenameShelf",
+    "RelativePath": "api/Shelf/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.ShelfDTOs.CreateShelfDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
     "Method": "AddBook",
     "RelativePath": "api/Shelf/{id}/books",
     "HttpMethod": "POST",
@@ -1338,6 +1437,27 @@
       {
         "Name": "dto",
         "Type": "LibraryManagement.Business.DTOs.ShelfDTOs.AddBookToShelfDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
+    "Method": "RemoveBook",
+    "RelativePath": "api/Shelf/{shelfId}/books/{bookId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "shelfId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "bookId",
+        "Type": "System.Guid",
         "IsRequired": true
       }
     ],

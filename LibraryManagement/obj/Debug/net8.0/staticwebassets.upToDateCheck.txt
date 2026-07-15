@@ -7,6 +7,7 @@ wwwroot\uploads\books\31557d0d-5641-473c-97e7-d11bcf9be6de.png
 wwwroot\uploads\books\3637147d-1856-4651-8637-cc40f4eb2aa2.png
 wwwroot\uploads\books\401ec9be-4dcd-45aa-b522-17d1a6311b49.png
 wwwroot\uploads\books\45d42788-cbf1-407e-9c02-2db347fa7799.png
+wwwroot\uploads\books\46f89981-563d-4d8d-91fa-80ce2119cce5.jpg
 wwwroot\uploads\books\4b435585-24da-41c2-b520-9790a7e04754.png
 wwwroot\uploads\books\4d9d58b4-a0aa-4a6c-b40b-846e123b965d.png
 wwwroot\uploads\books\59760936-6625-4814-8829-06498098fe0f.png
@@ -16,8 +17,10 @@ wwwroot\uploads\books\6b12a4b8-0107-4988-a246-562b73c39c72.png
 wwwroot\uploads\books\6cd265aa-d782-4aca-9eca-6eca0540616f.png
 wwwroot\uploads\books\700429e3-f8dd-4bb2-b725-3c944eb37f7a.png
 wwwroot\uploads\books\72fcb9da-d712-44c3-8fec-5282fd06538e.png
+wwwroot\uploads\books\7536d847-d4bc-4497-ba39-2ddb5f5b0f2e.jpg
 wwwroot\uploads\books\7eefeb62-703e-4e44-90ae-a6d027002c16.png
 wwwroot\uploads\books\81a5605a-6c6f-494e-839d-23b479fb02a0.png
+wwwroot\uploads\books\8ab3f6dd-3d9b-4c15-88c8-54bb130267d2.jpg
 wwwroot\uploads\books\9356e1f5-19a0-46ab-b727-7e1cecbf2ebd.png
 wwwroot\uploads\books\952964df-9364-403e-a255-45c094410de3.png
 wwwroot\uploads\books\963092f7-7c84-4a56-ab1c-73358305b13e.png
@@ -25,6 +28,7 @@ wwwroot\uploads\books\9b60d9f2-7432-419a-a3a8-a7a218c70088.png
 wwwroot\uploads\books\a85436b1-d73d-418f-b7d6-1e9486592a24.png
 wwwroot\uploads\books\abc6c33f-6145-43fc-96b2-909ed2e61980.png
 wwwroot\uploads\books\ae1d1393-f343-4911-a8a1-a185a313e7c3.png
+wwwroot\uploads\books\b1b5a8d4-658a-4d5a-89ad-0be6564cd773.jpg
 wwwroot\uploads\books\b2d19c2b-9e0b-4915-aaa8-87d4b4cda388.png
 wwwroot\uploads\books\b8d293d9-8a22-4106-8811-8b3c05f634f9.png
 wwwroot\uploads\books\bca0ac9a-8bae-4972-ad24-c1fb7d5741df.png

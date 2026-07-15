@@ -147,8 +147,8 @@ namespace LibraryManagement.Presentation.Controllers
                 result.Data.AccessToken,
                 new CookieOptions
                 {
-                    HttpOnly = true,
-                    Secure = false, // change to true in production (HTTPS)
+                    HttpOnly = false,
+                    Secure = false,
                     SameSite = SameSiteMode.Lax,
                     Expires = DateTimeOffset.UtcNow.AddDays(7)
                 });
@@ -240,5 +240,9 @@ namespace LibraryManagement.Presentation.Controllers
             return View(model);
         }
 
+        public IActionResult UserProfile()
+        {
+            return View();
+        }
     }
 }

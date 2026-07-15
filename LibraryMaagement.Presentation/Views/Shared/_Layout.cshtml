@@ -141,8 +141,7 @@
 
                                     <li>
                                         <a class="dropdown-item"
-                                           asp-controller="Profile"
-                                           asp-action="Index">
+                                           href="Account/UserProfile">
                                             My Profile
                                         </a>
                                     </li>
@@ -244,7 +243,7 @@
 
                     @if (!string.IsNullOrEmpty(token))
                     {
-                        <div><a asp-controller="Profile" asp-action="Index">Profile</a></div>
+                        <div><a href="Account/UserProfile">Profile</a></div>
 
                         <form asp-controller="Account"
                               asp-action="Logout"

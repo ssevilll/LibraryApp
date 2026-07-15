@@ -31,7 +31,8 @@ namespace LibraryManagement.API
                 {
                     policy.WithOrigins("http://localhost:5136")
                           .AllowAnyHeader()
-                          .AllowAnyMethod();
+                          .AllowAnyMethod()
+                          .AllowCredentials();
                 });
             });
 
@@ -97,14 +98,25 @@ namespace LibraryManagement.API
                 {
                     OnMessageReceived = context =>
                     {
+                        // SignalR support
                         var accessToken = context.Request.Query["access_token"];
-
                         var path = context.HttpContext.Request.Path;
 
                         if (!string.IsNullOrEmpty(accessToken) &&
                             path.StartsWithSegments("/chatHub"))
                         {
                             context.Token = accessToken;
+                        }
+
+                        // Read JWT from cookie
+                        if (string.IsNullOrEmpty(context.Token))
+                        {
+                            context.Request.Cookies.TryGetValue("AccessToken", out var token);
+
+                            if (!string.IsNullOrEmpty(token))
+                            {
+                                context.Token = token;
+                            }
                         }
 
                         return Task.CompletedTask;

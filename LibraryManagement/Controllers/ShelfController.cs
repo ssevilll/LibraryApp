@@ -161,31 +161,87 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
-        //[HttpDelete("{shelfId}/books/{bookId}")]
-        //public async Task<IActionResult> RemoveBook(Guid shelfId, Guid bookId)
-        //{
-        //    var user = await userManager.GetUserAsync(User);
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteShelf(Guid id)
+        {
+            var user = await userManager.GetUserAsync(User);
 
-        //    if (user == null)
-        //        return Unauthorized();
+            if (user == null)
+                return Unauthorized();
 
-        //    var shelf = await shelfRepository.GetByFilterAsync(
-        //        x => x.Id == shelfId && x.AppUserId == user.Id);
+            var shelf = await shelfRepository.GetByFilterAsync(
+                x => x.Id == id &&
+                     x.AppUserId == user.Id);
 
-        //    if (shelf == null)
-        //        return NotFound();
+            if (shelf == null)
+                return NotFound();
 
-        //    var shelfBook = await shelfBookRepository.GetByFilterAsync(x =>
-        //        x.ShelfId == shelfId &&
-        //        x.BookId == bookId);
+            shelfRepository.Remove(shelf);
+            await shelfRepository.SaveChangesAsync();
 
-        //    if (shelfBook == null)
-        //        return NotFound();
+            return Ok(new
+            {
+                Message = "Shelf deleted."
+            });
+        }
 
-        //    shelfBookRepository.Delete(shelfBook.Id);
-        //    await shelfBookRepository.SaveChangesAsync();
+        [HttpDelete("{shelfId}/books/{bookId}")]
+        public async Task<IActionResult> RemoveBook(
+    Guid shelfId,
+    Guid bookId)
+        {
+            var user = await userManager.GetUserAsync(User);
 
-        //    return NoContent();
-        //}
+            if (user == null)
+                return Unauthorized();
+
+            var shelf = await shelfRepository.GetByFilterAsync(
+                x => x.Id == shelfId &&
+                     x.AppUserId == user.Id);
+
+            if (shelf == null)
+                return NotFound();
+
+            var shelfBook = await shelfBookRepository.GetByFilterAsync(
+                x => x.ShelfId == shelfId &&
+                     x.BookId == bookId);
+
+            if (shelfBook == null)
+                return NotFound();
+
+            shelfBookRepository.Remove(shelfBook);
+            await shelfBookRepository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message = "Book removed."
+            });
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> RenameShelf(Guid id, CreateShelfDto dto)
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var shelf = await shelfRepository.GetByFilterAsync(
+                x => x.Id == id &&
+                     x.AppUserId == user.Id);
+
+            if (shelf == null)
+                return NotFound();
+
+            shelf.Name = dto.Name;
+
+            await shelfRepository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message = "Shelf updated."
+            });
+        }
+
     }
 }

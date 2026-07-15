@@ -64,6 +64,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateAuthor([FromBody] AuthorCreateDto createDto)
         {
