@@ -518,48 +518,119 @@
         }
     }
 
-    //todo: continue from here
+
       // ---------- Shelves ----------
-      async function renderShelves(){
-        const shelves = await window.api.getMyShelves();
+          async function renderShelves() {
+
+        const shelves = await request("/Shelf");
+
         const grid = document.getElementById("shelves-grid");
-        if(!shelves.length){ grid.innerHTML = `<div class="col-12">${emptyState("You haven't created any shelves yet.","🔖")}</div>`; return; }
-        const allBooks = await window.api.getBooks();
-        grid.innerHTML = shelves.map(sh=>{
-          const books = sh.bookIds.map(id=>allBooks.find(b=>b.id===id)).filter(Boolean);
-          const thumbs = books.slice(0,4).map(b=>`<img src="${b.mainImageUrl}" alt="${b.title}"/>`).join("");
-          const more = books.length>4?`<div class="more">+${books.length-4}</div>`:"";
-          return `<div class="col-md-6 col-lg-4"><div class="shelf-card">
-            <div class="head"><div class="nm">📚 ${sh.name}</div>
-              <button class="btn btn-ghost btn-sm" data-del="${sh.id}">Delete</button></div>
-            <div class="thumbs">${thumbs||'<span class="text-muted-2 small">Empty</span>'}${more}</div>
-            <div class="text-muted-2 small">${books.length} book${books.length!==1?"s":""}</div>
-          </div></div>`;
+
+        if (!shelves.length) {
+            grid.innerHTML =
+                `<div class="col-12">
+                    ${emptyState("You haven't created any shelves yet.","🔖")}
+                </div>`;
+            return;
+        }
+
+        grid.innerHTML = shelves.map(shelf => {
+
+            const thumbs = shelf.previewImages
+                .slice(0,4)
+                .map(img =>
+                    `<img src="/${img}" alt="">`
+                )
+                .join("");
+
+            const more =
+                shelf.bookCount > 4
+                    ? `<div class="more">+${shelf.bookCount-4}</div>`
+                    : "";
+
+            return `
+            <div class="col-md-6 col-lg-4">
+
+                <div class="shelf-card">
+
+                    <div class="head">
+
+                        <div class="nm">
+                            📚 ${shelf.name}
+                        </div>
+
+                        <button
+                            class="btn btn-ghost btn-sm"
+                            data-del="${shelf.id}">
+                            Delete
+                        </button>
+
+                    </div>
+
+                    <div class="thumbs">
+                        ${thumbs || '<span class="text-muted-2 small">Empty</span>'}
+                        ${more}
+                    </div>
+
+                    <div class="text-muted-2 small">
+                        ${shelf.bookCount}
+                        book${shelf.bookCount!=1?"s":""}
+                    </div>
+
+                </div>
+
+            </div>`;
         }).join("");
-        grid.querySelectorAll("[data-del]").forEach(btn=>{
-          btn.addEventListener("click", async ()=>{
-            const id = btn.dataset.del;
-            const next = shelves.filter(s=>s.id!==id);
-            await window.api.saveMyShelves(next);
-            toast("Shelf deleted");
-            renderShelves();
-          });
+
+        document.querySelectorAll("[data-del]").forEach(btn => {
+
+            btn.addEventListener("click", async () => {
+
+                await request(`/Shelf/${btn.dataset.del}`, {
+                    method: "DELETE"
+                });
+
+                toast("Shelf deleted");
+
+                renderShelves();
+
+            });
+
         });
-      }
-      document.getElementById("btn-new-shelf").addEventListener("click", ()=>{
-        new bootstrap.Modal(document.getElementById("shelfModal")).show();
-      });
-      document.getElementById("shelf-form").addEventListener("submit", async (e)=>{
+
+    }
+          document.getElementById("btn-new-shelf").addEventListener("click", () => {
+
+        new bootstrap.Modal(
+            document.getElementById("shelfModal")
+        ).show();
+
+    });
+
+    document.getElementById("shelf-form").addEventListener("submit", async (e) => {
+
         e.preventDefault();
+
         const fd = new FormData(e.target);
-        const shelves = await window.api.getMyShelves();
-        shelves.push({ id:"sh"+Date.now(), name:fd.get("name"), icon:"📚", bookIds:[] });
-        await window.api.saveMyShelves(shelves);
-        bootstrap.Modal.getInstance(document.getElementById("shelfModal")).hide();
+
+        await request("/Shelf", {
+            method: "POST",
+            body: JSON.stringify({
+                name: fd.get("name")
+            })
+        });
+
+        bootstrap.Modal
+            .getInstance(document.getElementById("shelfModal"))
+            .hide();
+
         e.target.reset();
+
         toast("Shelf created");
+
         renderShelves();
-      });
+
+    });
 
       // ---------- Rooms ----------
       document.querySelectorAll("#rooms-tabs button").forEach(b=>{
