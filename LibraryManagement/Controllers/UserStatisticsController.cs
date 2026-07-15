@@ -29,8 +29,8 @@ namespace LibraryManagement.API.Controllers
 
             var currentYear = DateTime.UtcNow.Year;
 
-            var borrowedThisYear = await borrowings
-                .CountAsync(x => x.BorrowedDate.Value.Year == currentYear);
+            var borrowedThisYear = await borrowings.CountAsync(x => x.BorrowedDate != null &&
+                 x.BorrowedDate.Value.Year == currentYear);
 
             var pagesRead = await borrowingRepository.Query()
                 .Where(x => x.UserId == user.Id && x.ReturnedDate != null)
@@ -90,8 +90,8 @@ namespace LibraryManagement.API.Controllers
 
             var lastYear = currentYear - 1;
 
-            var borrowedLastYear = await borrowings
-                .CountAsync(x => x.BorrowedDate.Value.Year == lastYear);
+            var borrowedLastYear = await borrowings.CountAsync(x => x.BorrowedDate != null &&
+                 x.BorrowedDate.Value.Year == lastYear);
 
 
             var dto = new UserStatisticsDto

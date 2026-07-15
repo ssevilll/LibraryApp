@@ -2,14 +2,20 @@
 using FluentValidation;
 using LibraryManagement.Business.DTOs.AccountDTOs;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.ProfileDTOs;
 using LibraryManagement.Business.Helpers;
 using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using LibraryManagement.DataAccess.Enums;
 using MailKit;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
+using System.Security.Claims;
+
 
 namespace LibraryManagement.API.Controllers
 {
@@ -23,7 +29,8 @@ namespace LibraryManagement.API.Controllers
         EmailService emailService,
         BorrowingService borrowingService,
         IRepository<Subscriber> subscriberRepository,
-        IRepository<EmailVerification> emailVerificationRepository
+        IRepository<EmailVerification> emailVerificationRepository,
+        IRepository<Borrowing> borrowingRepository
         ) : BaseController
     {
 
@@ -296,6 +303,144 @@ namespace LibraryManagement.API.Controllers
                 {
                     Message = "Password has been reset successfully."
                 }));
+        }
+
+        [Authorize]
+        [HttpGet("profile")]
+        public async Task<IActionResult> GetProfile()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized();
+
+            var user = await userManager.Users
+                .FirstOrDefaultAsync(x => x.Id == userId);
+
+            if (user == null)
+                return NotFound();
+
+            var result = new
+            {
+                user.FullName,
+                user.Email,
+                user.IsSubscribed
+            };
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
+        }
+
+        [Authorize]
+        [HttpPut("profile")]
+        public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileDto dto)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized();
+
+            var user = await userManager.Users
+                .FirstOrDefaultAsync(x => x.Id == userId);
+
+            if (user == null)
+                return NotFound();
+
+            user.FullName = dto.FullName;
+
+            await userManager.UpdateAsync(user);
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse("Profile updated successfully."));
+        }
+
+        [Authorize]
+        [HttpPut("changePassword")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDto dto)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized();
+
+            var user = await userManager.Users.FirstOrDefaultAsync(x => x.Id == userId);
+
+            if (user == null)
+                return Unauthorized();
+
+            var result = await userManager.ChangePasswordAsync(
+                user,
+                dto.CurrentPassword,
+                dto.NewPassword);
+
+            if (!result.Succeeded)
+            {
+                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<string>(
+                    result.Errors.Select(e => e.Description).ToList()));
+            }
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse("Password changed successfully."));
+        }
+
+        [Authorize]
+        [HttpGet("my-current")]
+        public async Task<IActionResult> GetMyCurrentBooks()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+                return Unauthorized();
+
+
+            var borrowings = await borrowingRepository.Query()
+                .Where(x => x.UserId == userId &&
+                            x.BookStatus != BorrowStatus.Returned &&
+                            x.BookStatus != BorrowStatus.Cancelled)
+                .Include(x => x.Book)
+                .ThenInclude(x => x.Author)
+                .ToListAsync();
+
+
+
+            var result = borrowings.Select(x => new MyBorrowedBookDto
+            {
+                Id = x.Id,
+                BookId = x.BookId,
+                Title = x.Book.Title,
+                Author = x.Book.Author.Name,
+                Image = x.Book.MainImageUrl,
+                BorrowedDate = x.BorrowedDate,
+                DueDate = x.DueDate,
+                Status = x.CurrentStatus.ToString(),
+                Fine = x.Fine
+            });
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
+        }
+
+        [Authorize]
+        [HttpGet("my-history")]
+        public async Task<IActionResult> GetMyHistory()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+
+            var borrowings = await borrowingRepository.Query()
+                .Where(x => x.UserId == userId && x.BookStatus == BorrowStatus.Returned)
+                .Include(x => x.Book)
+                .ThenInclude(b => b.Author)
+                .ToListAsync();
+
+            var result = borrowings.Select(x => new BorrowHistoryDto
+            {
+                Id = x.Id,
+                BookId = x.BookId,
+                Title = x.Book.Title,
+                Author = x.Book.Author.Name,
+                Image = x.Book.MainImageUrl,
+                BorrowedDate = new DateTime(x.BorrowedDate.Value.Year, x.BorrowedDate.Value.Month, x.BorrowedDate.Value.Day),
+                ReturnedDate = new DateTime(x.ReturnedDate.Value.Year, x.ReturnedDate.Value.Month, x.ReturnedDate.Value.Day)
+            });
+
+            return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
     }
 }

@@ -1,22 +1,35 @@
 const API = "http://localhost:5156/api";
 
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+
+    if (parts.length === 2)
+        return parts.pop().split(";").shift();
+
+    return null;
+}
+
 function getToken() {
-    return localStorage.getItem("token");
+    return getCookie("AccessToken");
 }
 
 async function request(url, options = {}) {
 
+    const token = getToken();
+
     const headers = {
-        Authorization: `Bearer ${getToken()}`,
         ...(options.headers || {})
     };
 
-    // Only add JSON Content-Type when the body is NOT FormData
-    if (!(options.body instanceof FormData)) {
+    if (token)
+        headers.Authorization = `Bearer ${token}`;
+
+    if (!(options.body instanceof FormData))
         headers["Content-Type"] = "application/json";
-    }
 
     options.headers = headers;
+    options.credentials = "include";
 
     const response = await fetch(API + url, options);
 
@@ -28,6 +41,7 @@ async function request(url, options = {}) {
 
     return await response.json();
 }
+
 const COVERS = [
   "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&auto=format&fit=crop",

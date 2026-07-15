@@ -27,7 +27,7 @@ namespace LibraryManagement.Business.Services
                 issuer: config["JWT:Issuer"],
                 audience: config["JWT:Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(10),
+                expires: DateTime.UtcNow.AddDays(7),
                 signingCredentials: creds
             );
 
