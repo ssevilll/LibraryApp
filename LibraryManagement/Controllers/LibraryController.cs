@@ -1,11 +1,15 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.BorrowingDTOs;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
+using LibraryManagement.Business.DTOs.ReservationDTOs;
 using LibraryManagement.Business.DTOs.StudyRoomDTOs;
+using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +18,11 @@ namespace LibraryManagement.API.Controllers
     public class LibraryController(IRepository<Library> repository,
         IRepository<Book> bookRepository,
         IRepository<Librarian> librarianRepository,
+        IRepository<Author> authorRepository,
+        IRepository<Library> libraryRepository,
+        IRepository<Borrowing> borrowingRepository,
+        IRepository<RoomReservation> reservationRepository,
+        UserManager<AppUser> userManager,
         IMapper mapper) : BaseController
     {
         [HttpGet]
@@ -120,22 +129,149 @@ namespace LibraryManagement.API.Controllers
             return NoContent();
         }
 
-        [HttpGet("{id}/books")]
-        public async Task<IActionResult> GetBooksByLibraryId(Guid id)
+        [HttpGet("books")]
+        public async Task<IActionResult> GetBooksByLibraryId()
         {
+
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return Unauthorized(
+                    ResponseModelHelper.CreateBadRequestResponse<object>(
+                        "Unauthorized."));
+            }
+
+            var librarian = await librarianRepository.GetByFilterAsync(
+                l => l.UserId == user.Id);
+
+            if (librarian == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<object>(
+                        "Librarian profile not found."));
+            }
+
+            var id = librarian.LibraryId;
+
             var books = await bookRepository.GetAllAsync(
                 q => q
                     .Where(b => b.LibraryId == id)
                     .Include(b => b.Genres)
                     .Include(b => b.AdditionalImages)
+                    .Include(b => b.Library)
+                    .Include(b => b.Author)
                     .Include(b => b.BookLanguages)
                     .ThenInclude(bl => bl.Language));
 
             var result = mapper.Map<List<BookReturnDto>>(books);
 
+            foreach (var book in result)
+            {
+                var author = await authorRepository.GetByIdAsync(book.AuthorId);
+                var library = await libraryRepository.GetByIdAsync(book.LibraryId);
+                book.AuthorName = author?.Name;
+                book.LibraryName = library?.Name;
+            }
+
             return Ok(result);
         }
-        //get librarians by library id
+
+        [HttpGet("rooms")]
+        public async Task<IActionResult> GetStudyRoomsByLibraryId()
+        {
+            var user = await userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Unauthorized(
+                    ResponseModelHelper.CreateBadRequestResponse<object>(
+                        "Unauthorized."));
+            }
+            var librarian = await librarianRepository.GetByFilterAsync(
+                l => l.UserId == user.Id);
+            if (librarian == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<object>(
+                        "Librarian profile not found."));
+            }
+            var id = librarian.LibraryId;
+            var library = await repository.GetByFilterAsync(
+                l => l.Id == id,
+                q => q.Include(l => l.StudyRooms)
+                      .ThenInclude(sr => sr.RoomAmenities)
+                      .ThenInclude(ra => ra.Amenity));
+            if (library == null)
+            {
+                return NotFound();
+            }
+            var studyRoomReturnDtos = mapper.Map<List<StudyRoomReturnDto>>(library.StudyRooms);
+            return Ok(studyRoomReturnDtos);
+        }
+
+        [HttpGet("borrowings")]
+        public async Task<IActionResult> GetBorrowingsByLibrary()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return Unauthorized(
+                    ResponseModelHelper.CreateBadRequestResponse<object>(
+                        "Unauthorized."));
+            }
+
+            var librarian = await librarianRepository.GetByFilterAsync(
+                l => l.UserId == user.Id);
+
+            if (librarian == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<object>(
+                        "Librarian profile not found."));
+            }
+
+            var borrowings = await borrowingRepository.GetAllAsync(
+                q => q
+                    .Where(b => b.Book.LibraryId == librarian.LibraryId)
+                    .Include(b => b.Book)
+                    .Include(b => b.User));
+
+            var result = mapper.Map<List<BorrowingReturnDto>>(borrowings);
+
+            return Ok(result);
+        }
+
+
+        [HttpGet("reservations")]
+        public async Task<IActionResult> GetReservationsByLibrary()
+        {
+            var user = await userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Unauthorized(
+                    ResponseModelHelper.CreateBadRequestResponse<object>(
+                        "Unauthorized."));
+            }
+            var librarian = await librarianRepository.GetByFilterAsync(
+                l => l.UserId == user.Id);
+            if (librarian == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<object>(
+                        "Librarian profile not found."));
+            }
+            var reservations = await reservationRepository.GetAllAsync(
+                q => q
+                    .Where(r => r.StudyRoom.LibraryId == librarian.LibraryId)
+                    .Include(r => r.StudyRoom)
+                        .ThenInclude(sr => sr.Library)
+                    .Include(r => r.User));
+            var result = mapper.Map<List<ReservationReturnDto>>(reservations);
+            return Ok(result);
+        }
+
+
         [HttpGet("{id}/librarians")]
         public async Task<IActionResult> GetLibrariansByLibraryId(Guid id)
         {

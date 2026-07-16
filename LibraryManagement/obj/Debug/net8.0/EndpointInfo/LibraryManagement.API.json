@@ -1675,21 +1675,46 @@
         }
       }
     },
-    "/api/Library/{id}/books": {
+    "/api/Library/books": {
       "get": {
         "tags": [
           "Library"
         ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+        "responses": {
+          "200": {
+            "description": "OK"
           }
+        }
+      }
+    },
+    "/api/Library/rooms": {
+      "get": {
+        "tags": [
+          "Library"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Library/borrowings": {
+      "get": {
+        "tags": [
+          "Library"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Library/reservations": {
+      "get": {
+        "tags": [
+          "Library"
         ],
         "responses": {
           "200": {
