@@ -3,7 +3,6 @@
     public enum SalaryStatus
     {
         PendingApproval,
-        Approved,
-        Paid
+        Approved
     }
 }

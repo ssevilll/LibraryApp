@@ -377,19 +377,25 @@ async function paneReservations(){
 
 // ---- SALARY (checkout) ----
 async function paneSalary(){
-  const info = await window.api.getMySalaryInfo(state.me.id);
+  const info = await window.api.getMySalaryInfo();
   const l = info.librarian;
   const canCheckout = l.salaryStatus === "Approved";
-  const statusDelta = l.salaryStatus === "Paid" ? "You're all paid up."
-                    : l.salaryStatus === "Approved" ? "Ready to check out."
-                    : "Awaiting SuperAdmin approval.";
+
+    let statusDelta;
+
+    if (l.salaryStatus === "Approved") {
+        statusDelta = "Ready to check out.";
+    }
+    else {
+        statusDelta = "Your payout request is awaiting admin approval.";
+    }
   const btn = canCheckout
     ? `<button class="btn btn-accent" id="btnCheckout">Checkout Salary</button>`
     : `<button class="btn btn-accent" disabled>Checkout Salary</button>`;
 
   const rows = info.history.length
     ? info.history.map(p=>`<tr>
-        <td>${p.date}</td>
+        <td>${fmtDate(p.date)}</td>
         <td>${fmtMoney(p.amount)}</td>
         <td>${p.method}</td>
         <td>${statusPill(p.status)}</td></tr>`).join("")
@@ -400,7 +406,11 @@ async function paneSalary(){
         <div>
           <div class="lbl">Current salary</div>
           <div class="amt">${fmtMoney(l.salary)}</div>
-          <div class="small mt-2">${statusPill(l.salaryStatus)} <span class="ms-2 opacity-75">${statusDelta}</span></div>
+          <div class="small mt-2">${statusPill(
+              l.salaryStatus === "Approved"
+                  ? "Approved"
+                  : "Pending Approval"
+          ) } <span class="ms-2 opacity-75">${statusDelta}</span></div>
         </div>
         <div>${btn}</div>
       </div>
@@ -420,8 +430,9 @@ async function paneSalary(){
         const o = formToObj();
         if(!o.cardNumber || !o.cardExp || !o.cardCvv){ toast("Please fill in card details"); return false; }
         const last4 = o.cardNumber.replace(/\D/g,"").slice(-4) || "0000";
-        const res = await window.api.checkoutSalary(state.me.id, { method:`Visa ****${last4}` });
-        if(res.ok){ toast(`Paid ${fmtMoney(res.payment.amount)} to your card`); renderPane("salary"); }
+        const res = await window.api.checkoutSalary( { method:`Visa ****${last4}` });
+          toast(res.message || "Salary payout request submitted.");
+          renderPane("salary");
       });
     });
   },0);

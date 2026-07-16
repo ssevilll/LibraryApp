@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.LibrarianDTOs;
+using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
@@ -23,6 +24,17 @@ namespace LibraryManagement.API.Controllers
                      .Include(x => x.Library));
 
             var dtos = mapper.Map<List<LibrarianReturnDto>>(librarians);
+
+            foreach (var dto in dtos)
+            {
+                var librarian = librarians.First(x => x.Id == dto.Id);
+
+                dto.HasPendingPayout = await paymentRepository.Query()
+                    .AnyAsync(p =>
+                        p.UserId == librarian.UserId &&
+                        p.Type == PaymentType.SalaryPayment &&
+                        p.Status == PaymentStatus.Pending);
+            }
 
             return Ok(dtos);
         }
@@ -111,7 +123,6 @@ namespace LibraryManagement.API.Controllers
             librarian.LibraryId = dto.LibraryId;
             librarian.IsActive = dto.IsActive;
             librarian.IsBlocked = dto.IsBlocked;
-            librarian.SalaryStatus = dto.SalaryStatus;
 
             librarian.User.FullName = dto.FullName;
             librarian.User.Email = dto.Email;
@@ -127,7 +138,7 @@ namespace LibraryManagement.API.Controllers
             librarianRepository.Update(librarian);
             await librarianRepository.SaveChangesAsync();
 
-            return Ok("Librarian updated successfully.");
+            return Ok(ResponseModelHelper.CreateSuccessResponse("Librarian updated successfully."));
         }
 
         [HttpPut("{id}/approve-payout")]
@@ -140,28 +151,32 @@ namespace LibraryManagement.API.Controllers
             if (librarian == null)
                 return NotFound();
 
-            librarian.SalaryStatus = SalaryStatus.Paid;
+            var payment = await paymentRepository.Query()
+                .Where(x =>
+                    x.UserId == librarian.UserId &&
+                    x.Type == PaymentType.SalaryPayment &&
+                    x.Status == PaymentStatus.Pending)
+                .OrderByDescending(x => x.CreatedAt)
+                .FirstOrDefaultAsync();
 
-            await paymentRepository.AddAsync(new Payment
+            if (payment == null)
             {
-                Id = Guid.NewGuid(),
-                UserId = librarian.UserId,
-                Amount = librarian.Salary,
-                CreatedAt = DateTime.UtcNow,
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<string>(
+                        "No pending payout request found."));
+            }
 
-                Type = PaymentType.SalaryPayment,
-                Status = PaymentStatus.Paid,
+            payment.Status = PaymentStatus.Paid;
 
-                Description = "Librarian monthly salary",
-                TransactionId = Guid.NewGuid().ToString()
-            });
+            librarian.SalaryStatus = SalaryStatus.Approved;
 
             librarianRepository.Update(librarian);
+            paymentRepository.Update(payment);
 
             await paymentRepository.SaveChangesAsync();
             await librarianRepository.SaveChangesAsync();
 
-            return Ok();
+            return Ok(ResponseModelHelper.CreateSuccessResponse("Payout approved."));
         }
 
         [HttpDelete("{id}")]

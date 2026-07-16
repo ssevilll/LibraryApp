@@ -159,5 +159,109 @@ namespace LibraryManagement.API.Controllers
 
             return Ok(payment);
         }
+
+        [Authorize(Roles = "LIBRARIAN")]
+        [HttpGet("mysalary")]
+        public async Task<IActionResult> GetMySalary()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var librarian = await librarianRepository.Query()
+                .Include(x => x.User)
+                .FirstOrDefaultAsync(x => x.UserId == user.Id);
+
+            if (librarian == null)
+                return NotFound("Librarian not found.");
+
+            var history = await paymentRepository.Query()
+                .Where(x =>
+                    x.UserId == user.Id &&
+                    x.Type == PaymentType.SalaryPayment)
+                .OrderByDescending(x => x.CreatedAt)
+                .Select(x => new
+                {
+                    Date = x.CreatedAt,
+                    Amount = x.Amount,
+                    Method = $"Visa ****{x.CardLast4Digits}",
+                    Status = x.Status.ToString()
+                })
+                .ToListAsync();
+
+            var hasPendingPayout = await paymentRepository.Query()
+                .AnyAsync(x =>
+                    x.UserId == user.Id &&
+                    x.Type == PaymentType.SalaryPayment &&
+                    x.Status == PaymentStatus.Pending);
+
+            return Ok(new
+            {
+                Librarian = new
+                {
+                    Name = librarian.User.FullName,
+                    Salary = librarian.Salary,
+                    SalaryStatus = hasPendingPayout
+                        ? "PendingApproval"
+                        : "Approved"
+                },
+                History = history
+            });
+        }
+
+        [Authorize(Roles = "LIBRARIAN")]
+        [HttpPost("checkoutsalary")]
+        public async Task<IActionResult> CheckoutSalary([FromBody] CheckoutSalaryDto dto)
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var librarian = await librarianRepository.Query()
+                .FirstOrDefaultAsync(x => x.UserId == user.Id);
+
+            if (librarian == null)
+                return NotFound("Librarian not found.");
+
+
+            var hasPendingRequest = await paymentRepository.Query()
+                .AnyAsync(x =>
+                    x.UserId == user.Id &&
+                    x.Type == PaymentType.SalaryPayment &&
+                    x.Status == PaymentStatus.Pending);
+
+            if (hasPendingRequest)
+                return BadRequest("You already have a pending payout request.");
+
+            var payment = new Payment
+            {
+                Id = Guid.NewGuid(),
+                UserId = user.Id,
+                Amount = librarian.Salary,
+                CreatedAt = DateTime.UtcNow,
+                Type = PaymentType.SalaryPayment,
+                Status = PaymentStatus.Pending,
+                Description = "Salary payout request",
+                CardLast4Digits = dto.Method.Length >= 4
+                    ? dto.Method[^4..]
+                    : null,
+                TransactionId = Guid.NewGuid().ToString()
+            };
+
+            await paymentRepository.AddAsync(payment);
+
+            librarian.SalaryStatus = SalaryStatus.PendingApproval;
+            librarianRepository.Update(librarian);
+
+            await paymentRepository.SaveChangesAsync();
+            await librarianRepository.SaveChangesAsync();
+
+            return Ok(new
+            {
+                Message = "Salary payout request submitted successfully."
+            });
+        }
     }
 }

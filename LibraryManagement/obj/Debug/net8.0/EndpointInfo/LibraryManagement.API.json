@@ -1894,6 +1894,49 @@
         }
       }
     },
+    "/api/Payment/mysalary": {
+      "get": {
+        "tags": [
+          "Payment"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Payment/checkoutsalary": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutSalaryDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutSalaryDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutSalaryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Reservation": {
       "post": {
         "tags": [
@@ -2553,6 +2596,16 @@
         },
         "additionalProperties": false
       },
+      "CheckoutSalaryDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CommentCreateDto": {
         "type": "object",
         "properties": {
@@ -2681,9 +2734,6 @@
           "salary": {
             "type": "number",
             "format": "double"
-          },
-          "salaryStatus": {
-            "$ref": "#/components/schemas/SalaryStatus"
           },
           "isBlocked": {
             "type": "boolean"
@@ -2860,15 +2910,6 @@
           }
         },
         "additionalProperties": false
-      },
-      "SalaryStatus": {
-        "enum": [
-          0,
-          1,
-          2
-        ],
-        "type": "integer",
-        "format": "int32"
       },
       "StudyRoomCreateDto": {
         "type": "object",

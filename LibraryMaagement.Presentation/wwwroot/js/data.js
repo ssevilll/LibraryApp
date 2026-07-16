@@ -777,22 +777,13 @@ Object.assign(window.api, {
     async getLibrarianRooms() {
         return await request("/Library/rooms");
     },
-  async getMySalaryInfo(librarianId){
-    await delay(120);
-    const l = LIBRARIANS.find(x=>x.id===librarianId);
-    const history = SALARY_PAYMENTS.filter(p=>p.librarianId===librarianId);
-    return { librarian:l, history };
-  },
-  async checkoutSalary(librarianId, payload){
-    await delay(400);
-    const l = LIBRARIANS.find(x=>x.id===librarianId); if(!l) return {ok:false};
-    const rec = {
-      id:`sp${Date.now()}`, librarianId:l.id, librarianName:l.name,
-      date:new Date().toISOString().slice(0,10), amount:l.salary,
-      method: payload.method || "Visa ****0000", status:"Paid"
-    };
-    SALARY_PAYMENTS.unshift(rec);
-    l.salaryStatus = "Paid";
-    return { ok:true, payment:rec };
-  },
+    async getMySalaryInfo() {
+        return await request("/Payment/mysalary");
+    },
+    async checkoutSalary(payload) {
+        return await request("/Payment/checkoutsalary", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+    },
 });
