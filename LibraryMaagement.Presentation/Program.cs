@@ -41,6 +41,12 @@ namespace LibraryMaagement.Presentation
                 pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
             );
 
+            app.MapAreaControllerRoute(
+                name: "areas",
+                areaName: "Librarian",
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+            );
+
             app.Run();
         }
     }

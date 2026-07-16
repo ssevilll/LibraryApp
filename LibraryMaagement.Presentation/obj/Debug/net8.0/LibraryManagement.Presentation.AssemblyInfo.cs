@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryManagement.Presentation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c5a831fb8a261b5d4fd5fd2cd0d65fd60deec12")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f38d092706c2a6703a71f24043a5409ff03faec")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryManagement.Presentation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryManagement.Presentation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

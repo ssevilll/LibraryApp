@@ -1046,22 +1046,6 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
-    "Method": "GetBooksByLibraryId",
-    "RelativePath": "api/Library/{id}/books",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
     "Method": "GetLibrariansByLibraryId",
     "RelativePath": "api/Library/{id}/librarians",
     "HttpMethod": "GET",
@@ -1090,6 +1074,46 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "GetBooksByLibraryId",
+    "RelativePath": "api/Library/books",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "GetBorrowingsByLibrary",
+    "RelativePath": "api/Library/borrowings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "GetReservationsByLibrary",
+    "RelativePath": "api/Library/reservations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.LibraryController",
+    "Method": "GetStudyRoomsByLibraryId",
+    "RelativePath": "api/Library/rooms",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

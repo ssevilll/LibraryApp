@@ -8,7 +8,45 @@ const state = {
   libraries:[],
 };
 
+const statusMap = {
+    0: "Pending",
+    1: "Approved",
+    2: "Borrowed",
+    3: "Returned",
+    4: "Overdue",
+    5: "Cancelled"
+};
+
 // ---- shared helpers (mirror admin.js style) ----
+
+function fmtDateTime(value) {
+    if (!value) return "—";
+
+    return new Date(value).toLocaleString([], {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function fmtDate(date) {
+    if (!date) return "—";
+
+    return new Date(date).toLocaleDateString([], {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
+
+function fmtTime(time) {
+    if (!time) return "—";
+
+    return time.slice(0, 5);   // 10:00:00 -> 10:00
+}
+
 function pill(t, k="muted"){ return `<span class="pill pill-${k}">${t}</span>`; }
 function statusPill(s){
   const m={Pending:"warn",Confirmed:"ok",Approved:"ok",Cancelled:"danger",Returned:"info",Overdue:"danger",Paid:"ok","Pending Approval":"warn"};
@@ -87,22 +125,75 @@ function formToObj(){
 }
 
 // ---- OVERVIEW (analytics) ----
-async function paneOverview(){
-  const s = await window.api.getLibrarianStats(state.libraryId);
-  const months = ["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
-  const max = Math.max(...s.monthly,1);
-  const bars = s.monthly.map(v=>`<div class="bar" style="height:${(v/max)*100}%"><span>${v}</span></div>`).join("");
-  const lbls = months.map(m=>`<div>${m}</div>`).join("");
+async function paneOverview() {
+    const s = await window.api.getLibrarianStats();
 
-  const genreMax = Math.max(...s.byGenre.map(g=>g.count),1);
-  const genreBars = s.byGenre.length
-    ? s.byGenre.slice(0,8).map(g=>`
-        <div class="genre-bar"><div class="nm">${g.name}</div>
-          <div class="track"><div class="fill" style="width:${(g.count/genreMax)*100}%"></div></div>
-          <div class="n">${g.count}</div></div>`).join("")
-    : `<div class="text-muted-2 small">No borrowing data yet.</div>`;
+    const months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 
-  const sb = s.statusBreakdown;
+    const monthMap = {
+        iyl: "Jul",
+        avq: "Aug",
+        sen: "Sep",
+        okt: "Oct",
+        noy: "Nov",
+        dek: "Dec",
+        yan: "Jan",
+        fev: "Feb",
+        mar: "Mar",
+        apr: "Apr",
+        may: "May",
+        iyn: "Jun"
+    };
+
+    const monthlyMap = {};
+
+    s.monthlyReservations.forEach(x => {
+        monthlyMap[monthMap[x.month.toLowerCase()]] = x.count;
+    });
+
+    const monthly = months.map(m => monthlyMap[m] || 0);
+
+    const max = Math.max(...monthly, 1);
+
+    const bars = monthly.map(v => `
+        <div class="bar" style="height:${(v / max) * 100}%">
+            <span>${v}</span>
+        </div>
+    `).join("");
+
+    const lbls = months.map(m => `<div>${m}</div>`).join("");
+
+    const genreMax = Math.max(
+        ...s.topGenresBorrowed.map(g => g.count),
+        1
+    );
+
+    const genreBars = s.topGenresBorrowed.length
+        ? s.topGenresBorrowed.map(g => `
+        <div class="genre-bar">
+            <div class="nm">${g.genre}</div>
+
+            <div class="track">
+                <div class="fill"
+                    style="width:${(g.count / genreMax) * 100}%">
+                </div>
+            </div>
+
+            <div class="n">${g.count}</div>
+        </div>
+    `).join("")
+        : `<div class="text-muted-2 small">No borrowing data yet.</div>`;
+    const sb = {
+        Pending: 0,
+        Approved: 0,
+        Returned: 0,
+        Overdue: 0
+    };
+
+    s.borrowingStatuses.forEach(x => {
+        sb[x.status] = x.count;
+    });
   const sbTotal = Math.max(sb.Pending+sb.Approved+sb.Returned+sb.Overdue,1);
   const sbBar = (label, val, cls)=>`
     <div class="d-flex align-items-center gap-3 mb-2">
@@ -116,14 +207,14 @@ async function paneOverview(){
   return paneHeader(`${state.libraryName} — Overview`, "Analytics for your branch")
     + `<div class="row g-3 mb-4">
         ${[
-          ["Books in branch", s.totalBooks],
-          ["Members", s.totalMembers],
-          ["Pending borrows", s.pendingBorrows, "Needs review"],
-          ["Overdue", s.overdueBorrows, "Follow up"],
-          ["Pending reservations", s.pendingReservations],
-          ["Total reservations", s.totalReservations],
-          ["Borrows on record", s.totalBorrows],
-          ["Fines outstanding", fmtMoney(s.finesCollected)],
+      ["Books in branch", s.booksInBranch, "For your branch"],
+      ["Members", s.members, "All members"],
+      ["Pending borrows", s.pendingBorrows, "Needs review"],
+      ["Overdue", s.overdue, "Follow up"],
+      ["Pending reservations", s.pendingReservations],
+      ["Total reservations", s.totalReservations],
+      ["Borrows on record", s.borrowsOnRecord],
+      ["Fines outstanding", fmtMoney(s.finesOutstanding)],
         ].map(([l,v,d])=>`<div class="col-6 col-md-4 col-xl-3"><div class="stat-tile"><div class="label">${l}</div><div class="value">${v}</div>${d?`<div class="delta">${d}</div>`:''}</div></div>`).join("")}
       </div>
       <div class="row g-3">
@@ -143,10 +234,15 @@ async function paneOverview(){
 
 // ---- BOOKS (read-only) ----
 async function paneBooks(){
-  const rows = await window.api.getLibrarianBooks(state.libraryId);
+    const rows = await window.api.getLibrarianBooks();
+    rows.forEach(b => {
+        b.language = b.languages?.join(", ") || "-";
+        b.authorName = b.authorName || "Unknown";
+        b.mainImageUrl = "http://localhost:5156/" + b.mainImageUrl;
+    });
   const filtered = filterRows(rows,"books",["title","authorName","language"]);
   const sorted = sortRows(filtered,"books","title");
-  sorted.forEach(r=> r.__actions = `<a class="btn btn-outline-accent btn-sm" href="/site/book.html?id=${r.id}" target="_blank">View</a>`);
+    sorted.forEach(r => r.__actions = `<a class="btn btn-outline-accent btn-sm" href="http://localhost:5136/Books/Details/${r.id}" target="_blank">View</a>`);
   const cols = [
     {key:"title",label:"Title",render:r=>`<div class="d-flex align-items-center gap-2"><img src="${r.mainImageUrl}" width="34" height="46" style="object-fit:cover;border-radius:4px"/><div><div class="fw-semibold">${r.title}</div><div class="small text-muted-2">${r.language}</div></div></div>`},
     {key:"authorName",label:"Author"},
@@ -160,7 +256,7 @@ async function paneBooks(){
   return html;
 }
 
-// ---- MEMBERS (read-only) ----
+//// ---- MEMBERS (read-only) ----
 async function paneMembers(){
   const rows = await window.api.getLibrarianMembers(state.libraryId);
   const filtered = filterRows(rows,"members",["fullName","email"]);
@@ -182,7 +278,7 @@ async function paneMembers(){
 
 // ---- ROOMS (read-only) ----
 async function paneRooms(){
-  const rows = await window.api.getLibrarianRooms(state.libraryId);
+  const rows = await window.api.getLibrarianRooms();
   const filtered = filterRows(rows,"rooms",["name"]);
   const sorted = sortRows(filtered,"rooms","name");
   sorted.forEach(r=> r.__actions = `<span class="text-muted-2 small">Read only</span>`);
@@ -200,17 +296,33 @@ async function paneRooms(){
 
 // ---- BORROWINGS (status updates via modal) ----
 async function paneBorrowings(){
-  const rows = await window.api.getLibrarianBorrowings(state.libraryId);
+    const rows = await window.api.getLibrarianBorrowings();
+    rows.forEach(r => {
+        r.status = statusMap[r.borrowStatus];
+        r.fineAmount = r.fine;
+    });
   const filtered = filterRows(rows,"borrowings",["bookTitle","userName","status"]);
   const sorted = sortRows(filtered,"borrowings","borrowedDate");
   sorted.forEach(r=> r.__actions = `<button class="btn btn-outline-accent btn-sm" data-edit-bor="${r.id}">Edit</button>`);
   const cols = [
     {key:"bookTitle",label:"Book"},
     {key:"userName",label:"Member"},
-    {key:"borrowedDate",label:"Borrowed"},
-    {key:"dueDate",label:"Due"},
-    {key:"returnedDate",label:"Returned",render:r=>r.returnedDate||"—"},
-    {key:"fineAmount",label:"Fine",render:r=>r.fineAmount?fmtMoney(r.fineAmount):"—"},
+      {
+          key: "borrowedDate",
+          label: "Borrowed",
+          render: r => fmtDateTime(r.borrowedDate)
+      },
+      {
+          key: "dueDate",
+          label: "Due",
+          render: r => fmtDateTime(r.dueDate)
+      },
+      {
+          key: "returnedDate",
+          label: "Returned",
+          render: r => fmtDateTime(r.returnedDate)
+      },
+    {key:"fineAmount",label:"Fine",render:r=>r.fineAmount?fmtMoney(r.fineAmount):"$0"},
     {key:"status",label:"Status",render:r=>statusPill(r.status)},
   ];
   const html = paneHeader("Borrowings","Approve pending, mark returned, track overdue", toolbar("borrowings"))
@@ -233,16 +345,28 @@ function openStatusEditor(title, current, options, onSave){
 
 // ---- RESERVATIONS (status updates, no status column) ----
 async function paneReservations(){
-  const rows = await window.api.getLibrarianReservations(state.libraryId);
+  const rows = await window.api.getLibrarianReservations();
   const filtered = filterRows(rows,"reservations",["roomName","userName","status"]);
   const sorted = sortRows(filtered,"reservations","reservationDate");
-  const cols = [
-    {key:"roomName",label:"Room"},
-    {key:"userName",label:"Member"},
-    {key:"reservationDate",label:"Date"},
-    {key:"startTime",label:"Start"},
-    {key:"endTime",label:"End"},
-  ];
+    const cols = [
+        { key: "roomName", label: "Room" },
+        { key: "userName", label: "Member" },
+        {
+            key: "reservationDate",
+            label: "Date",
+            render: r => fmtDate(r.reservationDate)
+        },
+        {
+            key: "startTime",
+            label: "Start",
+            render: r => fmtTime(r.startTime)
+        },
+        {
+            key: "endTime",
+            label: "End",
+            render: r => fmtTime(r.endTime)
+        }
+    ];
   const html = paneHeader("Room Reservations","Bookings at your branch", toolbar("reservations"))
     + `<div class="admin-card">${tableShell(cols,sorted,{pane:"reservations", actions:false})}</div>`;
   setTimeout(()=>{
