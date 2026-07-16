@@ -1160,6 +1160,22 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "CheckoutSalary",
+    "RelativePath": "api/Payment/checkoutsalary",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.PaymentDTOs.CheckoutSalaryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
     "Method": "GetHistory",
     "RelativePath": "api/Payment/history",
     "HttpMethod": "GET",
@@ -1172,6 +1188,16 @@
     "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
     "Method": "GetLibrarianPayments",
     "RelativePath": "api/Payment/librarians",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.PaymentController",
+    "Method": "GetMySalary",
+    "RelativePath": "api/Payment/mysalary",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

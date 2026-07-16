@@ -21,5 +21,6 @@ namespace LibraryManagement.Business.DTOs.LibrarianDTOs
         public Guid LibraryId { get; set; }
 
         public string LibraryName { get; set; } = null!;
+        public bool HasPendingPayout { get; set; }
     }
 }

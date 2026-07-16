@@ -134,11 +134,13 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(d => d.Library, o => o.Ignore())
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.CreatedAt, o => o.Ignore())
-                .ForMember(d => d.UpdatedAt, o => o.Ignore());
+                .ForMember(d => d.UpdatedAt, o => o.Ignore())
+                .ForMember(d => d.SalaryStatus, o => o.Ignore());
             CreateMap<Librarian, LibrarianReturnDto>()
                 .ForMember(dest => dest.FullName,opt => opt.MapFrom(src => src.User.FullName))
                 .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.User.Email))
-                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name));
+                .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name))
+                .ForMember(dest => dest.HasPendingPayout, opt => opt.MapFrom(src => src.SalaryStatus == DataAccess.Enums.SalaryStatus.PendingApproval));
 
             //User mappings
             CreateMap<RegisterDto, AppUser>()

@@ -9,8 +9,7 @@ namespace LibraryManagement.Business.DTOs.LibrarianDTOs
         public string Email { get; set; } = null!;
 
         public decimal Salary { get; set; }
-
-        public SalaryStatus SalaryStatus { get; set; }
+        
 
         public bool IsBlocked { get; set; }
 

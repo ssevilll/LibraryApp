@@ -27,6 +27,13 @@ const statuses = [
     { text: "Paid", value: 2 }
 ];
 
+const salaryStatusMap = {
+    0: "Pending Approval",
+    1: "Approved",
+    2: "Paid"
+};
+
+
 // ---------- helpers ----------
 function pill(text, kind="muted"){ return `<span class="pill pill-${kind}">${text}</span>`; }
 function statusPill(s){
@@ -191,29 +198,42 @@ function formToObj(){
 async function paneLibrarians(){
     const rows = await window.api.getLibrarians();
     rows.forEach(r => {
+
         r.name = r.fullName;
 
-        const statuses = [
-            "Pending Approval",
-            "Approved",
-            "Paid"
-        ];
+        r.salaryStatusText =
+            r.hasPendingPayout
+                ? "Pending Approval"
+                : "Approved";
 
-        r.salaryStatus = statuses[r.salaryStatus];
     });
   const libs = state.libraries;
   const filtered = filterRows(rows, "librarians", ["name","email","libraryName","salaryStatus"]);
   const sorted = sortRows(filtered, "librarians", "name");
-  sorted.forEach(r => r.__actions = `
-    ${r.salaryStatus==="Pending Approval" ? `<button class="btn btn-accent btn-sm" data-approve="${r.id}">Approve Payout</button>`:""}
-    <button class="btn btn-outline-accent btn-sm" data-edit="${r.id}">Edit</button>
-    <button class="btn btn-outline-danger btn-sm" data-del="${r.id}">Delete</button>`);
+    sorted.forEach(r => r.__actions = `
+    ${r.hasPendingPayout
+            ? `<button
+          class="btn btn-accent btn-sm"
+          data-approve="${r.id}">
+          Approve Payout
+       </button>`
+            : ""}
+    <button class="btn btn-outline-accent btn-sm" data-edit="${r.id}">
+        Edit
+    </button>
+    <button class="btn btn-outline-danger btn-sm" data-del="${r.id}">
+        Delete
+    </button>`);
   const cols = [
     {key:"name", label:"Name"},
     {key:"email", label:"Email"},
     {key:"libraryName", label:"Library"},
-    {key:"salary", label:"Salary", render:r=>fmtMoney(r.salary)},
-    {key:"salaryStatus", label:"Payout", render:r=>statusPill(r.salaryStatus)},
+      { key: "salary", label: "Salary", render: r => fmtMoney(r.salary) },
+      {
+          key: "salaryStatus",
+          label: "Payout",
+          render: r => statusPill(r.salaryStatusText)
+      },
     {key:"isActive", label:"Status", render:r=> r.isBlocked ? pill("Blocked","danger") : (r.isActive?pill("Active","ok"):pill("Inactive","muted"))},
   ];
   const html = paneHeader("Librarians", "Manage staff and salary approvals", toolbar("librarians","Add Librarian"))
@@ -242,29 +262,12 @@ function editLibrarian(rec){
             : "")
     + field("Library", libSelect("libraryId", r.libraryId))
     + field("Salary",`<input type="number" class="form-control" name="salary" value="${r.salary}"/>`)
-    +field(
-        "Payout Status",
-        `<select class="form-select" name="salaryStatus">
-        ${statuses.map(s => `
-            <option value="${s.value}" ${Number(r.salaryStatus) === s.value ? "selected" : ""}>
-                ${s.text}
-            </option>
-        `).join("")}
-    </select>`
-    )
     + `<div class="row"><div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isActive" ${r.isActive?'checked':''}/><label class="form-check-label">Active</label></div>`)}</div>
        <div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isBlocked" ${r.isBlocked?'checked':''}/><label class="form-check-label">Blocked</label></div>`)}</div></div>`;
     openForm(rec ? "Edit Librarian" : "Add Librarian", body, async () => {
 
         const obj = formToObj();
 
-        const salaryStatusMap = {
-            "Pending Approval": 0,
-            "Approved": 1,
-            "Paid": 2
-        };
-
-        obj.salaryStatus = salaryStatusMap[obj.salaryStatus];
 
         await window.api.saveLibrarian({
             id: r.id,
