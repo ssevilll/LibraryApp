@@ -1,7 +1,10 @@
 ﻿using LibraryManagement.Business.DTOs.BookDTOs;
+using LibraryManagement.Business.DTOs.CommentDTOs;
+using LibraryManagement.Business.DTOs.ShelfDTOs;
 using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Net.Http;
 
 namespace LibraryManagement.Presentation.Controllers
 {
@@ -12,6 +15,20 @@ namespace LibraryManagement.Presentation.Controllers
         public BooksController(IHttpClientFactory httpClientFactory)
         {
             _httpClientFactory = httpClientFactory;
+        }
+        private HttpClient CreateClient()
+        {
+            var client = _httpClientFactory.CreateClient();
+
+            var token = Request.Cookies["AccessToken"];
+
+            if (!string.IsNullOrEmpty(token))
+            {
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+            }
+
+            return client;
         }
 
         public IActionResult Index()
@@ -59,6 +76,11 @@ namespace LibraryManagement.Presentation.Controllers
                     var recommended =
                         await filterResponse.Content.ReadFromJsonAsync<ApiResponse<IEnumerable<BookDetailsViewModel>>>();
 
+                    if (recommended == null || recommended.Data == null)
+                    {
+                        ViewBag.Recommended = new List<BookDetailsViewModel>();
+                    }
+
                     return View(new BookDetailsPageViewModel
                     {
                         Book = book,
@@ -78,8 +100,100 @@ namespace LibraryManagement.Presentation.Controllers
                 ViewBag.Recommended = new List<BookDetailsViewModel>();
             }
 
-            return View(book);
+            return View(new BookDetailsPageViewModel
+            {
+                Book = book,
+                RecommendedBooks = new List<BookDetailsViewModel>()
+            });
         }
+
+        [HttpPost]
+        public async Task<IActionResult> AddComment(CommentCreateDto dto)
+        {
+            var client = CreateClient();
+
+            var response = await client.PostAsJsonAsync(
+                "http://localhost:5156/api/Comment",
+                dto);
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Success"] = "Review submitted successfully!";
+            }
+            else
+            {
+                var message = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(message))
+                    message = "Couldn't submit your review.";
+
+                TempData["Error"] = message;
+            }
+
+            return RedirectToAction(nameof(Details), new { id = dto.BookId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> BorrowBook(Guid bookId)
+        {
+            var client = CreateClient();
+
+            var response = await client.PostAsync(
+                $"http://localhost:5156/api/Books/{bookId}/borrow",
+                null);
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Success"] = "Borrow request submitted successfully.";
+            }
+            else
+            {
+                var message = await response.Content.ReadAsStringAsync();
+
+                TempData["Error"] = string.IsNullOrWhiteSpace(message)
+                    ? "Unable to borrow this book."
+                    : message;
+            }
+
+            return RedirectToAction(nameof(Details), new { id = bookId });
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetShelves()
+        {
+            var client = CreateClient();
+
+            var response = await client.GetAsync("http://localhost:5156/api/Shelf");
+
+            if (!response.IsSuccessStatusCode)
+                return Unauthorized();
+
+            var json = await response.Content.ReadAsStringAsync();
+
+            return Content(json, "application/json");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> AddBookToShelf([FromBody] AddBookToShelfModel request)
+        {
+            var client = CreateClient();
+
+            var response = await client.PostAsJsonAsync(
+                $"http://localhost:5156/api/Shelf/{request.ShelfId}/books",
+                new
+                {
+                    BookId = request.BookId
+                });
+
+            if (response.IsSuccessStatusCode)
+                return Ok();
+
+            return BadRequest(await response.Content.ReadAsStringAsync());
+        }
+
+
     }
 }
 

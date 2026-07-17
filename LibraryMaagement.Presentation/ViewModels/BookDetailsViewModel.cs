@@ -44,7 +44,7 @@
 
             public string Text { get; set; } = "";
 
-            public double Rating { get; set; }
+            public int Rate { get; set; }
 
             public DateTime CreatedAt { get; set; }
         }

@@ -1,15 +1,18 @@
 ﻿using LibraryManagement.Business.DTOs.CommentDTOs;
+using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
     public class CommentController(
-        IRepository<Comment> commentRepository,
-        IRepository<Book> bookRepository,
-        UserManager<AppUser> userManager
+    IRepository<Comment> commentRepository,
+    IRepository<Book> bookRepository,
+    IRepository<Borrowing> borrowingRepository,
+    UserManager<AppUser> userManager
         ) : BaseController
     {
         [HttpPost]
@@ -27,7 +30,19 @@ namespace LibraryManagement.API.Controllers
 
             if (dto.Rate < 1 || dto.Rate > 5)
                 return BadRequest("Rating must be between 1 and 5.");
-            
+
+            // User must have borrowed and returned this book
+            var hasBorrowed = await borrowingRepository.IsExistAsync(b =>
+                b.BookId == dto.BookId &&
+                b.UserId == user.Id &&
+                (b.BookStatus == BorrowStatus.Borrowed || b.BookStatus == BorrowStatus.Returned));
+
+            if (!hasBorrowed)
+            {
+                return BadRequest("You can only review books that you have borrowed.");
+            }
+
+            // User can only review once
             var alreadyReviewed = await commentRepository.IsExistAsync(c =>
                 c.BookId == dto.BookId &&
                 c.AppUserId == user.Id);
@@ -49,6 +64,15 @@ namespace LibraryManagement.API.Controllers
 
             await commentRepository.AddAsync(comment);
             await commentRepository.SaveChangesAsync();
+
+            var comments = commentRepository.Query()
+                .Where(c => c.BookId == dto.BookId);
+
+            var book = await bookRepository.GetByIdAsync(dto.BookId);
+
+            book.Rating = await comments.SumAsync(c => c.Rate) / await comments.CountAsync();
+
+            await bookRepository.SaveChangesAsync();
 
             return Ok(new
             {

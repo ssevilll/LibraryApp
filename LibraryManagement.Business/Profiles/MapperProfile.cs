@@ -286,7 +286,9 @@ namespace LibraryManagement.Business.Profiles
 
             //comment mappings
             CreateMap<Comment, CommentReturnDto>()
-                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.AppUser.FullName));
+                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.AppUser.FullName))
+                .ForMember(dest => dest.Text, opt => opt.MapFrom(src => src.Text))
+                .ForMember(dest => dest.Rate, opt => opt.MapFrom(src => src.Rate));
         }
     }
 }
