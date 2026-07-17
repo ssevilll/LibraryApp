@@ -570,10 +570,12 @@
         grid.innerHTML = shelves.map(shelf => {
 
             const thumbs = shelf.previewImages
-                .slice(0,4)
-                .map(img =>
-                    `<img src="/${img}" alt="">`
-                )
+                .slice(0, 4)
+                .map(book => `
+                    <a href="/Books/Details/${book.bookId}">
+                        <img src="/${book.image}" alt="">
+                    </a>
+                `)
                 .join("");
 
             const more =

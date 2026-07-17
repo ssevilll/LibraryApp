@@ -116,7 +116,6 @@
                         <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)"
                              alt="@b.Title"
                              loading="lazy" />
-                        <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
                     </div>
                     <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
                         <div class="title">@b.Title</div>
@@ -161,7 +160,6 @@
                 <div class="card-lib book-card h-100">
                     <div class="cover">
                         <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)" alt="@b.Title" loading="lazy" />
-                        <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
                     </div>
                     <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
                         <div class="title">@b.Title</div>
@@ -194,46 +192,66 @@
     </div>
 </section>
 
-<section class="section" id="recommended-section" style="display:none;background:#f0ede4">
-    <div class="container">
-        <div class="section-title">
-            <div><div class="eyebrow">Recommended for you</div><h2 class="mt-1 mb-0" id="rec-title">Because you've been reading...</h2></div>
-        </div>
-        <div class="row-scroll" id="recommended">
-            @foreach (var b in Model.Highlighted)
-            {
-                <div class="card-lib book-card h-100">
-                    <div class="cover">
-                        <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)" alt="@b.Title" loading="lazy" />
-                        <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
-                    </div>
-                    <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
-                        <div class="title">@b.Title</div>
-                        <div class="author">@b.Description</div>
-                        <div class="meta">
-                            <span class="text-warning">
-                                @{
-                                    int fullStars = (int)Math.Floor(b.Rating);
-                                    bool halfStar = (double)(b.Rating - fullStars) >= 0.5;
-                                }
+@if (Model.Recommended.Any())
+{
+    <section class="section" style="background:#f0ede4">
+        <div class="container">
 
-                                @for (int i = 0; i < fullStars; i++)
-                                {
-                                    <text>★</text>
-                                }
-
-                                @if (halfStar)
-                                {
-                                    <text>☆</text>
-                                }
-
-                                <span class="text-dark ms-1">@b.Rating.ToString("0.0")</span>
-                            </span>
-                            <span class="avail @(b.InStock ? "ok" : "no")">@(b.InStock ? "Available" : "Borrowed")</span>
-                        </div>
-                    </a>
+            <div class="section-title">
+                <div>
+                    <div class="eyebrow">Recommended for you</div>
+                    <h2 class="mt-1 mb-0">
+                        Because you've been reading @Model.FavoriteGenre
+                    </h2>
                 </div>
-            }
+            </div>
+
+            <div class="row-scroll">
+
+                @foreach (var b in Model.Recommended)
+                {
+                    <div class="card-lib book-card h-100">
+                        <div class="cover">
+                            <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)"
+                                 alt="@b.Title" />
+                        </div>
+
+                        <a asp-controller="Books"
+                           asp-action="Details"
+                           asp-route-id="@b.Id"
+                           class="body"
+                           style="color:inherit">
+
+                            <div class="title">@b.Title</div>
+                            <div class="author">@b.Description</div>
+
+                            <div class="meta">
+                                <span class="text-warning">
+                                    @b.Rating.ToString("0.0") ⭐
+                                </span>
+
+                                <span class="avail @(b.InStock ? "ok" : "no")">
+                                    @(b.InStock ? "Available" : "Borrowed")
+                                </span>
+                            </div>
+
+                        </a>
+                    </div>
+                }
+
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+}
+
+<script>
+    function searchBooks(e, form) {
+        e.preventDefault();
+
+        window.location.href =
+            '@Url.Action("Index", "Books")?search=' +
+            encodeURIComponent(form.q.value);
+
+        return false;
+    }
+</script>

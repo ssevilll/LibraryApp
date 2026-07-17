@@ -8,7 +8,7 @@
 
         public int BookCount { get; set; }
 
-        public List<string> PreviewImages { get; set; }
+        public List<ShelfPreviewDto> PreviewImages { get; set; } = [];
 
         public List<ShelfBookReturnDto> Books { get; set; }
     }

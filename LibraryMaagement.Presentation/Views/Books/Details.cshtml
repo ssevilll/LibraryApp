@@ -1,5 +1,19 @@
 ﻿@model BookDetailsPageViewModel
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
 <div class="container book-hero">
     <div class="row g-5">
 
@@ -125,12 +139,24 @@
 
             <div class="d-flex gap-2 mt-4">
 
-                <button class="btn btn-accent px-4"
-                        @(Model.Book.InStock ? "" : "disabled")>
-                    Borrow this book
-                </button>
+                <form asp-action="BorrowBook"
+                      asp-controller="Books"
+                      method="post"
+                      class="d-inline">
 
-                <button class="btn btn-outline-accent">
+                    <input type="hidden"
+                           name="bookId"
+                           value="@Model.Book.Id" />
+
+                    <button class="btn btn-accent px-4"
+                            @(Model.Book.InStock ? "" : "disabled")>
+                        Borrow this book
+                    </button>
+                </form>
+
+                <button class="btn btn-outline-accent"
+                        type="button"
+                        onclick="openShelfPicker('@Model.Book.Id', this)">
                     ♥ Save to shelf
                 </button>
 
@@ -141,6 +167,8 @@
     </div>
 </div>
 
+
+
 <div class="container section-tight">
     <div class="section-title"><h3 class="mb-0">Reviews</h3></div>
     <div id="reviews-mount">
@@ -149,35 +177,106 @@
             @foreach (var review in Model.Book.Comments)
             {
                 <div class="review-item">
-                    <strong>@review.UserName</strong>
-                    <span>⭐ @review.Rating</span>
+                    <div class="d-flex justify-content-between align-items-center">
 
-                    <p>@review.Text</p>
+                        <div>
+                            <strong>@review.UserName</strong>
+                            <span class="text-muted-2 small">
+                                · @review.CreatedAt.ToString("MMM dd, yyyy")
+                            </span>
+                        </div>
+
+                        <div class="text-warning">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= review.Rate)
+                                {
+                                    <span>★</span>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">☆</span>
+                                }
+                            }
+                        </div>
+
+                    </div>
+
+                    <p class="mb-0 mt-2 text-muted-2">
+                        @review.Text
+                    </p>
                 </div>
             }
         }
         else
         {
             <div class="empty">
-                No reviews yet.
+                ✍️ No reviews yet — be the first to write one.
             </div>
         }
     </div>
-    <div id="review-form-mount" class="mt-4"></div>
+    <div class="mt-4">
+        @if (Context.Request.Cookies.ContainsKey("AccessToken"))
+        {
+            <div class="card-lib p-4">
+                <h5 class="mb-3">Write a Review</h5>
+
+                <form asp-action="AddComment"
+                      asp-controller="Books"
+                      method="post">
+
+                    <input type="hidden"
+                           name="BookId"
+                           value="@Model.Book.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+
+                        <select class="form-select" name="Rate">
+                            <option value="5">★★★★★</option>
+                            <option value="4">★★★★☆</option>
+                            <option value="3">★★★☆☆</option>
+                            <option value="2">★★☆☆☆</option>
+                            <option value="1">★☆☆☆☆</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Review</label>
+
+                        <textarea class="form-control"
+                              name="Text"
+                              rows="4"
+                              required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="text-muted-2">
+                Log in to write a review.
+            </div>
+        }
+    </div>
 </div>
 
 <div class="container section">
     <div class="section-title"><h3 class="mb-0">More books like this</h3></div>
     <div class="row g-3" id="related-mount">
         <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-            <div class="row g-3" id="book-grid">
                 <div class="row g-4">
                     @foreach (var b in Model.RecommendedBooks)
                     {
                         <div class="card-lib book-card h-100">
                             <div class="cover">
-                                <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)" alt="@b.Title" loading="lazy" />
-                                <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('@b.Id',this)">♥</button>
+                                <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)"
+                                     alt="@b.Title"
+                                     loading="lazy" />
                             </div>
                             <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
                                 <div class="title">@b.Title</div>
@@ -207,42 +306,139 @@
                         </div>
                     }
                 </div>
-            </div>
         </div>
     </div>
 </div>
 
+<div id="toast"
+     class="custom-toast">
+    <span id="toastText"></span>
+</div>
+
 <script>
-    (async function(){
-    }
-        // reviews
-    const reviews = await window.api.getReviewsForBook(book.id);
-    document.getElementById("reviews-mount").innerHTML = reviews.length
-      ? reviews.map(r=>`<div class="review-item">
-          <div class="d-flex justify-content-between align-items-center">
-            <div><strong>${r.author}</strong> <span class="text-muted-2 small">· ${fmtDate(r.date)}</span></div>
-            <div>${starRow(r.rating)}</div>
-          </div>
-          <p class="mb-0 mt-2 text-muted-2">${r.text}</p>
-        </div>`).join("")
-      : emptyState("No reviews yet — be the first to write one.","✍️");
 
-    // review form (only members who "borrowed & returned" — demo: shown when logged in)
-    if(user){
-      document.getElementById("review-form-mount").innerHTML = `
-        <div class="card-lib p-4">
-          <h5 class="mb-3">Write a review</h5>
-          <div class="mb-3"><label class="form-label">Your rating</label>
-            <select class="form-select" style="max-width:200px"><option>★★★★★ (5)</option><option>★★★★ (4)</option><option>★★★ (3)</option><option>★★ (2)</option><option>★ (1)</option></select>
-          </div>
-          <div class="mb-3"><label class="form-label">Your review</label>
-            <textarea class="form-control" rows="4" placeholder="What did you think?"></textarea>
-          </div>
-          <button class="btn btn-accent" onclick="event.preventDefault();toast('Review submitted — thank you!')">Submit review</button>
-        </div>`;
-    } else {
-      document.getElementById("review-form-mount").innerHTML = `<div class="text-muted-2 small">Log in to write a review (requires that you've borrowed and returned this title).</div>`;
-    }
-    )();
+        function showToast(message, type = "success") {
 
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toastText");
+
+        text.innerText = message;
+
+        toast.className = "custom-toast " + type + " show";
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
+    async function openShelfPicker(bookId, anchor) {
+
+        document.querySelectorAll(".shelf-picker").forEach(x => x.remove());
+
+        const response = await fetch("/Books/GetShelves");
+
+        if (!response.ok) {
+            showToast("Please login first", "error");
+            return;
+        }
+
+        const shelves = await response.json();
+
+        const pop = document.createElement("div");
+        pop.className = "shelf-picker";
+
+        pop.style.cssText = `
+            position:absolute;
+            z-index:1080;
+            background:#fff;
+            border:1px solid #e5e2d8;
+            border-radius:10px;
+            box-shadow:0 12px 32px rgba(0,0,0,.12);
+            min-width:220px;
+            padding:.35rem 0;
+        `;
+
+        pop.innerHTML =
+            `<div class="px-3 py-2 fw-semibold">Save to shelf</div>` +
+            (shelves.length
+                ? shelves.map(s => `
+                    <button
+                        class="shelf-opt"
+                        data-id="${s.id}"
+                        style="display:block;width:100%;padding:.6rem 1rem;border:0;background:none;text-align:left;">
+                        📚 ${s.name}
+                    </button>
+                `).join("")
+                : `<div class="px-3 py-2 text-muted">No shelves found.</div>`);
+
+        document.body.appendChild(pop);
+
+        const r = anchor.getBoundingClientRect();
+
+        pop.style.left = window.scrollX + r.left + "px";
+        pop.style.top = window.scrollY + r.bottom + 6 + "px";
+
+        pop.querySelectorAll(".shelf-opt").forEach(btn => {
+
+            btn.onclick = async () => {
+
+                const result = await fetch("/Books/AddBookToShelf", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        shelfId: btn.dataset.id,
+                        bookId: bookId
+                    })
+
+                });
+
+                if (result.ok) {
+
+                    showToast("📚 Book added to shelf!");
+
+                    anchor.classList.add("active");
+
+                } else {
+
+                    showToast(await result.text(), "error");
+
+                }
+
+                pop.remove();
+            };
+        });
+
+        document.addEventListener("click", function close(e) {
+
+            if (!pop.contains(e.target)) {
+                pop.remove();
+                document.removeEventListener("click", close);
+            }
+
+        });
+    }
+        document.addEventListener("DOMContentLoaded", function () {
+
+        const mainCover = document.getElementById("mainCover");
+
+        document.querySelectorAll(".thumb").forEach(thumb => {
+
+            thumb.addEventListener("click", function () {
+
+                document.querySelectorAll(".thumb").forEach(t =>
+                    t.classList.remove("active"));
+
+                this.classList.add("active");
+
+                mainCover.src = this.dataset.src;
+            });
+
+        });
+
+    });
 </script>

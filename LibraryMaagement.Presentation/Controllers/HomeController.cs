@@ -32,6 +32,50 @@ public class HomeController : Controller
 
         var books = response?.Data ?? new List<ApiBookModel>();
 
+        string? favoriteGenre = null;
+        List<BookViewModel> recommendedBooks = new();
+
+        if (Request.Cookies.ContainsKey("AccessToken"))
+        {
+            try
+            {
+                var stats =
+                    await _client.GetFromJsonAsync<UserStatisticsResponse>(
+                        "http://localhost:5156/api/UserStatistics");
+
+                if (stats?.Success == true &&
+                    stats.Data.GenreStatistics.Any())
+                {
+                    favoriteGenre = stats.Data.GenreStatistics
+                        .OrderByDescending(x => x.Count)
+                        .First()
+                        .Genre;
+
+                    recommendedBooks = books
+                        .Where(b => b.Genres != null &&
+                                    b.Genres.Any(g => g == favoriteGenre))
+                        .Take(8)
+                        .Select(x => new BookViewModel
+                        {
+                            Id = x.Id,
+                            Title = x.Title,
+                            Description = x.Description,
+                            PublishedDate = x.PublishedDate,
+                            MainImageUrl = x.MainImageUrl,
+                            PageCount = x.PageCount,
+                            Rating = x.Rating,
+                            IsNew = x.IsNew,
+                            InStock = x.InStock
+                        })
+                        .ToList();
+                }
+            }
+            catch
+            {
+                var errorMessage = "Failed to fetch user statistics.";
+            }
+        }
+
 
 
         var model = new HomeViewModel
@@ -79,8 +123,11 @@ public class HomeController : Controller
                 PhoneNumber = lib.PhoneNumber,
                 Email = lib.Email,
 
-                }).ToList()
-                
+                }).ToList(),
+
+            Recommended = recommendedBooks,
+            FavoriteGenre = favoriteGenre,
+
         };
         return View(model);
     }

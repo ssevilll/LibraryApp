@@ -44,47 +44,112 @@ function bookCard(b){
   return `<div class="card-lib book-card h-100">
     <div class="cover">
       <img src="http://localhost:5156/${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
-      <button class="fav" aria-label="save to shelf" onclick="event.preventDefault();event.stopPropagation();openShelfPicker('${b.id}',this)">♥</button>
     </div>
     <a href="/Books/Details/${b.id}" class="body" style="color:inherit">
       <div class="title">${b.title}</div>
-      <div class="author">${b.description}</div>
+      <div class="author">${b.authorName}</div>
       <div class="meta">
-        ${starRow(b.rating)}
+        ${b.rating > 0
+          ? starRow(b.rating)
+          : '<span class="text-muted-2 small">No ratings yet</span>'}
         <span class="avail ${b.inStock?'ok':'no'}">${b.inStock?'Available':'Borrowed'}</span>
       </div>
     </a>
   </div>`;
 }
 
-async function openShelfPicker(bookId, anchor){
-  document.querySelectorAll(".shelf-picker").forEach(el=>el.remove());
-  const user = window.api.currentUser();
-  if(!user){ toast("Please log in to save to shelves"); return; }
-  const shelves = await window.api.getMyShelves();
-  const pop = document.createElement("div");
-  pop.className = "shelf-picker";
-  pop.style.cssText = "position:absolute;z-index:1080;background:#fff;border:1px solid #e5e2d8;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);min-width:200px;padding:.35rem 0;font-size:.9rem";
-  pop.innerHTML = `<div class="px-3 py-1 small text-muted-2">Save to shelf</div>`
-    + (shelves.length
-        ? shelves.map(s=>`<button type="button" class="shelf-opt" data-sh="${s.id}" style="display:block;width:100%;text-align:left;padding:.5rem 1rem;border:0;background:none">📚 ${s.name} <span class="text-muted-2 small">${s.bookIds.includes(bookId)?"· added":""}</span></button>`).join("")
-        : `<div class="px-3 py-2 text-muted-2 small">No shelves yet. Create one in your dashboard.</div>`);
-  document.body.appendChild(pop);
-  const r = anchor.getBoundingClientRect();
-  pop.style.top = (window.scrollY + r.bottom + 6) + "px";
-  pop.style.left = (window.scrollX + r.left) + "px";
-  pop.querySelectorAll(".shelf-opt").forEach(btn=>btn.addEventListener("click", async ()=>{
-    const shId = btn.dataset.sh;
-    const list = await window.api.getMyShelves();
-    const sh = list.find(x=>x.id===shId); if(!sh) return;
-    if(!sh.bookIds.includes(bookId)) sh.bookIds.push(bookId);
-    await window.api.saveMyShelves(list);
-    toast(`Saved to ${sh.name}`);
-    anchor.classList.add("active");
-    pop.remove();
-  }));
-  const closer = (e)=>{ if(!pop.contains(e.target)){ pop.remove(); document.removeEventListener("click", closer); } };
-  setTimeout(()=>document.addEventListener("click", closer), 0);
+async function openShelfPicker(bookId, anchor) {
+
+    document.querySelectorAll(".shelf-picker").forEach(x => x.remove());
+
+    const response = await fetch("/Books/GetShelves");
+
+    if (!response.ok) {
+        toast("Please log in first.");
+        return;
+    }
+
+    const shelves = await response.json();
+
+    const pop = document.createElement("div");
+
+    pop.className = "shelf-picker";
+
+    pop.style.cssText =
+        "position:absolute;z-index:1080;background:#fff;border:1px solid #e5e2d8;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.12);min-width:220px;padding:.35rem 0";
+
+    pop.innerHTML =
+        `<div class="px-3 py-2 fw-semibold">Save to shelf</div>` +
+
+        (shelves.length
+            ? shelves.map(s =>
+                `<button
+                    class="shelf-opt"
+                    data-id="${s.id}"
+                    style="display:block;width:100%;text-align:left;border:0;background:none;padding:.55rem 1rem">
+                        📚 ${s.name}
+                 </button>`).join("")
+            : `<div class="px-3 py-2 text-muted">
+                    No shelves found.
+               </div>`);
+
+    document.body.appendChild(pop);
+
+    const r = anchor.getBoundingClientRect();
+
+    pop.style.left = window.scrollX + r.left + "px";
+    pop.style.top = window.scrollY + r.bottom + 6 + "px";
+
+    pop.querySelectorAll(".shelf-opt").forEach(btn => {
+
+        btn.onclick = async () => {
+
+            const result = await fetch("/Books/AddBookToShelf", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    shelfId: btn.dataset.id,
+                    bookId: bookId
+                })
+
+            });
+
+            if (result.ok) {
+
+                toast("Book added to shelf!");
+
+                anchor.classList.add("active");
+
+            } else {
+
+                const msg = await result.text();
+
+                toast(msg);
+
+            }
+
+            pop.remove();
+
+        };
+
+    });
+
+    document.addEventListener("click", function close(e) {
+
+        if (!pop.contains(e.target)) {
+
+            pop.remove();
+
+            document.removeEventListener("click", close);
+
+        }
+
+    });
 }
 
 async function renderNavbar(activeKey){

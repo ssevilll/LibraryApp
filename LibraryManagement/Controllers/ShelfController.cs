@@ -35,7 +35,12 @@ namespace LibraryManagement.API.Controllers
                 BookCount = x.ShelfBooks.Count,
 
                 PreviewImages = x.ShelfBooks
-                    .Select(sb => sb.Book.MainImageUrl)
+                    .Take(4)
+                    .Select(sb => new ShelfPreviewDto
+                    {
+                        BookId = sb.BookId,
+                        Image = sb.Book.MainImageUrl
+                    })
                     .ToList(),
 
                 Books = x.ShelfBooks.Select(sb => new ShelfBookReturnDto
@@ -73,7 +78,11 @@ namespace LibraryManagement.API.Controllers
                 BookCount = shelf.ShelfBooks.Count,
                 PreviewImages = shelf.ShelfBooks
                     .Take(4)
-                    .Select(sb => sb.Book.MainImageUrl)
+                    .Select(sb => new ShelfPreviewDto
+                    {
+                        BookId = sb.BookId,
+                        Image = sb.Book.MainImageUrl
+                    })
                     .ToList(),
 
                 Books = shelf.ShelfBooks.Select(sb => new ShelfBookReturnDto
