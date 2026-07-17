@@ -45,6 +45,7 @@ namespace LibraryManagement.API.Controllers
             var libraryId = librarian.LibraryId;
 
             var borrowings = borrowingRepository.Query()
+                .Where(x => x.BookStatus != BorrowStatus.Cancelled || x.BookStatus == BorrowStatus.Pending)
                 .Where(x => x.Book.LibraryId == libraryId);
 
             var booksInBranch = await bookRepository.Query()
