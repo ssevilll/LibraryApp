@@ -27,6 +27,9 @@ namespace LibraryManagement.API.Controllers
             var borrowings = borrowingRepository.Query();
 
             var booksReserved = await borrowings
+                .Where(x =>
+                    x.BookStatus != DataAccess.Enums.BorrowStatus.Cancelled &&
+                    x.BookStatus != DataAccess.Enums.BorrowStatus.Pending)
                 .CountAsync();
 
             var pendingBorrows = await borrowings
@@ -48,10 +51,12 @@ namespace LibraryManagement.API.Controllers
 
             var paymentsCollected = await paymentRepository
                 .Query()
+                .Where(x => x.Type == DataAccess.Enums.PaymentType.Loan)
                 .SumAsync(x => x.Amount);
 
             var mostReservedGenre = await borrowingRepository
                 .Query()
+                .Where(x => x.BookStatus != DataAccess.Enums.BorrowStatus.Cancelled || x.BookStatus == DataAccess.Enums.BorrowStatus.Pending)
                 .Include(x => x.Book)
                     .ThenInclude(x => x.Genres)
                 .SelectMany(x => x.Book.Genres)
@@ -61,9 +66,9 @@ namespace LibraryManagement.API.Controllers
                 .FirstOrDefaultAsync();
 
             var startMonth = new DateTime(
-    DateTime.UtcNow.Year,
-    DateTime.UtcNow.Month,
-    1).AddMonths(-11);
+                DateTime.UtcNow.Year,
+                DateTime.UtcNow.Month,
+                1).AddMonths(-11);
 
             var monthlyData = await borrowings
                 .Where(x =>

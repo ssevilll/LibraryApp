@@ -40,9 +40,12 @@ namespace LibraryManagement.Business.Services
             {
                 throw new Exception("User has not paid their outstanding loans.");
             }
-            if (await borrowingRepository.IsExistAsync(b => b.UserId == user.Id && b.ReturnedDate == null))
+            if (await borrowingRepository.IsExistAsync(
+                b => b.UserId == user.Id &&
+                     b.ReturnedDate == null &&
+                     b.BookStatus != BorrowStatus.Cancelled))
             {
-                throw new Exception("User has already borrowed a book and has not returned it yet.");
+                throw new Exception("User already has an active borrowing.");
             }
             await borrowingRepository.AddAsync(new Borrowing
             {

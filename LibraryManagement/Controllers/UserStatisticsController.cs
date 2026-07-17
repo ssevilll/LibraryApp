@@ -23,9 +23,11 @@ namespace LibraryManagement.API.Controllers
                 return Unauthorized();
 
             var borrowings = borrowingRepository.Query()
+                .Where(x => x.BorrowedDate != null)
                 .Where(x => x.UserId == user.Id);
 
-            var totalBorrowed = await borrowings.CountAsync();
+            var totalBorrowed = await borrowings
+                .CountAsync();
 
             var currentYear = DateTime.UtcNow.Year;
 
@@ -91,6 +93,7 @@ namespace LibraryManagement.API.Controllers
 
             var genreStatistics = await borrowingRepository.Query()
                 .Where(x => x.UserId == user.Id)
+                .Where(x => x.BorrowedDate != null)
                 .Include(x => x.Book)
                     .ThenInclude(b => b.Genres)
                 .SelectMany(x => x.Book.Genres)
