@@ -38,16 +38,18 @@ namespace LibraryManagement.API.Controllers
 
                 return new ConversationReturnDto
                 {
+                    ConversationId = c.Id,
 
                     OtherUserId = isMember
-                        ? c.LibrarianId
-                        : c.MemberId,
+        ? c.LibrarianId
+        : c.MemberId,
 
                     OtherUserName = isMember
-                        ? c.Librarian.FullName
-                        : c.Member.FullName,
+        ? c.Librarian.FullName
+        : c.Member.FullName,
 
                     LastMessage = last?.Text,
+
                     LastMessageTime = last?.SentAt,
 
                     UnreadCount = c.Messages.Count(x =>
@@ -148,9 +150,15 @@ namespace LibraryManagement.API.Controllers
             var result = messages.Select(x => new MessageReturnDto
             {
                 Id = x.Id,
+
+                ConversationId = x.ConversationId,
+
                 SenderId = x.SenderId,
+
                 Text = x.Text,
+
                 SentAt = x.SentAt,
+
                 IsRead = x.IsRead
             });
 

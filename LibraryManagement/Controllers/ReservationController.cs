@@ -16,8 +16,7 @@ namespace LibraryManagement.API.Controllers
         ) : BaseController
 
     {
-        //todo: authorize
-        //[Authorize]
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Reserve([FromBody] ReservationCreateDto dto)
         {

@@ -130,7 +130,6 @@ namespace LibraryManagement.API
             services.AddScoped<EmailService>();
             services.AddFluentValidationAutoValidation();
             services.AddScoped<BorrowingService>();
-            //todo: exception handling 
             services.AddValidatorsFromAssemblyContaining<RegisterDtoValidator>();
             services.AddScoped<IValidator<RegisterDto>, RegisterDtoValidator>();
 
