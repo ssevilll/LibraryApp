@@ -1,0 +1,20 @@
+﻿<div class="container section-tight">
+    <div class="eyebrow">Messages</div>
+    <h1 class="mt-1 mb-4">Chat with your librarian.</h1>
+
+    <div class="chat-shell">
+        <aside class="chat-sidebar" id="threads"></aside>
+        <section class="chat-main">
+            <div class="chat-header" id="chatHeader"><span class="text-muted-2">Select a conversation</span></div>
+            <div class="chat-messages" id="messages"></div>
+            <form class="chat-composer" id="composer">
+                <input class="form-control" id="msgInput" placeholder="Type a message…" autocomplete="off" disabled />
+                <button class="btn btn-accent" id="sendBtn" disabled>Send</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+
+<script src="/js/chat.js"></script>

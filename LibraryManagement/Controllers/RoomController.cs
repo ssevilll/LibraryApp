@@ -6,8 +6,6 @@ using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-//todo: add authorization to the controller
-//todo: response helper class for standardizing responses
 namespace LibraryManagement.API.Controllers
 {
     public class RoomController(

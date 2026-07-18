@@ -140,7 +140,8 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.FullName,opt => opt.MapFrom(src => src.User.FullName))
                 .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.User.Email))
                 .ForMember(dest => dest.LibraryName, opt => opt.MapFrom(src => src.Library.Name))
-                .ForMember(dest => dest.HasPendingPayout, opt => opt.MapFrom(src => src.SalaryStatus == DataAccess.Enums.SalaryStatus.PendingApproval));
+                .ForMember(dest => dest.HasPendingPayout, opt => opt.MapFrom(src => src.SalaryStatus == DataAccess.Enums.SalaryStatus.PendingApproval))
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.User.Id));
 
             //User mappings
             CreateMap<RegisterDto, AppUser>()

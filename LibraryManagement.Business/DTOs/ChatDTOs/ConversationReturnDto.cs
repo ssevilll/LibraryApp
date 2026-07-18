@@ -2,6 +2,7 @@
 {
     public class ConversationReturnDto
     {
+        public Guid ConversationId { get; set; }
 
         public string OtherUserId { get; set; } = null!;
 

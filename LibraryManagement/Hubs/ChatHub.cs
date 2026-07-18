@@ -35,8 +35,12 @@ public class ChatHub(
 
         var conversation = await conversationRepository.GetByIdAsync(dto.ConversationId);
 
-        if (conversation == null)
+        if (conversation == null ||
+            (conversation.MemberId != sender.Id &&
+             conversation.LibrarianId != sender.Id))
+        {
             return;
+        }
 
         var message = new Message
         {
@@ -57,7 +61,8 @@ public class ChatHub(
             SenderId = sender.Id,
             Text = message.Text,
             SentAt = message.SentAt,
-            IsRead = false
+            IsRead = false,
+            ConversationId = message.ConversationId
         };
 
         // Send to member
