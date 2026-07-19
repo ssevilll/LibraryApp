@@ -3,16 +3,56 @@
   "WorkspaceRootPath": "D:\\razdel c\\Desktop\\LibraryManagement\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\chatdtos\\conversationreturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\chatdtos\\conversationreturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\js\\librarian.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\js\\librarian.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\areas\\librarian\\views\\shared\\_librarianlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\areas\\librarian\\views\\shared\\_librarianlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\chatdtos\\messagereturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\chatdtos\\messagereturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\js\\librarian-chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\js\\librarian-chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\areas\\librarian\\views\\home\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\areas\\librarian\\views\\home\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\areas\\librarian\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\areas\\librarian\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\chatdtos\\conversationreturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\chatdtos\\conversationreturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -27,16 +67,8 @@
       "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\librariandtos\\librarianreturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement.business\\dtos\\chatdtos\\messagereturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A75FD0D1-CB1C-413F-A029-927516C08BE3}|LibraryManagement.Business\\LibraryManagement.Business.csproj|solutionrelative:librarymanagement.business\\dtos\\chatdtos\\messagereturndto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,86 +78,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 116,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 12,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MapperProfile.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "RelativeToolTip": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
-              "ViewState": "AgIAAHYAAAAAAAAAAAAQwI8AAABYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:20:51.707Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "LibrarianReturnDto.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
-              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAwAcAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:20:34.633Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ChatHub.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Hubs\\ChatHub.cs",
-              "RelativeDocumentMoniker": "LibraryManagement\\Hubs\\ChatHub.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Hubs\\ChatHub.cs",
-              "RelativeToolTip": "LibraryManagement\\Hubs\\ChatHub.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAQwCgAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:13:15.01Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "MessageReturnDto.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
-              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:12:30.17Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ChatController.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ChatController.cs",
-              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\ChatController.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ChatController.cs",
-              "RelativeToolTip": "LibraryManagement\\Controllers\\ChatController.cs",
-              "ViewState": "AgIAAIsAAAAAAAAAAAAiwKIAAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:00:51.675Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ConversationReturnDto.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
-              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
-              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T09:00:20.389Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
@@ -136,20 +90,189 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAL4BAAAAAAAAAAAAAN8BAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-19T10:48:02.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "styles.css",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
+              "ViewState": "AgIAADsBAAAAAAAAAIAwwD8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-07-19T10:15:29.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "common.js",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\common.js",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\js\\common.js",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\common.js",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\js\\common.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-07-19T09:31:09.765Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "librarian.js",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\librarian.js",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\js\\librarian.js",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\librarian.js",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\js\\librarian.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwCAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-07-19T09:16:58.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_LibrarianLayout.cshtml",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Shared\\_LibrarianLayout.cshtml",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Shared\\_LibrarianLayout.cshtml",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Shared\\_LibrarianLayout.cshtml",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Shared\\_LibrarianLayout.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAFcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-19T09:03:29.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "librarian-chat.js",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\librarian-chat.js",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\js\\librarian-chat.js",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\librarian-chat.js",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\js\\librarian-chat.js",
+              "ViewState": "AgIAACYAAAAAAAAAAAAYwCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-07-19T08:59:10.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Chat.cshtml",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Home\\Chat.cshtml",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Home\\Chat.cshtml",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Home\\Chat.cshtml",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Areas\\Librarian\\Views\\Home\\Chat.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-19T08:55:24.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-19T08:54:59.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MapperProfile.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "RelativeToolTip": "LibraryManagement.Business\\Profiles\\MapperProfile.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAQwI8AAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:20:51.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "LibrarianReturnDto.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
+              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\LibrarianDTOs\\LibrarianReturnDto.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwAcAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:20:34.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ChatHub.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Hubs\\ChatHub.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Hubs\\ChatHub.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Hubs\\ChatHub.cs",
+              "RelativeToolTip": "LibraryManagement\\Hubs\\ChatHub.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAkwEoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:13:15.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MessageReturnDto.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
+              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\ChatDTOs\\MessageReturnDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:12:30.17Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\ChatController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\ChatController.cs",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAgwJAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:00:51.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ConversationReturnDto.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
+              "RelativeDocumentMoniker": "LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
+              "RelativeToolTip": "LibraryManagement.Business\\DTOs\\ChatDTOs\\ConversationReturnDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-18T09:00:20.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "chat.js",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\chat.js",
               "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\js\\chat.js",
               "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\js\\chat.js",
               "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\js\\chat.js",
-              "ViewState": "AgIAAHMAAAAAAAAAAAAuwI8AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwE0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-07-18T08:56:59.102Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-18T08:56:59.102Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 13,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Views\\Chat\\Index.cshtml",
               "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Views\\Chat\\Index.cshtml",
@@ -157,12 +280,11 @@
               "RelativeToolTip": "LibraryMaagement.Presentation\\Views\\Chat\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-18T08:52:02.479Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-18T08:52:02.479Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 16,
               "Title": "ChatController.cs",
               "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Controllers\\ChatController.cs",
               "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Controllers\\ChatController.cs",
@@ -170,8 +292,7 @@
               "RelativeToolTip": "LibraryMaagement.Presentation\\Controllers\\ChatController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-18T08:49:06.545Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-18T08:49:06.545Z"
             }
           ]
         },

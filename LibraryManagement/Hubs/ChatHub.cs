@@ -73,5 +73,4 @@ public class ChatHub(
         await Clients.Group(conversation.LibrarianId)
             .SendAsync("ReceiveMessage", messageDto);
     }
-
 }

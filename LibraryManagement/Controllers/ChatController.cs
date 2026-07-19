@@ -127,6 +127,60 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [HttpPost("messages")]
+        public async Task<IActionResult> SendMessage(SendMessageDto dto)
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            var conversation = await conversationRepository.GetByFilterAsync(
+                x => x.Id == dto.ConversationId &&
+                     (x.MemberId == user.Id || x.LibrarianId == user.Id)
+            );
+
+            if (conversation == null)
+                return NotFound("Conversation not found.");
+
+            if (string.IsNullOrWhiteSpace(dto.Text))
+                return BadRequest("Message cannot be empty.");
+
+            var message = new Message
+            {
+                Id = Guid.NewGuid(),
+
+                ConversationId = dto.ConversationId,
+
+                SenderId = user.Id,
+
+                Text = dto.Text.Trim(),
+
+                SentAt = DateTime.UtcNow,
+
+                IsRead = false
+            };
+
+            await messageRepository.AddAsync(message);
+
+            await messageRepository.SaveChangesAsync();
+
+            return Ok(new MessageReturnDto
+            {
+                Id = message.Id,
+
+                ConversationId = message.ConversationId,
+
+                SenderId = message.SenderId,
+
+                Text = message.Text,
+
+                SentAt = message.SentAt,
+
+                IsRead = message.IsRead
+            });
+        }
+
         [HttpGet("conversations/{id}")]
         public async Task<IActionResult> GetMessages(Guid id)
         {

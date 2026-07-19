@@ -1,4 +1,16 @@
 // Shared helpers, navbar renderer, toast, auth state
+function getAccessToken() {
+
+    const match = document.cookie
+        .split("; ")
+        .find(row =>
+            row.startsWith("AccessToken=")
+        );
+
+    return match
+        ? decodeURIComponent(match.split("=")[1])
+        : null;
+}
 
 function starRow(r){
   const full = Math.floor(r), half = r - full >= 0.5;

@@ -34,11 +34,11 @@
 
             <div class="side-section">Personal</div>
             <a class="side-link" data-pane="salary" href="#salary"><span class="side-ico">💰</span> My Salary</a>
-            <a class="side-link" href="/site/librarian-chat.html"><span class="side-ico">💬</span> Chat</a>
+            <a class="side-link" data-pane="chat" href="#chat"><span class="side-ico">💬</span> Chat</a>
 
             <div class="side-section">Session</div>
-            <a class="side-link" href="/site/index.html"><span class="side-ico">↩</span> Back to Site</a>
-            <a class="side-link" href="#" id="logoutBtn"><span class="side-ico">⎋</span> Logout</a>
+            <a class="side-link" href="http://localhost:5136"><span class="side-ico">↩</span> Back to Site</a>
+            <a class="side-link" href="http://localhost:5136/account/logout" id="logoutBtn"><span class="side-ico">⎋</span> Logout</a>
         </aside>
 
         <main class="admin-main">
@@ -79,6 +79,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
     <script src="/js/data.js"></script>
     <script src="/js/common.js"></script>
     <script src="/js/librarian.js"></script>
