@@ -323,6 +323,37 @@
         }
       }
     },
+    "/api/AIChat": {
+      "post": {
+        "tags": [
+          "AIChat"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIChatRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIChatRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Amenity": {
       "get": {
         "tags": [
@@ -2459,6 +2490,16 @@
   },
   "components": {
     "schemas": {
+      "AIChatRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AddBookToShelfDto": {
         "type": "object",
         "properties": {

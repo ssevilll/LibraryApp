@@ -25,6 +25,8 @@ namespace LibraryManagement.API
         {
             services.AddControllers();
 
+            services.AddHttpClient();
+
             services.AddCors(options =>
             {
                 options.AddPolicy("MvcPolicy", policy =>

@@ -17,7 +17,14 @@ const connection = new signalR.HubConnectionBuilder()
 
 connection.on("ReceiveMessage", async message => {
 
-    console.log("User received message:", message);
+    if (activeChatType === "ai") {
+        return;
+    }
+
+    console.log(
+        "User received message:",
+        message
+    );
 
     const messageConversationId =
         String(message.conversationId);
@@ -255,6 +262,7 @@ let THREADS = [];
 let LIBRARIANS = [];
 let activeId = null;
 let MESSAGES = [];
+let activeChatType = null; // "ai" or "librarian"
 
 
 async function startChatConnection() {
@@ -356,37 +364,72 @@ async function loadLibrarians() {
 
 function renderLibrarians() {
 
-    const container = document.getElementById("threads");
+    const container =
+        document.getElementById("threads");
+
+    let html = `
+        <div
+            class="thread ai-thread ${activeChatType === "ai"
+            ? "active"
+            : ""
+        }"
+            data-ai="true">
+
+            <div class="av">
+                🤖
+            </div>
+
+            <div style="min-width:0;flex:1">
+
+                <div class="nm">
+                    AI Assistant
+                </div>
+
+                <div class="pv">
+                    Ask me anything
+                </div>
+
+            </div>
+
+        </div>
+    `;
 
     if (!LIBRARIANS.length) {
 
-        container.innerHTML = `
-        <div class="p-4 text-muted-2 text-center">
-            <div style="font-size:2rem;">💬</div>
-            <div class="mt-2">
-                No librarians available.
+        container.innerHTML = html + `
+            <div class="p-4 text-muted-2 text-center">
+                <div style="font-size:2rem;">💬</div>
+                <div class="mt-2">
+                    No librarians available.
+                </div>
             </div>
-        </div>
-    `;
+        `;
+
+        attachThreadEvents();
 
         return;
     }
 
-    container.innerHTML = LIBRARIANS.map(librarian => {
+    html += LIBRARIANS.map(librarian => {
 
-        const initials = librarian.fullName
-            .split(" ")
-            .map(x => x[0])
-            .slice(0, 2)
-            .join("");
+        const initials =
+            librarian.fullName
+                .split(" ")
+                .map(x => x[0])
+                .slice(0, 2)
+                .join("");
 
-        const conversation = THREADS.find(
-            x => x.otherUserId === librarian.userId
-        );
+        const conversation =
+            THREADS.find(
+                x =>
+                    x.otherUserId ===
+                    librarian.userId
+            );
 
         return `
             <div
-                class="thread ${conversation?.conversationId === activeId
+                class="thread ${conversation?.conversationId === activeId &&
+                activeChatType === "librarian"
                 ? "active"
                 : ""
             }"
@@ -416,9 +459,11 @@ function renderLibrarians() {
                 ${conversation &&
                 conversation.unreadCount > 0
 
-                ? `<span class="un">
-                            ${conversation.unreadCount}
-                           </span>`
+                ? `
+                    <span class="un">
+                        ${conversation.unreadCount}
+                    </span>
+                `
 
                 : ""
             }
@@ -428,40 +473,167 @@ function renderLibrarians() {
 
     }).join("");
 
+    container.innerHTML = html;
+
+    attachThreadEvents();
+}
+
+
+function attachThreadEvents() {
+
     document
         .querySelectorAll(".chat-sidebar .thread")
         .forEach(element => {
 
-            element.addEventListener("click", async () => {
+            element.addEventListener(
+                "click",
+                async () => {
 
-                const librarianId =
-                    element.dataset.userId;
+                    // AI clicked
+                    if (
+                        element.dataset.ai === "true"
+                    ) {
 
-                const conversation =
-                    THREADS.find(
-                        x => x.otherUserId === librarianId
-                    );
+                        openAiChat();
 
-                if (conversation) {
+                        return;
+                    }
 
-                    activeId =
-                        String(conversation.conversationId);
+                    // Librarian clicked
+                    const librarianId =
+                        element.dataset.userId;
 
-                    renderLibrarians();
+                    activeChatType =
+                        "librarian";
 
-                    await loadMessages(activeId);
+                    const conversation =
+                        THREADS.find(
+                            x =>
+                                x.otherUserId ===
+                                librarianId
+                        );
 
-                } else {
+                    if (conversation) {
 
-                    await createConversation(librarianId);
+                        activeId =
+                            String(
+                                conversation.conversationId
+                            );
+
+                        MESSAGES = [];
+
+                        renderLibrarians();
+
+                        await loadMessages(
+                            activeId
+                        );
+
+                    } else {
+
+                        await createConversation(
+                            librarianId
+                        );
+
+                    }
 
                 }
-
-            });
+            );
 
         });
 
 }
+
+
+function openAiChat() {
+
+    activeChatType = "ai";
+
+    activeId = null;
+
+    MESSAGES = [];
+
+    const header =
+        document.getElementById("chatHeader");
+
+    header.innerHTML = `
+
+        <div
+            class="av"
+            style="
+                width:38px;
+                height:38px;
+                border-radius:50%;
+                background:var(--accent);
+                color:#fff;
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:600
+            ">
+
+            🤖
+
+        </div>
+
+        <div>
+
+            <div class="fw-semibold">
+                AI Assistant
+            </div>
+
+            <div class="small text-muted-2">
+                Ask me anything
+            </div>
+
+        </div>
+
+    `;
+
+    const input =
+        document.getElementById("msgInput");
+
+    const button =
+        document.getElementById("sendBtn");
+
+    input.disabled = false;
+
+    button.disabled = false;
+
+    input.placeholder =
+        "Ask me anything...";
+
+    document.getElementById("messages").innerHTML = `
+
+        <div class="d-flex flex-column
+                    align-items-center
+                    justify-content-center
+                    h-100
+                    text-center">
+
+            <div style="font-size: 2rem;">
+                🤖
+            </div>
+
+            <div class="text-muted-2 mt-2">
+
+                Hi! I'm your AI Assistant.
+                <br>
+                Ask me anything.
+
+            </div>
+
+        </div>
+
+    `;
+
+    renderLibrarians();
+
+    input.focus();
+
+}
+
+
+
 
 
 async function createConversation(librarianId) {
@@ -597,13 +769,22 @@ async function loadMessages(conversationId) {
 
 function renderActive() {
 
-    const conversation =
-        THREADS.find(
-            x => x.conversationId === activeId
-        );
-
     const header =
         document.getElementById("chatHeader");
+
+    if (activeChatType === "ai") {
+
+        openAiChat();
+
+        return;
+    }
+
+    const conversation =
+        THREADS.find(
+            x =>
+                String(x.conversationId) ===
+                String(activeId)
+        );
 
     if (!conversation) {
 
@@ -612,6 +793,12 @@ function renderActive() {
                 Select a conversation
             </span>
         `;
+
+        document.getElementById("msgInput").disabled =
+            true;
+
+        document.getElementById("sendBtn").disabled =
+            true;
 
         return;
     }
@@ -728,7 +915,27 @@ async function sendMsg() {
     const text =
         input.value.trim();
 
-    if (!text || !activeId)
+    if (!text)
+        return;
+
+
+    // =========================
+    // AI CHAT
+    // =========================
+
+    if (activeChatType === "ai") {
+
+        await sendAiMessage(text);
+
+        return;
+    }
+
+
+    // =========================
+    // LIBRARIAN CHAT
+    // =========================
+
+    if (!activeId)
         return;
 
     try {
@@ -743,7 +950,8 @@ async function sendMsg() {
 
         input.value = "";
 
-    } catch (error) {
+    }
+    catch (error) {
 
         console.error(
             "Failed to send message:",
@@ -753,6 +961,179 @@ async function sendMsg() {
     }
 
 }
+
+async function sendAiMessage(text) {
+
+    const input =
+        document.getElementById("msgInput");
+
+    const messages =
+        document.getElementById("messages");
+
+
+    // Display user's message
+    messages.innerHTML += `
+
+        <div class="chat-msg me">
+
+            <div class="bubble">
+
+                ${text}
+
+                <div class="time">
+                    ${formatMessageTime(
+        new Date()
+    )}
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    input.value = "";
+
+    messages.innerHTML += `
+
+        <div
+            class="chat-msg them"
+            id="aiTyping">
+
+            <div class="bubble">
+
+                AI is thinking...
+
+            </div>
+
+        </div>
+
+    `;
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE_URL}/AIChat`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: text
+                    })
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `AI request failed: ${response.status}`
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const typing =
+            document.getElementById(
+                "aiTyping"
+            );
+
+        if (typing) {
+
+            typing.outerHTML = `
+
+                <div class="chat-msg them">
+
+                    <div class="bubble">
+
+                        ${formatAiMessage(
+                data.message
+            )}
+
+                        <div class="time">
+                            ${formatMessageTime(
+                new Date()
+            )}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+        messages.scrollTop =
+            messages.scrollHeight;
+
+    }
+    catch (error) {
+
+        console.error(
+            "AI chat error:",
+            error
+        );
+
+        const typing =
+            document.getElementById(
+                "aiTyping"
+            );
+
+        if (typing) {
+
+            typing.innerHTML = `
+
+                <div class="bubble">
+
+                    Sorry, I couldn't connect
+                    to the AI assistant.
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+}
+
+
+function formatAiMessage(text) {
+
+    return text
+        .replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        )
+        .replace(
+            /^### (.*)$/gm,
+            "<h4>$1</h4>"
+        )
+        .replace(
+            /\n/g,
+            "<br>"
+        );
+
+}
+
+
 
 document
     .getElementById("composer")
