@@ -43,6 +43,15 @@ const statusMap = {
     5: "Cancelled"
 };
 
+const borrowStatusOptions = [
+    "Pending",
+    "Approved",
+    "Borrowed",
+    "Returned",
+    "Overdue",
+    "Cancelled"
+];
+
 // ---- shared helpers (mirror admin.js style) ----
 
 function fmtDateTime(value) {
@@ -357,16 +366,48 @@ async function paneBorrowings(){
     wireToolbar("borrowings"); wireSort("borrowings","borrowedDate");
     $$("[data-edit-bor]").forEach(b=>b.addEventListener("click",()=>{
       const r = rows.find(x=>x.id===b.dataset.editBor);
-      openStatusEditor(`Borrowing — ${r.bookTitle}`, r.status, ["Pending","Approved","Returned","Overdue"], async(v)=>{
-        await window.api.setBorrowingStatus(r.id, v); toast("Status updated"); renderPane("borrowings");
-      });
+        openStatusEditor(
+            `Borrowing — ${r.bookTitle}`,
+            r.status,
+            [
+                "Pending",
+                "Approved",
+                "Borrowed",
+                "Returned",
+                "Overdue",
+                "Cancelled"
+            ],
+            async (v) => {
+                await window.api.setBorrowingStatus(r.id, v);
+
+                toast("Status updated");
+
+                renderPane("borrowings");
+            }
+        );
     }));
   },0);
   return html;
 }
-function openStatusEditor(title, current, options, onSave){
-  const body = field("Status",`<select class="form-select" name="status">${options.map(o=>`<option ${o===current?'selected':''}>${o}</option>`).join("")}</select>`);
-  openForm(title, body, async()=>{ const o=formToObj(); await onSave(o.status); });
+function openStatusEditor(title, current, options, onSave) {
+    const body = field(
+        "Status",
+        `
+        <select class="form-select" name="status">
+            ${options.map(o => `
+                <option ${o === current ? "selected" : ""}>
+                    ${o}
+                </option>
+            `).join("")}
+        </select>
+        `
+    );
+
+    openForm(title, body, async () => {
+        const o = formToObj();
+
+        await onSave(o.status);
+    });
 }
 
 // ---- RESERVATIONS (status updates, no status column) ----
@@ -929,12 +970,13 @@ document.addEventListener("DOMContentLoaded", async ()=>{
   }));
   $("#sideToggle")?.addEventListener("click", ()=>{ $("#sidebar").classList.toggle("open"); $("#scrim").classList.toggle("show"); });
   $("#scrim")?.addEventListener("click", ()=>{ $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); });
-  $("#logoutBtn")?.addEventListener("click", async e=>{
-    e.preventDefault();
-    localStorage.removeItem("lumen_librarian");
-    await window.api.logout();
-    location.href = "/site/index.html";
-  });
+    $("#logoutBtn")?.addEventListener("click", async e => {
+        e.preventDefault();
+
+        localStorage.removeItem("lumen_librarian");
+
+        window.location.href = "/Account/Logout";
+    });
   window.addEventListener("hashchange", ()=>renderPane(currentPane()));
   renderPane(currentPane());
 });

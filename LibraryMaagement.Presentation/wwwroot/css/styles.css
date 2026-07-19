@@ -347,3 +347,6 @@ table.admin-table .btn-sm{padding:.25rem .55rem;font-size:.8rem;border-radius:8p
 .custom-toast.error .toast-icon {background: #e74c3c;}
 .toast-message {flex: 1;}
 .custom-toast.info {background: #0d6efd;}
+
+.logout-form {margin: 0; padding: 0;}
+.logout-form .side-link { width: 100%; border: none; background: none; text-align: left; cursor: pointer; font: inherit; }
