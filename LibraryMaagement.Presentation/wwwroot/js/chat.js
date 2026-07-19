@@ -8,6 +8,22 @@ function getAccessToken() {
         ?.split("=")[1];
 }
 
+
+const AI_SUGGESTIONS = [
+    {
+        icon: "📚",
+        text: "Recommend me some interesting fantasy books"
+    },
+    {
+        icon: "⚔️",
+        text: "Suggest some exciting adventure books"
+    },
+    {
+        icon: "🌙",
+        text: "Find me a dark and mysterious book"
+    }
+];
+
 const connection = new signalR.HubConnectionBuilder()
     .withUrl("http://localhost:5156/chatHub", {
         accessTokenFactory: () => getAccessToken()
@@ -480,6 +496,82 @@ function renderLibrarians() {
 }
 
 
+function renderAiWelcome() {
+
+    const messages =
+        document.getElementById("messages");
+
+    messages.innerHTML = `
+
+        <div class="ai-welcome">
+
+            <div class="ai-welcome-icon">
+                🤖
+            </div>
+
+            <h2>
+                Hi! I'm your AI Assistant
+            </h2>
+
+            <p class="ai-welcome-text">
+                I can help you discover books,
+                explore genres, learn about authors,
+                and find your next great read.
+            </p>
+
+            <p class="ai-welcome-question">
+                How can I help you today?
+            </p>
+
+            <div class="ai-suggestions">
+
+                ${AI_SUGGESTIONS.map(
+        suggestion => `
+
+                    <button
+                        class="ai-suggestion"
+                        data-question="${suggestion.text}">
+
+                        <span class="ai-suggestion-icon">
+                            ${suggestion.icon}
+                        </span>
+
+                        <span>
+                            ${suggestion.text}
+                        </span>
+
+                    </button>
+
+                `
+    ).join("")}
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    document
+        .querySelectorAll(".ai-suggestion")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const question =
+                        button.dataset.question;
+
+                    sendAiMessage(question);
+
+                }
+            );
+
+        });
+
+}
+
 function attachThreadEvents() {
 
     document
@@ -555,6 +647,7 @@ function openAiChat() {
 
     AI_HISTORY = [];
 
+
     const header =
         document.getElementById("chatHeader");
 
@@ -585,12 +678,13 @@ function openAiChat() {
             </div>
 
             <div class="small text-muted-2">
-                Ask me anything
+                Your library companion
             </div>
 
         </div>
 
     `;
+
 
     const input =
         document.getElementById("msgInput");
@@ -603,39 +697,16 @@ function openAiChat() {
     button.disabled = false;
 
     input.placeholder =
-        "Ask me anything...";
+        "Ask me anything about books...";
 
-    document.getElementById("messages").innerHTML = `
 
-        <div class="d-flex flex-column
-                    align-items-center
-                    justify-content-center
-                    h-100
-                    text-center">
-
-            <div style="font-size: 2rem;">
-                🤖
-            </div>
-
-            <div class="text-muted-2 mt-2">
-
-                Hi! I'm your AI Assistant.
-                <br>
-                Ask me anything.
-
-            </div>
-
-        </div>
-
-    `;
+    renderAiWelcome();
 
     renderLibrarians();
 
     input.focus();
 
 }
-
-
 
 
 
