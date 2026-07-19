@@ -38,7 +38,17 @@
 
             <div class="side-section">Session</div>
             <a class="side-link" href="http://localhost:5136"><span class="side-ico">↩</span> Back to Site</a>
-            <a class="side-link" href="http://localhost:5136/account/logout" id="logoutBtn"><span class="side-ico">⎋</span> Logout</a>
+
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post"
+                  class="logout-form">
+
+                <button type="submit" class="side-link">
+                    <span class="side-ico">⎋</span> Logout
+                </button>
+
+            </form>
         </aside>
 
         <main class="admin-main">

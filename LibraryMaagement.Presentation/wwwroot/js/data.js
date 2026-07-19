@@ -689,18 +689,23 @@ Object.assign(window.api, {
         }));
     },
     async setBorrowingStatus(id, status) {
-
-        return await request(`/Borrowing/${id}`, {
+        const statusValues = {
+            Pending: 0,
+            Approved: 1,
+            Borrowed: 2,
+            Returned: 3,
+            Overdue: 4,
+            Cancelled: 5
+        };
+        return request(`/Borrowing/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                returnedDate: null,
-                bookStatus: Number(status)
+                bookStatus: statusValues[status]
             })
         });
-
     },
     async getSalaryPayments() { await delay(140); return await request("/Payment/librarians"); },
 
