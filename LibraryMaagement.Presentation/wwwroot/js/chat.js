@@ -263,6 +263,7 @@ let LIBRARIANS = [];
 let activeId = null;
 let MESSAGES = [];
 let activeChatType = null; // "ai" or "librarian"
+let AI_HISTORY = []; // Store AI conversation history
 
 
 async function startChatConnection() {
@@ -551,6 +552,8 @@ function openAiChat() {
     activeId = null;
 
     MESSAGES = [];
+
+    AI_HISTORY = [];
 
     const header =
         document.getElementById("chatHeader");
@@ -978,12 +981,10 @@ async function sendAiMessage(text) {
 
             <div class="bubble">
 
-                ${text}
+                ${escapeHtml(text)}
 
                 <div class="time">
-                    ${formatMessageTime(
-        new Date()
-    )}
+                    ${formatMessageTime(new Date())}
                 </div>
 
             </div>
@@ -994,6 +995,8 @@ async function sendAiMessage(text) {
 
     input.value = "";
 
+
+    // Show typing indicator
     messages.innerHTML += `
 
         <div
@@ -1028,7 +1031,11 @@ async function sendAiMessage(text) {
                     },
 
                     body: JSON.stringify({
-                        message: text
+
+                        message: text,
+
+                        history: AI_HISTORY
+
                     })
 
                 }
@@ -1048,10 +1055,35 @@ async function sendAiMessage(text) {
             await response.json();
 
 
+        const aiText =
+            data.message;
+
+
+        // Add user's message to history
+        AI_HISTORY.push({
+
+            role: "user",
+
+            content: text
+
+        });
+
+
+        // Add AI's answer to history
+        AI_HISTORY.push({
+
+            role: "assistant",
+
+            content: aiText
+
+        });
+
+
         const typing =
             document.getElementById(
                 "aiTyping"
             );
+
 
         if (typing) {
 
@@ -1062,7 +1094,7 @@ async function sendAiMessage(text) {
                     <div class="bubble">
 
                         ${formatAiMessage(
-                data.message
+                aiText
             )}
 
                         <div class="time">
@@ -1090,10 +1122,12 @@ async function sendAiMessage(text) {
             error
         );
 
+
         const typing =
             document.getElementById(
                 "aiTyping"
             );
+
 
         if (typing) {
 
@@ -1115,17 +1149,38 @@ async function sendAiMessage(text) {
 }
 
 
+function escapeHtml(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+
+}
+
+
 function formatAiMessage(text) {
 
-    return text
-        .replace(
-            /\*\*(.*?)\*\*/g,
-            "<strong>$1</strong>"
-        )
+    return escapeHtml(text)
+
         .replace(
             /^### (.*)$/gm,
             "<h4>$1</h4>"
         )
+
+        .replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        )
+
+        .replace(
+            /\*(.*?)\*/g,
+            "<em>$1</em>"
+        )
+
         .replace(
             /\n/g,
             "<br>"
