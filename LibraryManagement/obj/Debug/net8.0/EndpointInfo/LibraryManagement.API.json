@@ -2490,11 +2490,32 @@
   },
   "components": {
     "schemas": {
+      "AIChatMessage": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AIChatRequest": {
         "type": "object",
         "properties": {
           "message": {
             "type": "string",
+            "nullable": true
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AIChatMessage"
+            },
             "nullable": true
           }
         },

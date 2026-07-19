@@ -42,21 +42,42 @@ namespace LibraryManagement.API.Controllers
             var url =
     $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={apiKey}";
 
+            var contents = new List<object>();
+
+            foreach (var historyMessage in request.History)
+            {
+                contents.Add(new
+                {
+                    role = historyMessage.Role == "assistant"
+                        ? "model"
+                        : "user",
+
+                    parts = new[]
+                    {
+            new
+            {
+                text = historyMessage.Content
+            }
+        }
+                });
+            }
+
+            contents.Add(new
+            {
+                role = "user",
+
+                parts = new[]
+                {
+        new
+        {
+            text = request.Message
+        }
+    }
+            });
+
             var requestBody = new
             {
-                contents = new[]
-                {
-                    new
-                    {
-                        parts = new[]
-                        {
-                            new
-                            {
-                                text = request.Message
-                            }
-                        }
-                    }
-                }
+                contents = contents
             };
 
             var json =
