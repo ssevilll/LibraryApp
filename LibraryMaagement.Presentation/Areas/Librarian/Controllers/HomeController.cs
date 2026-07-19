@@ -9,5 +9,10 @@ namespace LibraryManagement.Presentation.Areas.Librarian.Controllers
         {
             return View();
         }
+
+        public IActionResult Chat()
+        {
+            return View();
+        }
     }
 }

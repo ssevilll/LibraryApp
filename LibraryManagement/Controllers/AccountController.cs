@@ -30,7 +30,8 @@ namespace LibraryManagement.API.Controllers
         BorrowingService borrowingService,
         IRepository<Subscriber> subscriberRepository,
         IRepository<EmailVerification> emailVerificationRepository,
-        IRepository<Borrowing> borrowingRepository
+        IRepository<Borrowing> borrowingRepository,
+        IRepository<Librarian> librarianRepository
         ) : BaseController
     {
 
@@ -475,5 +476,40 @@ namespace LibraryManagement.API.Controllers
                 Message = "Account deleted successfully."
             });
         }
+
+        [Authorize]
+        [HttpGet("me")]
+        public async Task<IActionResult> GetCurrentUser()
+        {
+            var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
+            if (User.IsInRole("LIBRARIAN"))
+            {
+                var librarian = await librarianRepository.GetByFilterAsync(x => x.UserId == user.Id);
+                return Ok(new
+                {
+                    id = user.Id,
+                    name = user.FullName,
+                    email = user.Email,
+                    role = "Librarian",
+                    libraryId = librarian.LibraryId
+                });
+            }
+            else
+            {
+                return Ok(new
+                {
+                    id = user.Id,
+                    name = user.FullName,
+                    email = user.Email,
+                    role = "Member"
+                });
+            }
+        }
+
+
     }
 }

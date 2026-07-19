@@ -8,6 +8,32 @@ const state = {
   libraries:[],
 };
 
+let librarianMessages = [];
+
+let currentLibrarianUserId = null;
+
+async function loadCurrentLibrarianUser() {
+
+    const response = await fetch(
+        "http://localhost:5156/api/Account/me",
+        {
+            headers: {
+                Authorization: `Bearer ${getAccessToken()}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load current user.");
+    }
+
+    const user = await response.json();
+
+    currentLibrarianUserId = user.id;
+
+    return user;
+}
+
 const statusMap = {
     0: "Pending",
     1: "Approved",
@@ -439,6 +465,386 @@ async function paneSalary(){
   return html;
 }
 
+// ---- CHAT ----
+async function paneChat() {
+
+    return `
+        <div class="chat-shell">
+
+    <aside class="chat-sidebar">
+        <div id="librarianThreads"></div>
+    </aside>
+
+    <section class="chat-main">
+
+        <div class="chat-header" id="librarianChatHeader">
+            <span class="text-muted-2">
+                Select a conversation
+            </span>
+        </div>
+
+        <div
+            class="chat-messages"
+            id="librarianMessages">
+        </div>
+
+        <form
+            class="chat-composer"
+            id="librarianComposer">
+
+            <input
+                class="form-control"
+                id="librarianMsgInput"
+                placeholder="Type a message..."
+                disabled />
+
+            <button
+                class="btn btn-accent"
+                id="librarianSendBtn"
+                disabled>
+
+                Send
+
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+    `;
+}
+
+let librarianConnection = null;
+let librarianActiveConversationId = null;
+
+async function startLibrarianChat() {
+
+    if (librarianConnection) {
+        return;
+    }
+
+    librarianConnection = new signalR.HubConnectionBuilder()
+        .withUrl("http://localhost:5156/chatHub", {
+            accessTokenFactory: () => getAccessToken()
+        })
+        .withAutomaticReconnect()
+        .build();
+
+    librarianConnection.on(
+        "ReceiveMessage",
+        async message => {
+
+            console.log(
+                "Librarian received:",
+                message
+            );
+
+            if (
+                String(message.conversationId) ===
+                String(librarianActiveConversationId)
+            ) {
+
+                if (
+                    !librarianMessages.some(
+                        x => x.id === message.id
+                    )
+                ) {
+
+                    librarianMessages.push(message);
+
+                    librarianMessages.sort(
+                        (a, b) =>
+                            new Date(a.sentAt) -
+                            new Date(b.sentAt)
+                    );
+
+                    renderLibrarianMessages(
+                        librarianMessages
+                    );
+
+                }
+
+            }
+
+            await loadLibrarianConversations();
+
+        }
+    );
+    try {
+
+        await librarianConnection.start();
+
+        console.log("Librarian connected to ChatHub");
+
+    } catch (error) {
+
+        console.error(
+            "Librarian SignalR connection failed:",
+            error
+        );
+
+    }
+}
+
+async function loadLibrarianConversations() {
+
+    const response = await fetch(
+        "http://localhost:5156/api/Chat/conversations",
+        {
+            headers: {
+                Authorization: `Bearer ${getAccessToken()}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+
+        console.error(
+            "Failed to load conversations:",
+            response.status
+        );
+
+        return;
+    }
+
+    const conversations =
+        await response.json();
+
+    renderLibrarianConversations(conversations);
+}
+
+function renderLibrarianConversations(conversations) {
+
+    const container =
+        document.getElementById("librarianThreads");
+
+    if (!container) return;
+
+    if (!conversations.length) {
+
+        container.innerHTML = `
+            <div class="p-3 text-muted-2">
+                No conversations yet.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        conversations.map(c => `
+
+            <div
+                class="thread ${c.conversationId === librarianActiveConversationId
+                ? "active"
+                : ""
+            }"
+                data-id="${c.conversationId}">
+
+                <div class="av">
+                    ${getInitials(c.otherUserName)}
+                </div>
+
+                <div style="min-width:0;flex:1">
+
+                    <div class="nm">
+                        ${c.otherUserName}
+                    </div>
+
+                    <div class="pv">
+                        ${c.lastMessage || "No messages yet"}
+                    </div>
+
+                </div>
+
+                ${c.unreadCount > 0
+                ? `<span class="un">${c.unreadCount}</span>`
+                : ""
+            }
+
+            </div>
+
+        `).join("");
+
+    container
+        .querySelectorAll(".thread")
+        .forEach(thread => {
+
+            thread.addEventListener("click", () => {
+
+                loadLibrarianMessages(
+                    thread.dataset.id
+                );
+
+            });
+
+        });
+}
+function getInitials(name) {
+
+    if (!name) return "?";
+
+    return name
+        .split(" ")
+        .map(x => x[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+}
+
+async function markLibrarianConversationAsRead(conversationId) {
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:5156/api/Chat/conversations/${conversationId}/read`,
+            {
+                method: "PUT",
+                headers: {
+                    Authorization: `Bearer ${getAccessToken()}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            console.error(
+                "Failed to mark conversation as read:",
+                response.status
+            );
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Error marking conversation as read:",
+            error
+        );
+
+    }
+}
+
+async function loadLibrarianMessages(conversationId) {
+
+    librarianActiveConversationId = conversationId;
+
+    const response = await fetch(
+        `http://localhost:5156/api/Chat/conversations/${conversationId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${getAccessToken()}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+
+        console.error(
+            "Failed to load messages:",
+            response.status
+        );
+
+        return;
+    }
+
+    const messages = await response.json();
+
+    librarianMessages = messages;
+
+    renderLibrarianMessages(librarianMessages);
+
+    const input =
+        document.getElementById("librarianMsgInput");
+
+    const button =
+        document.getElementById("librarianSendBtn");
+
+    if (input) input.disabled = false;
+    if (button) button.disabled = false;
+
+    // Mark messages as read
+    await markLibrarianConversationAsRead(conversationId);
+
+    // Refresh the sidebar so unread count becomes 0
+    await loadLibrarianConversations();
+}
+function renderLibrarianMessages(messages) {
+
+    const box =
+        document.getElementById("librarianMessages");
+
+    if (!box) return;
+
+    const myId =
+        String(state.me.id).toLowerCase();
+
+    box.innerHTML = messages.map(message => {
+
+        const isMine =
+            String(message.senderId).toLowerCase() === myId;
+
+        return `
+            <div class="chat-msg ${isMine ? "me" : "them"}">
+                <div class="bubble">
+                    <div>${message.text}</div>
+                    <div class="time">
+                        ${fmtDateTime(message.sentAt)}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    box.scrollTop = box.scrollHeight;
+}
+
+async function sendLibrarianMessage() {
+
+    const input =
+        document.getElementById("librarianMsgInput");
+
+    const text =
+        input.value.trim();
+
+    if (
+        !text ||
+        !librarianActiveConversationId
+    ) {
+        return;
+    }
+
+    if (
+        !librarianConnection ||
+        librarianConnection.state !== signalR.HubConnectionState.Connected
+    ) {
+        console.error("Librarian SignalR is not connected.");
+        return;
+    }
+
+    try {
+
+        await librarianConnection.invoke(
+            "SendMessage",
+            {
+                conversationId:
+                    librarianActiveConversationId,
+
+                text: text
+            }
+        );
+
+        input.value = "";
+
+    } catch (error) {
+
+        console.error(
+            "Failed to send librarian message:",
+            error
+        );
+
+    }
+
+}
 // ---- Router ----
 const PANES = {
   overview: paneOverview,
@@ -447,7 +853,8 @@ const PANES = {
   rooms: paneRooms,
   borrowings: paneBorrowings,
   reservations: paneReservations,
-  salary: paneSalary,
+    salary: paneSalary,
+    chat: paneChat
 };
 
 async function renderPane(name){
@@ -459,8 +866,35 @@ async function renderPane(name){
       <div class="skeleton" style="height:14px;width:70%;margin-bottom:8px"></div>
       <div class="skeleton" style="height:14px;width:55%"></div></div>`;
   try {
-    const html = await PANES[name]();
-    $("#paneMount").innerHTML = html;
+      const html = await PANES[name]();
+
+      $("#paneMount").innerHTML = html;
+
+      if (name === "chat") {
+          if (!state.me) {
+              state.me = await loadCurrentLibrarianUser();
+          }
+
+          await startLibrarianChat();
+
+          await loadLibrarianConversations();
+
+          const composer =
+              document.getElementById(
+                  "librarianComposer"
+              );
+
+          composer?.addEventListener(
+              "submit",
+              event => {
+
+                  event.preventDefault();
+
+                  sendLibrarianMessage();
+
+              }
+          );
+      }
   } catch(err){
     console.error(err);
     $("#paneMount").innerHTML = `<div class="admin-card p-4 text-danger">Something went wrong. ${err.message||err}</div>`;
@@ -471,12 +905,25 @@ async function renderPane(name){
 function currentPane(){ return (location.hash||"#overview").slice(1); }
 
 document.addEventListener("DOMContentLoaded", async ()=>{
-  state.me = window.api.currentLibrarian();
-  state.libraryId = state.me.libraryId;
-  state.libraries = await window.api.getLibraries();
-  state.libraryName = state.libraries.find(l=>l.id===state.libraryId)?.name || "My Branch";
-  $("#branchLabel").innerHTML = `<span class="d-block fw-semibold" style="color:#fff">${state.me.name}</span>${state.libraryName}`;
+    state.me = await loadCurrentLibrarianUser();
 
+    state.libraryId = state.me.libraryId;
+
+    state.libraries = await window.api.getLibraries();
+
+    state.libraryName =
+        state.libraries.find(
+            l => l.id === state.libraryId
+        )?.name || "My Branch";
+
+    $("#branchLabel").innerHTML = `
+    <span
+        class="d-block fw-semibold"
+        style="color:#fff">
+        ${state.me.name}
+    </span>
+    ${state.libraryName}
+`;
   $$(".admin-sidebar .side-link[data-pane]").forEach(a=>a.addEventListener("click", e=>{
     e.preventDefault(); renderPane(a.dataset.pane);
   }));

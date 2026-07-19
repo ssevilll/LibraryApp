@@ -15,39 +15,64 @@ const connection = new signalR.HubConnectionBuilder()
     .withAutomaticReconnect()
     .build();
 
-connection.on("ReceiveMessage", function (message) {
+connection.on("ReceiveMessage", async message => {
 
-    console.log("Received message:", message);
+    console.log("User received message:", message);
 
-    // If this message belongs to the currently open conversation
-    if (message.conversationId === activeId) {
+    const messageConversationId =
+        String(message.conversationId);
 
-        MESSAGES.push(message);
+    const currentConversationId =
+        activeId ? String(activeId) : null;
 
-        renderMessages();
-    }
+    // Message belongs to the currently open conversation
+    if (
+        currentConversationId &&
+        messageConversationId === currentConversationId
+    ) {
 
-    // Update the sidebar conversation preview
-    const conversation = THREADS.find(
-        x => x.conversationId === message.conversationId
-    );
-
-    if (conversation) {
-
-        conversation.lastMessage = message.text;
-        conversation.lastMessageTime = message.sentAt;
-
-        // If the message came from someone else,
-        // increase unread count only if this conversation is not open
+        // Add the real-time message directly
         if (
-            message.senderId !== getCurrentUserId() &&
-            message.conversationId !== activeId
+            !MESSAGES.some(
+                x => String(x.id) === String(message.id)
+            )
         ) {
-            conversation.unreadCount++;
+
+            MESSAGES.push(message);
+
+            MESSAGES.sort(
+                (a, b) =>
+                    new Date(a.sentAt) -
+                    new Date(b.sentAt)
+            );
+
+            renderMessages();
         }
 
-        renderThreads();
+        // Update sidebar preview without reloading the chat
+        const conversation =
+            THREADS.find(
+                x =>
+                    String(x.conversationId) ===
+                    messageConversationId
+            );
+
+        if (conversation) {
+
+            conversation.lastMessage =
+                message.text;
+
+            conversation.lastMessageTime =
+                message.sentAt;
+
+            renderLibrarians();
+        }
+
+        return;
     }
+
+    // Message belongs to another conversation
+    await loadConversations();
 
 });
 
@@ -264,24 +289,20 @@ async function loadConversations() {
         const response = await fetch(
             `${API_BASE_URL}/Chat/conversations`,
             {
-                method: "GET",
                 headers: {
-                    "Authorization": `Bearer ${getAccessToken()}`
+                    Authorization:
+                        `Bearer ${getAccessToken()}`
                 }
             }
         );
 
-        if (!response.ok) {
-
-            console.error(
-                "Failed to load conversations:",
-                response.status
-            );
-
+        if (!response.ok)
             return;
-        }
 
         THREADS = await response.json();
+
+        // Refresh only the librarian list
+        renderLibrarians();
 
     } catch (error) {
 
@@ -293,7 +314,6 @@ async function loadConversations() {
     }
 
 }
-
 
 async function loadLibrarians() {
 
@@ -340,10 +360,14 @@ function renderLibrarians() {
 
     if (!LIBRARIANS.length) {
 
-        container.innerHTML = emptyState(
-            "No librarians available.",
-            "💬"
-        );
+        container.innerHTML = `
+        <div class="p-4 text-muted-2 text-center">
+            <div style="font-size:2rem;">💬</div>
+            <div class="mt-2">
+                No librarians available.
+            </div>
+        </div>
+    `;
 
         return;
     }
@@ -421,7 +445,7 @@ function renderLibrarians() {
                 if (conversation) {
 
                     activeId =
-                        conversation.conversationId;
+                        String(conversation.conversationId);
 
                     renderLibrarians();
 
@@ -494,12 +518,12 @@ async function createConversation(librarianId) {
 
 async function loadMessages(conversationId) {
 
-    const messagesBox =
+    const box =
         document.getElementById("messages");
 
     try {
 
-        messagesBox.innerHTML = `
+        box.innerHTML = `
             <div class="text-muted-2 p-4">
                 Loading messages...
             </div>
@@ -508,8 +532,6 @@ async function loadMessages(conversationId) {
         const response = await fetch(
             `${API_BASE_URL}/Chat/conversations/${conversationId}`,
             {
-                method: "GET",
-
                 headers: {
                     "Authorization":
                         `Bearer ${getAccessToken()}`
@@ -524,16 +546,36 @@ async function loadMessages(conversationId) {
                 response.status
             );
 
-            messagesBox.innerHTML = `
-                <div class="text-muted-2 p-4">
-                    Failed to load messages.
-                </div>
-            `;
-
             return;
         }
 
-        MESSAGES = await response.json();
+        const apiMessages =
+            await response.json();
+
+        /*
+         * Merge API messages with messages that may have arrived
+         * through SignalR while this request was in progress.
+         */
+        const allMessages = [
+            ...MESSAGES,
+            ...apiMessages
+        ];
+
+        MESSAGES =
+            allMessages.filter(
+                (message, index, array) =>
+                    index === array.findIndex(
+                        x =>
+                            String(x.id) ===
+                            String(message.id)
+                    )
+            );
+
+        MESSAGES.sort(
+            (a, b) =>
+                new Date(a.sentAt) -
+                new Date(b.sentAt)
+        );
 
         renderActive();
 
@@ -541,7 +583,8 @@ async function loadMessages(conversationId) {
 
         await markAsRead(conversationId);
 
-    } catch (error) {
+    }
+    catch (error) {
 
         console.error(
             "Error loading messages:",
@@ -708,8 +751,8 @@ async function sendMsg() {
         );
 
     }
-}
 
+}
 
 document
     .getElementById("composer")
@@ -721,7 +764,6 @@ document
 
     });
 
-loadConversations();
 
 async function initializeChat() {
 

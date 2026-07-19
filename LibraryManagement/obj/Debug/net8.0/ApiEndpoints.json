@@ -59,6 +59,16 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.AccountController",
+    "Method": "GetCurrentUser",
+    "RelativePath": "api/Account/me",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.AccountController",
     "Method": "GetMyCurrentBooks",
     "RelativePath": "api/Account/my-current",
     "HttpMethod": "GET",
@@ -655,6 +665,22 @@
       {
         "Name": "id",
         "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ChatController",
+    "Method": "SendMessage",
+    "RelativePath": "api/Chat/messages",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "LibraryManagement.Business.DTOs.ChatDTOs.SendMessageDto",
         "IsRequired": true
       }
     ],
