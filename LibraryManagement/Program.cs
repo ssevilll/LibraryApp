@@ -5,6 +5,14 @@ using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
+var geminiKey = builder.Configuration["Gemini:ApiKey"];
+
+Console.WriteLine(
+    string.IsNullOrEmpty(geminiKey)
+        ? "GEMINI KEY NOT FOUND"
+        : "GEMINI KEY FOUND"
+);
+
 builder.Services.AddServices(config);
 
 var app = builder.Build();

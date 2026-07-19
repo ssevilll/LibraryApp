@@ -188,6 +188,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "LibraryManagement.API.Controllers.AIChatController",
+    "Method": "Ask",
+    "RelativePath": "api/AIChat",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LibraryManagement.Business.DTOs.AiDTOs.AIChatRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "LibraryManagement.API.Controllers.AmenityController",
     "Method": "GetAll",
     "RelativePath": "api/Amenity",
