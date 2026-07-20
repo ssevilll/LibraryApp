@@ -3,16 +3,56 @@
   "WorkspaceRootPath": "D:\\razdel c\\Desktop\\LibraryManagement\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\views\\account\\userprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\views\\account\\userprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\shelfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\shelfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\areas\\librarian\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\areas\\librarian\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymaagement.presentation\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}|LibraryMaagement.Presentation\\LibraryManagement.Presentation.csproj|solutionrelative:librarymaagement.presentation\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\borrowingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\borrowingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\announcementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\announcementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\aichatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\aichatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\adminstatisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\adminstatisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|d:\\razdel c\\desktop\\librarymanagement\\librarymanagement\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{150D6660-1B41-4ABE-BF16-A5EC20B5E201}|LibraryManagement\\LibraryManagement.API.csproj|solutionrelative:librarymanagement\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,40 +67,170 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "ShelfController.cs",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ShelfController.cs",
-              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\ShelfController.cs",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\ShelfController.cs",
-              "RelativeToolTip": "LibraryManagement\\Controllers\\ShelfController.cs",
-              "ViewState": "AgIAAPsAAAAAAAAAAAAqwBUBAAABAAAAAAAAAA==",
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Areas\\Librarian\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-20T07:46:19.021Z",
+              "WhenOpened": "2026-07-20T08:32:08.525Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "styles.css",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
-              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
-              "RelativeToolTip": "LibraryMaagement.Presentation\\wwwroot\\css\\styles.css",
-              "ViewState": "AgIAAOcAAAAAAAAAAAAswAIBAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-07-20T07:44:26.798Z",
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Views\\Account\\AccessDenied.cshtml",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Views\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAuwNsAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-20T08:25:24.528Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "UserProfile.cshtml",
-              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Views\\Account\\UserProfile.cshtml",
-              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Views\\Account\\UserProfile.cshtml",
-              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Views\\Account\\UserProfile.cshtml",
-              "RelativeToolTip": "LibraryMaagement.Presentation\\Views\\Account\\UserProfile.cshtml",
-              "ViewState": "AgIAANUCAAAAAAAAAAAAwOUCAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-20T07:39:32.72Z",
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAcwLYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:24:46.798Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\appsettings.Development.json",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\appsettings.Development.json",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-20T08:22:39.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Program.cs",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Program.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Program.cs",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Program.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAgwFgAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:15:56.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "LibraryMaagement.Presentation\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryMaagement.Presentation\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "LibraryMaagement.Presentation\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAQwFgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:13:10.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BorrowingController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BorrowingController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\BorrowingController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BorrowingController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\BorrowingController.cs",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAYwCcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:10:45.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BooksController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BooksController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\BooksController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\BooksController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\BooksController.cs",
+              "ViewState": "AgIAAKoBAAAAAAAAAAAAACABAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:06:25.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AuthorsController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AuthorsController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AuthorsController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AuthorsController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AuthorsController.cs",
+              "ViewState": "AgIAAMIAAAAAAAAAAAAswKEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:05:54.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AnnouncementController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AnnouncementController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AnnouncementController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AnnouncementController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AnnouncementController.cs",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAkwF4AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:05:18.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AIChatController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AIChatController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AIChatController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AIChatController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AIChatController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T08:04:21.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AdminStatisticsController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AdminStatisticsController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AdminStatisticsController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AdminStatisticsController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AdminStatisticsController.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAwE4AAABkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T07:59:54.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "LibraryManagement\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\razdel c\\Desktop\\LibraryManagement\\LibraryManagement\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "LibraryManagement\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAKMBAAAAAAAAAAAUwP4BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T07:59:29.284Z",
               "EditorCaption": ""
             },
             {

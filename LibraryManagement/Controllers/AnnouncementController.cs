@@ -25,6 +25,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateAnnouncement([FromBody] AnnouncementCreateDto createDto)
         {
@@ -70,7 +71,7 @@ namespace LibraryManagement.API.Controllers
                 new { id = announcement.Id },
                 ResponseModelHelper.CreateSuccessResponse(dto));
         }
-
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAnnouncement(Guid id)
         {
@@ -91,6 +92,7 @@ namespace LibraryManagement.API.Controllers
             }));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateAnnouncement(Guid id, [FromBody] AnnouncementUpdateDto updateDto)
         {

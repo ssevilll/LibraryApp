@@ -1,5 +1,6 @@
 ﻿using LibraryManagement.Business.DTOs.StatisticsDTOs.AdminStatisticsDTOs;
 using LibraryManagement.Business.Helpers;
+using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +17,7 @@ namespace LibraryManagement.API.Controllers
         IRepository<Payment> paymentRepository
     ) : BaseController
     {
+        [Authorize(Roles = "ADMIN")]
         [HttpGet]
         public async Task<IActionResult> GetStatistics()
         {
@@ -28,17 +30,17 @@ namespace LibraryManagement.API.Controllers
 
             var booksReserved = await borrowings
                 .Where(x =>
-                    x.BookStatus != DataAccess.Enums.BorrowStatus.Cancelled &&
-                    x.BookStatus != DataAccess.Enums.BorrowStatus.Pending)
+                    x.BookStatus != BorrowStatus.Cancelled &&
+                    x.BookStatus != BorrowStatus.Pending)
                 .CountAsync();
 
             var pendingBorrows = await borrowings
                 .CountAsync(x =>
-                    x.BookStatus == DataAccess.Enums.BorrowStatus.Pending);
+                    x.BookStatus == BorrowStatus.Pending);
 
             var overdueBooks = await borrowings
                 .CountAsync(x =>
-                    x.BookStatus == DataAccess.Enums.BorrowStatus.Overdue);
+                    x.BookStatus == BorrowStatus.Overdue);
 
             var activeMembers = await userRepository
                 .Query()
@@ -51,12 +53,12 @@ namespace LibraryManagement.API.Controllers
 
             var paymentsCollected = await paymentRepository
                 .Query()
-                .Where(x => x.Type == DataAccess.Enums.PaymentType.Loan)
+                .Where(x => x.Type == PaymentType.Loan)
                 .SumAsync(x => x.Amount);
 
             var mostReservedGenre = await borrowingRepository
                 .Query()
-                .Where(x => x.BookStatus != DataAccess.Enums.BorrowStatus.Cancelled || x.BookStatus == DataAccess.Enums.BorrowStatus.Pending)
+                .Where(x => x.BookStatus == BorrowStatus.Borrowed || x.BookStatus == BorrowStatus.Returned)
                 .Include(x => x.Book)
                     .ThenInclude(x => x.Genres)
                 .SelectMany(x => x.Book.Genres)
@@ -73,7 +75,8 @@ namespace LibraryManagement.API.Controllers
             var monthlyData = await borrowings
                 .Where(x =>
                     x.BorrowedDate.HasValue &&
-                    x.BorrowedDate.Value >= startMonth)
+                    x.BorrowedDate.Value >= startMonth &&
+                    (x.BookStatus == BorrowStatus.Borrowed || x.BookStatus == BorrowStatus.Returned))
                 .GroupBy(x => new
                 {
                     x.BorrowedDate!.Value.Year,

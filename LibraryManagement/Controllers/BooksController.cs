@@ -72,12 +72,28 @@ namespace LibraryManagement.API.Controllers
             }
 
             var result = mapper.Map<BookReturnDto>(book);
-            result.AuthorName = authorRepository.GetByIdAsync(book.AuthorId).Result?.Name;
-            result.LibraryName = libraryRepository.GetByIdAsync(book.LibraryId).Result?.Name;
+            var author =await authorRepository.GetByIdAsync(book.AuthorId);
+            if (author == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Author not found."));
+            }
+            result.AuthorName = author.Name;
+
+            var library = await libraryRepository.GetByIdAsync(book.LibraryId);
+            if (library == null)
+            {
+                return NotFound(
+                    ResponseModelHelper.CreateNotFoundResponse<string>(
+                        "Library not found."));
+            }
+            result.LibraryName = library.Name;
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateBook([FromForm] BookCreateDto book)
         {
@@ -169,6 +185,7 @@ namespace LibraryManagement.API.Controllers
                 ResponseModelHelper.CreateSuccessResponse(response));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBook(Guid id, [FromForm] BookUpdateDto book)
         {
@@ -269,6 +286,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(response));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBook(Guid id)
         {
