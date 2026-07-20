@@ -94,7 +94,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(reservationDtos);
         }
 
-
+        [Authorize(Roles = "ADMIN,LIBRARIAN")]
         [HttpGet]
         public async Task<IActionResult> GetAllReservations()
         {

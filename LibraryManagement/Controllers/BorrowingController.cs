@@ -53,14 +53,14 @@ namespace LibraryManagement.API.Controllers
                 b => b.Id == id,
                 q => q.Include(x => x.Book));
 
-            mapper.Map(borrowingDto, existingBorrowing);
-
             if (existingBorrowing == null)
             {
                 return NotFound(
                     ResponseModelHelper.CreateNotFoundResponse<string>(
                         "Borrowing record not found."));
             }
+
+            mapper.Map(borrowingDto, existingBorrowing);
 
 
             var user = await userManager.FindByIdAsync(existingBorrowing.UserId);

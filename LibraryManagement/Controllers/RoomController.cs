@@ -4,6 +4,7 @@ using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Concretes;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace LibraryManagement.API.Controllers
@@ -43,6 +44,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(roomDto);
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateRoom([FromBody] StudyRoomCreateDto dto)
         {
@@ -92,6 +94,7 @@ namespace LibraryManagement.API.Controllers
                 mapper.Map<StudyRoomReturnDto>(room));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateRoom(Guid id, [FromBody] StudyRoomUpdateDto dto)
         {
@@ -140,6 +143,7 @@ namespace LibraryManagement.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteRoom(Guid id)
         {

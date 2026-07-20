@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using LibraryManagement.Business.DTOs.LibraryDTOs;
 using LibraryManagement.Business.DTOs.ReservationDTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.Presentation.Controllers;
@@ -54,6 +55,7 @@ public class RoomsController : Controller
         return Content(await response.Content.ReadAsStringAsync(), "application/json");
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Reserve()
     {

@@ -1,5 +1,6 @@
 ﻿using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using System.Net.Http.Json;
@@ -240,6 +241,7 @@ namespace LibraryManagement.Presentation.Controllers
             return View(model);
         }
 
+        [Authorize]
         public IActionResult UserProfile()
         {
             return View();

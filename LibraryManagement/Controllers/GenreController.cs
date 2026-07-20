@@ -2,6 +2,7 @@
 using LibraryManagement.Business.DTOs.GenreDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.API.Controllers
@@ -22,6 +23,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateGenre([FromBody] GenreCreateDto dto)
         {
@@ -43,6 +45,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateGenre(Guid id, [FromBody] GenreUpdateDto dto)
         {
@@ -73,6 +76,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteGenre(Guid id)
         {
