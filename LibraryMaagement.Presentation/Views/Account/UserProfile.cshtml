@@ -998,24 +998,29 @@
             return;
         }
 
-        try {
+            try {
 
-            await request("/Account/delete", {
-                method: "DELETE"
-            });
+        await request("/Account/delete", {
+            method: "DELETE"
+        });
 
-            toast("Account deleted");
+        // Clear AccessToken and RefreshToken cookies
+        await fetch("/Account/Logout", {
+            method: "POST"
+        });
 
-            localStorage.removeItem("token");
+        localStorage.removeItem("token");
 
-            setTimeout(() => {
-                location.href = "/";
-            }, 700);
+        toast("Account deleted");
 
-        }
-        catch (err) {
-            toast(err.message, "danger");
-        }
+        setTimeout(() => {
+            location.href = "/";
+        }, 700);
+
+    }
+    catch (err) {
+        toast(err.message, "danger");
+    }
     });
       // preload counts for sidebar badges
           Promise.all([

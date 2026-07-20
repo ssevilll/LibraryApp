@@ -1,9 +1,9 @@
 wwwroot\css\styles.css
 wwwroot\favicon.ico
+wwwroot\js\admin.js
 wwwroot\js\books.js
 wwwroot\js\chat.js
 wwwroot\js\common.js
 wwwroot\js\data.js
 wwwroot\js\Home.js
 wwwroot\js\librarian.js
-wwwroot\js\admin.js

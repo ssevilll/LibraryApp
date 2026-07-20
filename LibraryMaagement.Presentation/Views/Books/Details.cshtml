@@ -266,47 +266,73 @@
 </div>
 
 <div class="container section">
-    <div class="section-title"><h3 class="mb-0">More books like this</h3></div>
-    <div class="row g-3" id="related-mount">
-        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                <div class="row g-4">
-                    @foreach (var b in Model.RecommendedBooks)
-                    {
-                        <div class="card-lib book-card h-100">
-                            <div class="cover">
-                                <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)"
-                                     alt="@b.Title"
-                                     loading="lazy" />
-                            </div>
-                            <a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id" class="body" style="color:inherit">
-                                <div class="title">@b.Title</div>
-                                <div class="author">@b.Description</div>
-                                <div class="meta">
-                                    <span class="text-warning">
-                                        @{
-                                            int fullStars = (int)Math.Floor(b.Rating);
-                                            bool halfStar = (double)(b.Rating - fullStars) >= 0.5;
-                                        }
+    <div class="section-title">
+        <h3 class="mb-0">More books like this</h3>
+    </div>
 
-                                        @for (int i = 0; i < fullStars; i++)
-                                        {
-                                            <text>★</text>
-                                        }
+    <div class="recommended-books-scroll" id="related-mount">
+        @foreach (var b in Model.RecommendedBooks)
+        {
+            <div class="recommended-book-item">
 
-                                        @if (halfStar)
-                                        {
-                                            <text>☆</text>
-                                        }
+                <div class="card-lib book-card h-100">
 
-                                        <span class="text-dark ms-1">@b.Rating.ToString("0.0")</span>
-                                    </span>
-                                    <span class="avail @(b.InStock ? "ok" : "no")">@(b.InStock ? "Available" : "Borrowed")</span>
-                                </div>
-                            </a>
+                    <div class="cover">
+                        <img src="@Url.Content("http://localhost:5156/" + b.MainImageUrl)"
+                             alt="@b.Title"
+                             loading="lazy" />
+                    </div>
+
+                    <a asp-controller="Books"
+                       asp-action="Details"
+                       asp-route-id="@b.Id"
+                       class="body"
+                       style="color:inherit">
+
+                        <div class="title">
+                            @b.Title
                         </div>
-                    }
+
+                        <div class="author">
+                            @b.Description
+                        </div>
+
+                        <div class="meta">
+
+                            <span class="text-warning">
+                                @{
+                                    int fullStars = (int)Math.Floor(b.Rating);
+                                    bool halfStar =
+                                    (double)(b.Rating - fullStars) >= 0.5;
+                                }
+
+                                @for (int i = 0; i < fullStars; i++)
+                                {
+                                    <text>★</text>
+                                }
+
+                                @if (halfStar)
+                                {
+                                    <text>☆</text>
+                                }
+
+                                <span class="text-dark ms-1">
+                                    @b.Rating.ToString("0.0")
+                                </span>
+                            </span>
+
+                            <span class="avail @(b.InStock ? "ok" : "no")">
+                                @(b.InStock ? "Available" : "Borrowed")
+                            </span>
+
+                        </div>
+
+                    </a>
+
                 </div>
-        </div>
+
+            </div>
+        }
     </div>
 </div>
 
