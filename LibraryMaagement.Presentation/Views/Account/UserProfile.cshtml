@@ -244,6 +244,32 @@
     </div>
 </div>
 
+<!-- Shelf Books Preview Modal -->
+<div class="modal fade" id="shelfBooksModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="shelf-books-title">
+                    Shelf books
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="shelf-books-preview"
+                     class="shelf-books-preview">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/data.js"></script>
@@ -586,7 +612,9 @@
             return `
             <div class="col-md-6 col-lg-4">
 
-                <div class="shelf-card">
+                <div class="shelf-card"
+                     data-shelf-id="${shelf.id}"
+                     data-shelf-name="${shelf.name}">
 
                     <div class="head">
 
@@ -632,6 +660,86 @@
             });
 
         });
+
+            document.querySelectorAll(".shelf-card").forEach(card => {
+
+        card.addEventListener("click", async (e) => {
+
+            // Do not open the shelf modal when Delete is clicked
+            if (e.target.closest("[data-del]")) {
+                return;
+            }
+
+            const shelfId = card.dataset.shelfId;
+            const shelfName = card.dataset.shelfName;
+
+            const modalElement =
+                document.getElementById("shelfBooksModal");
+
+            const title =
+                document.getElementById("shelf-books-title");
+
+            const preview =
+                document.getElementById("shelf-books-preview");
+
+            title.textContent = shelfName;
+
+            preview.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    Loading books...
+                </div>
+            `;
+
+            const modal =
+                new bootstrap.Modal(modalElement);
+
+            modal.show();
+
+            try {
+
+                const books =
+                    await request(`/Shelf/${shelfId}/books`);
+
+                if (!books || books.length === 0) {
+
+                    preview.innerHTML = `
+                        <div class="text-center text-muted py-4">
+                            This shelf is empty.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                preview.innerHTML = books.map(book => `
+
+                    <a href="/Books/Details/${book.bookId}"
+                       title="${book.title}">
+
+                        <img
+                            src="/${book.image}"
+                            alt="${book.title}">
+
+                    </a>
+
+                `).join("");
+
+            }
+            catch (error) {
+
+                preview.innerHTML = `
+                    <div class="text-center text-danger py-4">
+                        Failed to load shelf books.
+                    </div>
+                `;
+
+                console.error(error);
+
+            }
+
+        });
+
+    });
 
     }
           document.getElementById("btn-new-shelf").addEventListener("click", () => {

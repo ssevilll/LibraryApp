@@ -4,6 +4,7 @@ using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace LibraryManagement.API.Controllers
 {
@@ -250,6 +251,27 @@ namespace LibraryManagement.API.Controllers
             {
                 Message = "Shelf updated."
             });
+        }
+
+        [HttpGet("{id}/books")]
+        public async Task<IActionResult> GetShelfBooks(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var shelf = await shelfRepository.GetByFilterAsync(
+                x => x.Id == id && x.AppUserId == userId,
+                include: x => x.Include(s => s.ShelfBooks)
+                               .ThenInclude(sb => sb.Book));
+
+            if (shelf == null)
+                return NotFound();
+
+            return Ok(shelf.ShelfBooks.Select(sb => new
+            {
+                bookId = sb.Book.Id,
+                title = sb.Book.Title,
+                image = sb.Book.MainImageUrl
+            }));
         }
 
     }
