@@ -223,7 +223,9 @@ async function paneOverview() {
         Pending: 0,
         Approved: 0,
         Returned: 0,
-        Overdue: 0
+        Overdue: 0,
+        Borrowed: 0,
+        Cancelled: 0
     };
 
     s.borrowingStatuses.forEach(x => {
@@ -246,14 +248,14 @@ async function paneOverview() {
       ["Members", s.members, "All members"],
       ["Pending borrows", s.pendingBorrows, "Needs review"],
       ["Overdue", s.overdue, "Follow up"],
-      ["Pending reservations", s.pendingReservations],
-      ["Total reservations", s.totalReservations],
-      ["Borrows on record", s.borrowsOnRecord],
-      ["Fines outstanding", fmtMoney(s.finesOutstanding)],
+      ["Rooms in branch", s.pendingReservations, "In your branch"],
+      ["Total reservations", s.totalReservations, "Room reservations"],
+      ["Total borrows", s.borrowsOnRecord, "Book borrows"],
+      ["Fines outstanding", fmtMoney(s.finesOutstanding), "Fines for members"],
         ].map(([l,v,d])=>`<div class="col-6 col-md-4 col-xl-3"><div class="stat-tile"><div class="label">${l}</div><div class="value">${v}</div>${d?`<div class="delta">${d}</div>`:''}</div></div>`).join("")}
       </div>
       <div class="row g-3">
-        <div class="col-lg-7"><div class="admin-card"><div class="head"><h5>Monthly reservations</h5><span class="text-muted-2 small">Last 12 months</span></div>
+        <div class="col-lg-7"><div class="admin-card"><div class="head"><h5>Monthly book borrowings</h5><span class="text-muted-2 small">Last 12 months</span></div>
           <div class="p-4"><div class="mini-bar">${bars}</div><div class="mini-bar-labels">${lbls}</div></div></div></div>
         <div class="col-lg-5"><div class="admin-card"><div class="head"><h5>Borrowings by status</h5></div>
           <div class="p-4">
@@ -261,6 +263,8 @@ async function paneOverview() {
             ${sbBar("Approved", sb.Approved, "var(--accent)")}
             ${sbBar("Returned", sb.Returned, "#0c5060")}
             ${sbBar("Overdue", sb.Overdue, "var(--danger)")}
+            ${sbBar("Borrowed", sb.Borrowed, "#0c5060")}
+            ${sbBar("Cancelled", sb.Cancelled, "var(--danger)")}
           </div></div></div>
         <div class="col-12"><div class="admin-card"><div class="head"><h5>Top genres borrowed</h5></div>
           <div class="p-4">${genreBars}</div></div></div>

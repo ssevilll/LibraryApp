@@ -23,6 +23,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateLanguage([FromBody] LanguageCreateDto dto)
         {
@@ -50,6 +51,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse(result));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteLanguage(Guid id)
         {
@@ -68,6 +70,7 @@ namespace LibraryManagement.API.Controllers
             }));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
 
         public async Task<IActionResult> UpdateLanguage(Guid id, [FromBody] LanguageUpdateDto dto)

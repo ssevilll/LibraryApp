@@ -14,6 +14,8 @@ namespace LibraryManagement.API.Controllers
         IRepository<Librarian> librarianRepository,
         IRepository<Payment> paymentRepository) : BaseController
     {
+
+        [Authorize(Roles = "ADMIN")]
         [HttpGet("librarians")]
         public async Task<IActionResult> GetLibrarianPayments()
         {
@@ -34,6 +36,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(payments);
         }
 
+        [Authorize]
         [HttpGet("outstanding")]
         public async Task<IActionResult> GetOutstandingBalance()
         {
@@ -49,6 +52,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize]
         [HttpGet("history")]
         public async Task<IActionResult> GetHistory()
         {
@@ -76,6 +80,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(payments);
         }
 
+        [Authorize]
         [HttpPost("pay")]
         public async Task<IActionResult> PayLoan(PayLoanDto dto)
         {

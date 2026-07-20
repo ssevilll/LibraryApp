@@ -8,6 +8,7 @@ using LibraryManagement.Business.DTOs.StudyRoomDTOs;
 using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -73,6 +74,8 @@ namespace LibraryManagement.API.Controllers
 
             return Ok(libraryReturn);
         }
+
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateLibrary(LibraryCreateDto library)
         {
@@ -95,6 +98,7 @@ namespace LibraryManagement.API.Controllers
             return CreatedAtAction(nameof(GetLibraryById), new { id = libraryEntity.Id }, library);
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateLibrary(Guid id, LibraryUpdateDto library)
         {
@@ -117,6 +121,7 @@ namespace LibraryManagement.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteLibraryAsync(Guid id)
         {
@@ -283,10 +288,16 @@ namespace LibraryManagement.API.Controllers
             var librarianReturn = mapper.Map<List<LibrarianReturnDto>>(librarians);
             foreach (var librarian in librarianReturn)
             {
-                librarian.LibraryName = (await repository.GetByIdAsync(id)).Name;
+                var library = await repository.GetByIdAsync(librarian.LibraryId);
+                if (library == null)
+                    {
+                    return NotFound();
+                    }
+                librarian.LibraryName = library.Name;
             }
             return Ok(librarianReturn);
         }
+
         //get study rooms by library id
         [HttpGet("{id}/studyrooms")]
         public async Task<IActionResult> GetStudyRoomsByLibraryId(Guid id)

@@ -4,6 +4,7 @@ using LibraryManagement.Business.Helpers;
 using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -53,6 +54,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(mapper.Map<LibrarianReturnDto>(librarian));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateLibrarian([FromBody] LibrarianCreateDto dto)
         {
@@ -103,6 +105,7 @@ namespace LibraryManagement.API.Controllers
                 mapper.Map<LibrarianReturnDto>(librarian));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateLibrarian(Guid id, [FromBody] LibrarianUpdateDto dto)
         {
@@ -141,6 +144,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse("Librarian updated successfully."));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}/approve-payout")]
         public async Task<IActionResult> ApprovePayout(Guid id)
         {
@@ -179,6 +183,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(ResponseModelHelper.CreateSuccessResponse("Payout approved."));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteLibrarian(Guid id)
         {

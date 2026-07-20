@@ -2,12 +2,14 @@
 using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
+    [Authorize]
     public class CommentController(
     IRepository<Comment> commentRepository,
     IRepository<Book> bookRepository,

@@ -3,6 +3,7 @@ using LibraryManagement.Business.DTOs.CommentDTOs;
 using LibraryManagement.Business.DTOs.ShelfDTOs;
 using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http;
 
@@ -107,6 +108,7 @@ namespace LibraryManagement.Presentation.Controllers
             });
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> AddComment(CommentCreateDto dto)
         {
@@ -133,6 +135,7 @@ namespace LibraryManagement.Presentation.Controllers
             return RedirectToAction(nameof(Details), new { id = dto.BookId });
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> BorrowBook(Guid bookId)
         {
@@ -174,7 +177,7 @@ namespace LibraryManagement.Presentation.Controllers
             return Content(json, "application/json");
         }
 
-
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> AddBookToShelf([FromBody] AddBookToShelfModel request)
         {

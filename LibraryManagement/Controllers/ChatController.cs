@@ -1,12 +1,14 @@
 ﻿using LibraryManagement.Business.DTOs.ChatDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.API.Controllers
 {
+    [Authorize]
     public class ChatController(
         UserManager<AppUser> userManager,
         IRepository<Conversation> conversationRepository,

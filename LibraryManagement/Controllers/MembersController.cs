@@ -2,6 +2,7 @@
 using LibraryManagement.Business.DTOs.MemberDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,6 +14,7 @@ namespace LibraryManagement.API.Controllers
         IMapper mapper
         ) : BaseController
     {
+        [Authorize(Roles = "ADMIN")]
         [HttpGet]
         public async Task<IActionResult> GetAllMembers()
         {

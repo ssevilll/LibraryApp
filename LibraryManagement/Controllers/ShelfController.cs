@@ -1,6 +1,7 @@
 ﻿using LibraryManagement.Business.DTOs.ShelfDTOs;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,7 @@ namespace LibraryManagement.API.Controllers
         UserManager<AppUser> userManager
         ) : BaseController
     {
+
         [HttpGet]
         public async Task<IActionResult> GetUserShelves()
         {
@@ -98,6 +100,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(result);
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateShelf(CreateShelfDto dto)
         {
@@ -129,7 +132,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
-
+        [Authorize]
         [HttpPost("{id}/books")]
         public async Task<IActionResult> AddBook(Guid id, AddBookToShelfDto dto)
         {
@@ -171,6 +174,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteShelf(Guid id)
         {
@@ -195,10 +199,9 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        //todo: Add a method to remove a book from a shelf
         [HttpDelete("{shelfId}/books/{bookId}")]
-        public async Task<IActionResult> RemoveBook(
-    Guid shelfId,
-    Guid bookId)
+        public async Task<IActionResult> RemoveBook(Guid shelfId, Guid bookId)
         {
             var user = await userManager.GetUserAsync(User);
 
@@ -228,6 +231,8 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize]
+        //todo: Add a method to rename a shelf
         [HttpPut("{id}")]
         public async Task<IActionResult> RenameShelf(Guid id, CreateShelfDto dto)
         {
@@ -253,6 +258,7 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
+        [Authorize]
         [HttpGet("{id}/books")]
         public async Task<IActionResult> GetShelfBooks(Guid id)
         {

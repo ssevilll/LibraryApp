@@ -4,6 +4,7 @@ using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.API.Controllers
@@ -34,6 +35,7 @@ namespace LibraryManagement.API.Controllers
             return Ok(mapper.Map<GalleryReturnDto>(gallery));
         }
 
+        [Authorize(Roles ="ADMIN")]
         [HttpPost]
         public async Task<IActionResult> CreateGallery([FromForm] GalleryCreateDto gallery)
         {
@@ -60,6 +62,7 @@ namespace LibraryManagement.API.Controllers
             return CreatedAtAction(nameof(GetGalleryById), new { id = newGallery.Id }, returnDto);
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteGallery(Guid id)
         {

@@ -15,6 +15,8 @@ namespace LibraryManagement.API.Controllers
         IRepository<Librarian> librarianRepository,
         IRepository<Book> bookRepository,
         IRepository<Borrowing> borrowingRepository,
+        IRepository<StudyRoom> roomRepository,
+        IRepository<RoomReservation> reservationRepository,
         IRepository<AppUser> userRepository,
         UserManager<AppUser> userManager
     ) : BaseController
@@ -45,8 +47,14 @@ namespace LibraryManagement.API.Controllers
             var libraryId = librarian.LibraryId;
 
             var borrowings = borrowingRepository.Query()
-                .Where(x => x.BookStatus != BorrowStatus.Cancelled || x.BookStatus == BorrowStatus.Pending)
-                .Where(x => x.Book.LibraryId == libraryId);
+                .Where(x =>
+                    x.Book.LibraryId == libraryId &&
+                    (
+                        x.BookStatus == BorrowStatus.Borrowed ||
+                        x.BookStatus == BorrowStatus.Returned ||
+                        x.BookStatus == BorrowStatus.Overdue
+                    )
+                );
 
             var booksInBranch = await bookRepository.Query()
                 .CountAsync(x => x.LibraryId == libraryId);
@@ -55,15 +63,19 @@ namespace LibraryManagement.API.Controllers
                 .Distinct()
                 .CountAsync();
 
-            var pendingBorrows = await borrowings
-                .CountAsync(x => x.BookStatus == BorrowStatus.Pending);
+            var pendingBorrows = await borrowingRepository.Query()
+                .CountAsync(x => x.BookStatus == BorrowStatus.Pending && x.Book.LibraryId == libraryId);
 
-            var overdue = await borrowings
-                .CountAsync(x => x.BookStatus == BorrowStatus.Overdue);
+            var overdue = await borrowingRepository.Query()
+                .CountAsync(x => x.BookStatus == BorrowStatus.Overdue && x.Book.LibraryId == libraryId);
 
-            var pendingReservations = pendingBorrows;
+            var pendingReservations = await roomRepository.Query()
+                .Where(x => x.LibraryId == libraryId)
+                .CountAsync();
 
-            var totalReservations = await borrowings.CountAsync();
+            var totalReservations = await reservationRepository.Query()
+                .Where(x => x.StudyRoom.LibraryId == libraryId)
+                .CountAsync();
 
             var borrowsOnRecord = await borrowings.CountAsync();
 
@@ -96,11 +108,18 @@ namespace LibraryManagement.API.Controllers
                 })
                 .ToListAsync();
 
-            var topGenres = await borrowings
-                .Include(x => x.Book)
-                    .ThenInclude(b => b.Genres)
+            var topGenres = await borrowingRepository.Query()
+                .Where(x =>
+                    x.Book.LibraryId == libraryId &&
+                    x.BookStatus != BorrowStatus.Cancelled &&
+                    (
+                        x.BookStatus == BorrowStatus.Borrowed ||
+                        x.BookStatus == BorrowStatus.Returned ||
+                        x.BookStatus == BorrowStatus.Overdue
+                    )
+                )
                 .SelectMany(x => x.Book.Genres)
-                .GroupBy(x => x.Name)
+                .GroupBy(g => g.Name)
                 .Select(g => new GenreBorrowingDto
                 {
                     Genre = g.Key,
