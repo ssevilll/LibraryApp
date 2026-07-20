@@ -31,7 +31,9 @@ namespace LibraryManagement.API.Controllers
         IRepository<Subscriber> subscriberRepository,
         IRepository<EmailVerification> emailVerificationRepository,
         IRepository<Borrowing> borrowingRepository,
-        IRepository<Librarian> librarianRepository
+        IRepository<Librarian> librarianRepository,
+        IRepository<Conversation> conversationRepository,
+        IRepository<Message> messageRepository
         ) : BaseController
     {
 
@@ -544,18 +546,55 @@ namespace LibraryManagement.API.Controllers
                     x.UserId == user.Id &&
                     x.BookStatus == BorrowStatus.Borrowed))
             {
-                return BadRequest("Return all borrowed books before deleting your account.");
+                return BadRequest(
+                    "Return all borrowed books before deleting your account."
+                );
             }
 
             if (user.Loan > 0)
             {
-                return BadRequest("Outstanding balance must be paid before deleting your account.");
+                return BadRequest(
+                    "Outstanding balance must be paid before deleting your account."
+                );
             }
 
+            // 1. Find conversations where the user is either member or librarian
+            var conversations = await conversationRepository
+                .Query()
+                .Where(x =>
+                    x.MemberId == user.Id ||
+                    x.LibrarianId == user.Id)
+                .ToListAsync();
+
+            var conversationIds = conversations
+                .Select(x => x.Id)
+                .ToList();
+
+            // 2. Delete messages belonging to those conversations
+            if (conversationIds.Any())
+            {
+                var messages = await messageRepository
+                    .Query()
+                    .Where(x => conversationIds.Contains(x.ConversationId))
+                    .ToListAsync();
+
+                messageRepository.RemoveRange(messages);
+
+                await messageRepository.SaveChangesAsync();
+            }
+
+            // 3. Delete the conversations
+            conversationRepository.RemoveRange(conversations);
+
+            await conversationRepository.SaveChangesAsync();
+
+            // 4. Finally delete the Identity user
             var result = await userManager.DeleteAsync(user);
 
             if (!result.Succeeded)
+            {
                 return BadRequest(result.Errors);
+            }
 
             return Ok(new
             {
