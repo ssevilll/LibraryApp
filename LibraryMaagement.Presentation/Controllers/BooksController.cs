@@ -1,6 +1,7 @@
 ﻿using LibraryManagement.Business.DTOs.BookDTOs;
 using LibraryManagement.Business.DTOs.CommentDTOs;
 using LibraryManagement.Business.DTOs.ShelfDTOs;
+using LibraryManagement.DataAccess.Models.Response;
 using LibraryManagement.Presentation.Models;
 using LibraryManagement.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -151,11 +152,12 @@ namespace LibraryManagement.Presentation.Controllers
             }
             else
             {
-                var message = await response.Content.ReadAsStringAsync();
+                var errorResponse =
+            await response.Content.ReadFromJsonAsync<ResponseModel<object>>();
 
-                TempData["Error"] = string.IsNullOrWhiteSpace(message)
-                    ? "Unable to borrow this book."
-                    : message;
+                TempData["Error"] =
+                    errorResponse?.Errors?.FirstOrDefault()
+                    ?? "Unable to borrow this book.";
             }
 
             return RedirectToAction(nameof(Details), new { id = bookId });

@@ -1,7 +1,2 @@
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\219ae65d-3fe9-4579-8977-189eeb2daa56.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\36d0046a-99b7-45b0-838d-a5694a6b42f0.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\40e37cc9-b0f7-4875-89b6-71fc7960402b.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\8bb3747b-98f4-448e-b3e9-8eb5e1d05475.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\galleries\336f0a35-ff0a-4ca0-bf35-dc12ee2d0afe.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\galleries\e5bb1779-dfe0-4a6e-88af-cb64fc10ea55.jpg
-D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\galleries\e68c92a6-944b-4ea3-919b-4079792741bc.jpg
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\0403303b-2ffc-497c-a92e-a19bea37e8c8.jpg
+D:\razdel c\Desktop\LibraryManagement\LibraryManagement\wwwroot\uploads\books\22a5a720-b955-4ad9-b9d5-6175abf302d1.jpg

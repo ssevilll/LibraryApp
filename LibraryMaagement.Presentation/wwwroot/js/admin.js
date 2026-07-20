@@ -800,7 +800,7 @@ async function paneBorrowings(){
 
                 await window.api.setBorrowingStatus(
                     r.id,
-                    STATUS_MAP[v]
+                    v
                 );
 
                 toast("Status updated");

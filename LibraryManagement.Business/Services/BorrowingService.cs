@@ -10,7 +10,6 @@ namespace LibraryManagement.Business.Services
         IRepository<Book> bookRepository,
         IRepository<AppUser> userRepository,
         UserManager<AppUser> userManager)
-    //IBorrowingService
     {
         public async Task BorrowBookAsync(string userId, Guid id)
         {
