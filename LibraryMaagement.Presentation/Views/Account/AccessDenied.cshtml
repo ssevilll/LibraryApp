@@ -1,0 +1,231 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Access Denied · Lumen Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #f7f5f0;
+            --surface: #ffffff;
+            --ink: #12262b;
+            --muted: #5b6b70;
+            --line: #e6e2d8;
+            --accent: #0f766e;
+            --accent-600: #0b5a54;
+            --accent-50: #e6f2f0;
+            --danger: #b3261e;
+            --radius: 14px;
+            --shadow: 0 4px 18px rgba(18, 38, 43, .06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient( 180deg, #eef1ec 0%, var(--bg) 52% );
+            color: var(--ink);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .access-wrapper {
+            width: 100%;
+            padding: 2rem 1rem;
+        }
+
+        .access-card {
+            width: min(100%, 540px);
+            margin: auto;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 3.25rem 3rem;
+            text-align: center;
+        }
+
+        .brand {
+            margin-bottom: 2.5rem;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .brand-dot {
+            color: var(--accent);
+        }
+
+        .access-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--accent-50);
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        h1 {
+            margin: 0 0 .75rem;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            line-height: 1.1;
+            letter-spacing: -.01em;
+        }
+
+        .message {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: .98rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: .75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: .65rem 1.15rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+
+            .btn:hover {
+                transform: translateY(-1px);
+            }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+
+            .btn-accent:hover {
+                background: var(--accent-600);
+                color: #fff;
+            }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+            .btn-ghost:hover {
+                background: #f0ede4;
+                color: var(--ink);
+            }
+
+        .footer-text {
+            margin-top: 2rem;
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        @@media (max-width: 520px) {
+
+            .access-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .brand {
+                margin-bottom: 2rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="access-wrapper">
+
+        <section class="access-card">
+
+            <div class="brand">
+                Lumen<span class="brand-dot">.</span>Library
+            </div>
+
+            <div class="access-icon">
+                🔒
+            </div>
+
+            <h1>Access restricted</h1>
+
+            <p class="message">
+                This area is reserved for authorized library staff.
+                Your account does not have permission to view this page.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/" class="btn btn-ghost">
+                    ← Back home
+                </a>
+
+                <form method="post" action="/Account/Logout">
+                    <button type="submit" class="btn btn-accent">
+                        Switch account
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="footer-text">
+                Your library, your knowledge, your journey.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

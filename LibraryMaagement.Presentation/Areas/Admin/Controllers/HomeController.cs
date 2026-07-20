@@ -1,10 +1,13 @@
 ﻿using LibraryManagement.Business.DTOs.AuthorDTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Headers;
 
 namespace LibraryManagement.Presentation.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "ADMIN")]
+
     public class HomeController : Controller
     {
         private readonly HttpClient _httpClient;
@@ -25,6 +28,8 @@ namespace LibraryManagement.Presentation.Areas.Admin.Controllers
                     new AuthenticationHeaderValue("Bearer", token);
             }
         }
+
+
         public IActionResult Index()
         {
             return View();

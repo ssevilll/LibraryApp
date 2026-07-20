@@ -40,7 +40,7 @@ namespace LibraryManagement.API.Controllers
             }
 
             var url =
-    $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={apiKey}";
+                $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={apiKey}";
 
             var contents = new List<object>();
 
@@ -54,11 +54,11 @@ namespace LibraryManagement.API.Controllers
 
                     parts = new[]
                     {
-            new
-            {
-                text = historyMessage.Content
-            }
-        }
+                        new
+                        {
+                            text = historyMessage.Content
+                        }
+                    }
                 });
             }
 
@@ -68,11 +68,11 @@ namespace LibraryManagement.API.Controllers
 
                 parts = new[]
                 {
-        new
-        {
-            text = request.Message
-        }
-    }
+                    new
+                    {
+                        text = request.Message
+                    }
+                }
             });
 
             var requestBody = new

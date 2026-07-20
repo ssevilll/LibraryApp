@@ -21,6 +21,7 @@ namespace LibraryManagement.API.Controllers
         EmailService emailService
     ) : BaseController
     {
+        [Authorize(Roles = "ADMIN,LIBRARIAN")]
         [HttpGet]
         public async Task<IActionResult> GetAllBorrowings()
         {
@@ -36,6 +37,7 @@ namespace LibraryManagement.API.Controllers
                 ResponseModelHelper.CreateSuccessResponse(borrowingDtos));
         }
 
+        [Authorize(Roles = "ADMIN,LIBRARIAN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateBorrowing(Guid id, [FromBody] BorrowingUpdateDto borrowingDto)
         {
