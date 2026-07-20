@@ -230,6 +230,34 @@ a:hover{color:var(--accent-600)}
 .shelf-card .thumbs img{width:44px;height:64px;object-fit:cover;border-radius:4px}
 .shelf-card .thumbs .more{width:44px;height:64px;border-radius:4px;background:var(--accent-50);color:var(--accent-600);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
 
+.shelf-books-preview {
+    max-height: 420px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 4px;
+}
+
+    .shelf-books-preview a {
+        display: block;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform .2s ease, opacity .2s ease;
+    }
+
+        .shelf-books-preview a:hover {
+            transform: scale(1.04);
+            opacity: .85;
+        }
+
+    .shelf-books-preview img {
+        width: 100%;
+        height: 95px;
+        object-fit: cover;
+        display: block;
+    }
+
 .tx-table{width:100%;border-collapse:collapse}
 .tx-table th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:.6rem .75rem;border-bottom:1px solid var(--line)}
 .tx-table td{padding:.85rem .75rem;border-bottom:1px solid var(--line);font-size:.92rem}

@@ -1546,6 +1546,22 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
+    "Method": "GetShelfBooks",
+    "RelativePath": "api/Shelf/{id}/books",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
     "Method": "RemoveBook",
     "RelativePath": "api/Shelf/{shelfId}/books/{bookId}",
     "HttpMethod": "DELETE",
