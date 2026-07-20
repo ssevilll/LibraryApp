@@ -52,22 +52,55 @@ function toast(msg, variant="accent"){
   setTimeout(()=>el.remove(),2800);
 }
 
-function bookCard(b){
-  return `<div class="card-lib book-card h-100">
-    <div class="cover">
-      <img src="http://localhost:5156/${b.mainImageUrl}" alt="${b.title}" loading="lazy"/>
-    </div>
-    <a href="/Books/Details/${b.id}" class="body" style="color:inherit">
-      <div class="title">${b.title}</div>
-      <div class="author">${b.authorName}</div>
-      <div class="meta">
-        ${b.rating > 0
-          ? starRow(b.rating)
-          : '<span class="text-muted-2 small">No ratings yet</span>'}
-        <span class="avail ${b.inStock?'ok':'no'}">${b.inStock?'Available':'Borrowed'}</span>
-      </div>
-    </a>
-  </div>`;
+function bookCard(b) {
+
+    const rating = Number(b.rating) || 0;
+
+    const fullStars = Math.floor(rating);
+
+    const stars = rating > 0
+        ? `
+            <span class="rating-stars">
+                ${"★".repeat(fullStars)}
+            </span>
+            <span class="rating-number">
+                ${rating.toFixed(1)}
+            </span>
+          `
+        : '<span class="text-muted-2 small">No ratings yet</span>';
+
+    return `
+        <div class="card-lib book-card h-100">
+
+            <div class="cover">
+                <img
+                    src="http://localhost:5156/${b.mainImageUrl}"
+                    alt="${b.title}"
+                    loading="lazy"
+                />
+            </div>
+
+            <a href="/Books/Details/${b.id}" class="body" style="color:inherit">
+
+                <div class="title">${b.title}</div>
+
+                <div class="author">${b.authorName}</div>
+
+                <div class="meta">
+
+                    <span class="ratings">
+                        ${stars}
+                    </span>
+
+                    <span class="avail ${b.inStock ? 'ok' : 'no'}">
+                        ${b.inStock ? 'Available' : 'Borrowed'}
+                    </span>
+
+                </div>
+
+            </a>
+        </div>
+    `;
 }
 
 async function openShelfPicker(bookId, anchor) {

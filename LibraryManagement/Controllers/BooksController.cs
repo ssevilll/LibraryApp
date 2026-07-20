@@ -434,14 +434,33 @@ namespace LibraryManagement.API.Controllers
         [HttpPost("{id}/borrow")]
         public async Task<IActionResult> BorrowBook(Guid id)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            await borrowingService.BorrowBookAsync(userId, id);
-
-            return Ok(ResponseModelHelper.CreateSuccessResponse(new
+            try
             {
-                Message = "Book borrowing suggestion created successfully."
-            }));
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (string.IsNullOrEmpty(userId))
+                {
+                    return Unauthorized(
+                        ResponseModelHelper.CreateBadRequestResponse<string>(
+                            "User is not authenticated."));
+                }
+
+                await borrowingService.BorrowBookAsync(userId, id);
+
+                return Ok(
+                    ResponseModelHelper.CreateSuccessResponse(
+                        "Borrowing request submitted successfully."
+                    )
+                );
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(
+                    ResponseModelHelper.CreateBadRequestResponse<object>(
+                        ex.Message
+                    )
+                );
+            }
         }
 
     }

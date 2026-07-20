@@ -38,6 +38,9 @@ namespace LibraryManagement.API.Controllers
             if (room is null)
                 return NotFound("Study room not found.");
 
+            if (!room.IsAvailable)
+                return BadRequest("Study room is not available for reservation.");
+
             // Check if the selected hour is already reserved
             bool isReserved = await reservationRepository.IsExistAsync(r =>
                 r.StudyRoomId == dto.StudyRoomId &&

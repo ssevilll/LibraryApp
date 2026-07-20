@@ -78,6 +78,22 @@ a:hover{color:var(--accent-600)}
 .rating .star.half{color:#ffc107;opacity:.65}
 .rating .star.empty{color:#d1d5db;opacity:.5}
 .rating .star:hover{transform:scale(1.15)}
+.ratings {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rating-stars {
+    color: #f5b301;
+    letter-spacing: 1px;
+}
+
+.rating-number {
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
 
 /* Location card */
 .loc-card{padding:1.4rem;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);height:100%}

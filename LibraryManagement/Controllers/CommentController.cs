@@ -72,9 +72,15 @@ namespace LibraryManagement.API.Controllers
 
             var book = await bookRepository.GetByIdAsync(dto.BookId);
 
-            book.Rating = await comments.SumAsync(c => c.Rate) / await comments.CountAsync();
+            if (book == null)
+                return NotFound("Book not found.");
+
+            book.Rating = await comments
+                .Select(c => (decimal?)c.Rate)
+                .AverageAsync() ?? 0;
 
             await bookRepository.SaveChangesAsync();
+
 
             return Ok(new
             {
