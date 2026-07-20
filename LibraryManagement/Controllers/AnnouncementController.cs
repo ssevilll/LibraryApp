@@ -12,6 +12,7 @@ namespace LibraryManagement.API.Controllers
     public class AnnouncementController(
         IRepository<Announcement> announcementRepository,
         IMapper mapper,
+        IConfiguration config,
         EmailService emailService,
         IRepository<Subscriber> subscriberRepository
     ) : BaseController
@@ -49,6 +50,9 @@ namespace LibraryManagement.API.Controllers
             {
                 var subscribers = await subscriberRepository.GetAllAsync();
 
+                var frontendUrl = config["Frontend:BaseUrl"];
+                var link = $"{frontendUrl}/announcements";
+
                 foreach (var subscriber in subscribers)
                 {
                     await emailService.SendEmailAsync(
@@ -59,8 +63,7 @@ namespace LibraryManagement.API.Controllers
                         <p>Dear subscriber,</p>
                         <p>A new announcement has been made:</p>
                         <h3>{announcement.Title}</h3>
-                        <p>{announcement.Content}</p>
-                        <p>This announcement was made on <strong>{announcement.AnnounceDate}</strong>.</p>");
+                        <p>Click <a href='{link}'>here</a> to view the announcement.</p>");
                 }
             }
 

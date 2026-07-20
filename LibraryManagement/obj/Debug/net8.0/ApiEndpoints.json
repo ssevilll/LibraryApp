@@ -507,11 +507,6 @@
         "IsRequired": false
       },
       {
-        "Name": "Rating",
-        "Type": "System.Decimal",
-        "IsRequired": false
-      },
-      {
         "Name": "IsNew",
         "Type": "System.Boolean",
         "IsRequired": false

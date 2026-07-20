@@ -52,6 +52,7 @@ namespace LibraryManagement.Business.Profiles
                 .ForMember(dest => dest.Library, opt => opt.Ignore())
                 .ForMember(dest => dest.Genres, opt => opt.Ignore())
                 .ForMember(dest => dest.AdditionalImages, opt => opt.Ignore())
+                .ForMember(dest => dest.Rating, opt => opt.Ignore())
                 .ForMember(dest => dest.MainImageUrl, opt => opt.Ignore())
                 .ForMember(dest => dest.BookLanguages, opt => opt.Ignore())
                 .ForMember(dest => dest.Borrowings, opt => opt.Ignore())

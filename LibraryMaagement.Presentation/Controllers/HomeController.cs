@@ -81,7 +81,8 @@ public class HomeController : Controller
         var model = new HomeViewModel
         {
             MostWanted = books
-                .Where(x=>x.IsNew)
+            .OrderBy(x=>x.PublishedDate)
+                .Where(x=>x.InStock)
                 .Take(8)
                 .Select(x => new BookViewModel
                 {

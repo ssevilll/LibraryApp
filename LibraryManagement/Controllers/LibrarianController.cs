@@ -105,16 +105,23 @@ namespace LibraryManagement.API.Controllers
                 mapper.Map<LibrarianReturnDto>(librarian));
         }
 
+
         [Authorize(Roles = "ADMIN")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateLibrarian(Guid id, [FromBody] LibrarianUpdateDto dto)
         {
-            if (!ModelState.IsValid){
-                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage);
+
                 return BadRequest(errors);
             }
+
             if (dto == null)
                 return BadRequest("Invalid data.");
+
             var librarian = await librarianRepository.GetByFilterAsync(
                 x => x.Id == id,
                 query => query.Include(x => x.User));
@@ -124,9 +131,12 @@ namespace LibraryManagement.API.Controllers
 
             librarian.Salary = dto.Salary;
             librarian.LibraryId = dto.LibraryId;
+
+            // Status
             librarian.IsActive = dto.IsActive;
             librarian.IsBlocked = dto.IsBlocked;
 
+            // User information
             librarian.User.FullName = dto.FullName;
             librarian.User.Email = dto.Email;
             librarian.User.UserName = dto.Email;
@@ -135,13 +145,20 @@ namespace LibraryManagement.API.Controllers
 
             if (!result.Succeeded)
             {
-                return BadRequest(result.Errors.Select(x => x.Description));
+                return BadRequest(
+                    result.Errors.Select(x => x.Description)
+                );
             }
 
             librarianRepository.Update(librarian);
+
             await librarianRepository.SaveChangesAsync();
 
-            return Ok(ResponseModelHelper.CreateSuccessResponse("Librarian updated successfully."));
+            return Ok(
+                ResponseModelHelper.CreateSuccessResponse(
+                    "Librarian updated successfully."
+                )
+            );
         }
 
         [Authorize(Roles = "ADMIN")]

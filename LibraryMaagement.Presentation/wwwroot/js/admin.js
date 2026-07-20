@@ -252,33 +252,160 @@ async function paneLibrarians(){
   },0);
   return html;
 }
-function editLibrarian(rec){
-  const r = rec || { id:"", name:"", email:"", phoneNumber:"", isBlocked:false, isActive:true, libraryId:state.libraries[0]?.id, salary:3000, salaryStatus:"Pending Approval" };
-    const body = field("Name", `<input class="form-control" name="fullName" value="${r.fullName || r.name}"/>`)
-        + field("Email", `<input class="form-control" name="email" value="${r.email}"/>`)
-        + (!rec
-            ? field("Password",
-                `<input type="password" class="form-control" name="password"/>`)
-            : "")
-    + field("Library", libSelect("libraryId", r.libraryId))
-    + field("Salary",`<input type="number" class="form-control" name="salary" value="${r.salary}"/>`)
-    + `<div class="row"><div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isActive" ${r.isActive?'checked':''}/><label class="form-check-label">Active</label></div>`)}</div>
-       <div class="col-6">${field("",`<div class="form-check"><input type="checkbox" class="form-check-input" name="isBlocked" ${r.isBlocked?'checked':''}/><label class="form-check-label">Blocked</label></div>`)}</div></div>`;
-    openForm(rec ? "Edit Librarian" : "Add Librarian", body, async () => {
+function editLibrarian(rec) {
 
-        const obj = formToObj();
+    const r = rec || {
+        id: "",
+        name: "",
+        email: "",
+        isBlocked: false,
+        isActive: true,
+        libraryId: state.libraries[0]?.id,
+        salary: 3000
+    };
+
+    const body =
+
+        field(
+            "Name",
+            `<input
+                class="form-control"
+                name="fullName"
+                value="${r.fullName || r.name || ""}"
+            />`
+        )
+
+        +
+
+        field(
+            "Email",
+            `<input
+                class="form-control"
+                name="email"
+                value="${r.email || ""}"
+            />`
+        )
+
+        +
+
+        (!rec
+            ? field(
+                "Password",
+                `<input
+                    type="password"
+                    class="form-control"
+                    name="password"
+                />`
+            )
+            : ""
+        )
+
+        +
+
+        field(
+            "Library",
+            libSelect("libraryId", r.libraryId)
+        )
+
+        +
+
+        field(
+            "Salary",
+            `<input
+                type="number"
+                class="form-control"
+                name="salary"
+                value="${r.salary || 0}"
+            />`
+        )
+
+        +
+
+        `
+        <div class="row">
+
+            <div class="col-6">
+                ${field("", `
+                    <div class="form-check">
+
+                        <input
+                            type="radio"
+                            class="form-check-input"
+                            name="librarianStatus"
+                            value="active"
+                            ${r.isActive && !r.isBlocked ? "checked" : ""}
+                        />
+
+                        <label class="form-check-label">
+                            Active
+                        </label>
+
+                    </div>
+                `)}
+            </div>
+
+            <div class="col-6">
+                ${field("", `
+                    <div class="form-check">
+
+                        <input
+                            type="radio"
+                            class="form-check-input"
+                            name="librarianStatus"
+                            value="blocked"
+                            ${r.isBlocked ? "checked" : ""}
+                        />
+
+                        <label class="form-check-label">
+                            Blocked
+                        </label>
+
+                    </div>
+                `)}
+            </div>
+
+        </div>
+        `;
 
 
-        await window.api.saveLibrarian({
-            id: r.id,
-            ...obj
-        });
+    openForm(
+        rec ? "Edit Librarian" : "Add Librarian",
+        body,
+        async () => {
 
-        toast(rec ? "Updated" : "Added");
-        renderPane("librarians");
-    });
+            const obj = formToObj();
+
+            const selectedStatus =
+                document.querySelector(
+                    'input[name="librarianStatus"]:checked'
+                )?.value;
+
+            if (!selectedStatus) {
+                toast("Please select a status.");
+                return;
+            }
+
+            const librarianData = {
+                id: r.id,
+                fullName: obj.fullName,
+                email: obj.email,
+                libraryId: obj.libraryId,
+                salary: Number(obj.salary),
+
+                isActive: selectedStatus === "active",
+                isBlocked: selectedStatus === "blocked"
+            };
+
+            console.log("Sending librarian data:", librarianData);
+
+            await window.api.saveLibrarian(librarianData);
+
+            toast(rec ? "Updated" : "Added");
+
+            renderPane("librarians");
+        }
+    );
 }
-
 // ---------- MEMBERS ----------
 async function paneMembers(){
   const rows = await window.api.getMembers();
