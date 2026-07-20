@@ -8,7 +8,6 @@ namespace LibraryManagement.Business.DTOs.BookDTOs
         public string Description { get; set; }
         public DateTime PublishedDate { get; set; }
         public int PageCount { get; set; }
-        public decimal Rating { get; set; }
         public bool IsNew { get; set; }
         public bool InStock { get; set; }
 

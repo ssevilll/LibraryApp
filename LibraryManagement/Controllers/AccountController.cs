@@ -108,37 +108,123 @@ namespace LibraryManagement.API.Controllers
             }));
         }
 
+
         [HttpPost("login")]
         public async Task<IActionResult> LoginAsync([FromBody] LoginDto loginDto)
         {
-            var validation = new LoginDtoValidator().Validate(loginDto);
+            var validation = new LoginDtoValidator()
+                .Validate(loginDto);
+
             if (!validation.IsValid)
             {
-                var error = validation.Errors.Select(e => e.ErrorMessage).ToList();
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>(error));
+                var error = validation.Errors
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(
+                    ResponseModelHelper
+                        .CreateBadRequestResponse<object>(error)
+                );
             }
 
-            var user = await userManager.FindByEmailAsync(loginDto.Email);
-            if (user is null)
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>("Invalid username or password"));
+            var user = await userManager
+                .FindByEmailAsync(loginDto.Email);
 
-            var passwordValid = await userManager.CheckPasswordAsync(user, loginDto.Password);
+            if (user is null)
+            {
+                return BadRequest(
+                    ResponseModelHelper
+                        .CreateBadRequestResponse<object>(
+                            "Invalid username or password"
+                        )
+                );
+            }
+
+            var passwordValid = await userManager
+                .CheckPasswordAsync(
+                    user,
+                    loginDto.Password
+                );
+
             if (!passwordValid)
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>("Invalid username or password"));
+            {
+                return BadRequest(
+                    ResponseModelHelper
+                        .CreateBadRequestResponse<object>(
+                            "Invalid username or password"
+                        )
+                );
+            }
 
             if (!user.EmailConfirmed)
-                return BadRequest(ResponseModelHelper.CreateBadRequestResponse<object>("Email is not confirmed. Please check your email."));
+            {
+                return BadRequest(
+                    ResponseModelHelper
+                        .CreateBadRequestResponse<object>(
+                            "Email is not confirmed. Please check your email."
+                        )
+                );
+            }
 
-            var roles = await userManager.GetRolesAsync(user);
-            var accessToken = jwtService.GenerateToken(user, roles, config);
-            var refreshToken = jwtService.GenerateRefreshToken();
+            // Check librarian status
+            var librarian = await librarianRepository
+                .GetByFilterAsync(
+                    x => x.UserId == user.Id
+                );
+
+            if (librarian != null)
+            {
+                if (librarian.IsBlocked)
+                {
+                    return BadRequest(
+                        ResponseModelHelper
+                            .CreateBadRequestResponse<object>(
+                                "Your librarian account has been blocked."
+                            )
+                    );
+                }
+
+                if (!librarian.IsActive)
+                {
+                    return BadRequest(
+                        ResponseModelHelper
+                            .CreateBadRequestResponse<object>(
+                                "Your librarian account is inactive."
+                            )
+                    );
+                }
+            }
+
+            var roles = await userManager
+                .GetRolesAsync(user);
+
+            var accessToken = jwtService
+                .GenerateToken(
+                    user,
+                    roles,
+                    config
+                );
+
+            var refreshToken = jwtService
+                .GenerateRefreshToken();
 
             user.RefreshToken = refreshToken;
-            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
+            user.RefreshTokenExpiry =
+                DateTime.UtcNow.AddDays(7);
+
             await userManager.UpdateAsync(user);
 
-            var responseData = new { RefreshToken = refreshToken, AccessToken = accessToken, Role = roles.FirstOrDefault() };
-            return Ok(ResponseModelHelper.CreateSuccessResponse(responseData));
+            var responseData = new
+            {
+                RefreshToken = refreshToken,
+                AccessToken = accessToken,
+                Role = roles.FirstOrDefault()
+            };
+
+            return Ok(
+                ResponseModelHelper
+                    .CreateSuccessResponse(responseData)
+            );
         }
 
         [HttpPost("verify-email")]

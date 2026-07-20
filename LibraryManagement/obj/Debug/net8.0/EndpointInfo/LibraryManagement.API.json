@@ -806,10 +806,6 @@
                     "type": "integer",
                     "format": "int32"
                   },
-                  "Rating": {
-                    "type": "number",
-                    "format": "double"
-                  },
                   "IsNew": {
                     "type": "boolean"
                   },
@@ -855,9 +851,6 @@
                   "style": "form"
                 },
                 "PageCount": {
-                  "style": "form"
-                },
-                "Rating": {
                   "style": "form"
                 },
                 "IsNew": {
