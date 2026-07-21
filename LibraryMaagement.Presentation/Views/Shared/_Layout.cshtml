@@ -112,11 +112,19 @@
                         @if (!string.IsNullOrEmpty(token))
                         {
                             <li class="nav-item ms-lg-2">
-                                <a class="icon-btn"
+                                <a class="icon-btn chat-icon-wrapper"
                                    asp-controller="Chat"
                                    asp-action="Index"
                                    title="Chat">
+
                                     💬
+
+                                    <span id="unreadChatBadge"
+                                          class="unread-chat-badge"
+                                          style="display: none;">
+                                        0
+                                    </span>
+
                                 </a>
                             </li>
 

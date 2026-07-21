@@ -1499,27 +1499,6 @@
   },
   {
     "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
-    "Method": "RenameShelf",
-    "RelativePath": "api/Shelf/{id}",
-    "HttpMethod": "PUT",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      },
-      {
-        "Name": "dto",
-        "Type": "LibraryManagement.Business.DTOs.ShelfDTOs.CreateShelfDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
     "Method": "AddBook",
     "RelativePath": "api/Shelf/{id}/books",
     "HttpMethod": "POST",
@@ -1549,27 +1528,6 @@
     "Parameters": [
       {
         "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LibraryManagement.API.Controllers.ShelfController",
-    "Method": "RemoveBook",
-    "RelativePath": "api/Shelf/{shelfId}/books/{bookId}",
-    "HttpMethod": "DELETE",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "shelfId",
-        "Type": "System.Guid",
-        "IsRequired": true
-      },
-      {
-        "Name": "bookId",
         "Type": "System.Guid",
         "IsRequired": true
       }
