@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using LibraryManagement.Business.DTOs.BorrowingDTOs;
 using LibraryManagement.Business.Helpers;
+using LibraryManagement.Business.Interfaces;
 using LibraryManagement.Business.Services;
 using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
@@ -18,7 +19,7 @@ namespace LibraryManagement.API.Controllers
         IRepository<Book> bookRepository,
         IRepository<AppUser> userRepository,
         UserManager<AppUser> userManager,
-        EmailService emailService
+        IEmailService emailService
     ) : BaseController
     {
         [Authorize(Roles = "ADMIN,LIBRARIAN")]
@@ -39,9 +40,7 @@ namespace LibraryManagement.API.Controllers
 
         [Authorize(Roles = "ADMIN,LIBRARIAN")]
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateBorrowing(
-    Guid id,
-    [FromBody] BorrowingUpdateDto borrowingDto)
+        public async Task<IActionResult> UpdateBorrowing(Guid id, [FromBody] BorrowingUpdateDto borrowingDto)
         {
             if (borrowingDto == null)
             {

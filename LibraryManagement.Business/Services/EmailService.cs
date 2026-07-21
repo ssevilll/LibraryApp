@@ -1,10 +1,11 @@
 ﻿using Microsoft.Extensions.Configuration;
 using MimeKit;
 using MailKit.Net.Smtp;
+using LibraryManagement.Business.Interfaces;
 
 namespace LibraryManagement.Business.Services
 {
-    public class EmailService(IConfiguration _config)
+    public class EmailService(IConfiguration _config) : IEmailService
     {
 
         public virtual async Task SendEmailAsync(string toEmail, string subject, string body)

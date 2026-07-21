@@ -23,7 +23,7 @@ namespace LibraryManagement.API.Controllers
         IRepository<Library> libraryRepository,
         IRepository<Author> authorRepository,
         IMapper mapper,
-        BorrowingService borrowingService,
+        IBorrowingService borrowingService,
         IFileService fileService) : BaseController
     {
         [HttpGet]
