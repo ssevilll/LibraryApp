@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Business"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Presentation", "LibraryMaagement.Presentation\LibraryManagement.Presentation.csproj", "{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Tests", "LibraryManagement.Tests\LibraryManagement.Tests.csproj", "{E847FD88-BAE0-4ADF-B6B0-9B99629DCF4F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A583AF68-DAF3-4ABC-A36A-E070EE5C34B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E847FD88-BAE0-4ADF-B6B0-9B99629DCF4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E847FD88-BAE0-4ADF-B6B0-9B99629DCF4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E847FD88-BAE0-4ADF-B6B0-9B99629DCF4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E847FD88-BAE0-4ADF-B6B0-9B99629DCF4F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

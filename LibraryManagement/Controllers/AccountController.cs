@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Security.Claims;
+using LibraryManagement.Business.Interfaces;
 
 
 namespace LibraryManagement.API.Controllers
@@ -26,7 +27,7 @@ namespace LibraryManagement.API.Controllers
         IMapper mapper,
         IConfiguration config,
         JWTService jwtService,
-        EmailService emailService,
+        IEmailService emailService,
         BorrowingService borrowingService,
         IRepository<Subscriber> subscriberRepository,
         IRepository<EmailVerification> emailVerificationRepository,
@@ -403,8 +404,7 @@ namespace LibraryManagement.API.Controllers
             if (userId == null)
                 return Unauthorized();
 
-            var user = await userManager.Users
-                .FirstOrDefaultAsync(x => x.Id == userId);
+            var user = await userManager.FindByIdAsync(userId);
 
             if (user == null)
                 return NotFound();
@@ -428,8 +428,7 @@ namespace LibraryManagement.API.Controllers
             if (userId == null)
                 return Unauthorized();
 
-            var user = await userManager.Users
-                .FirstOrDefaultAsync(x => x.Id == userId);
+            var user = await userManager.FindByIdAsync(userId);
 
             if (user == null)
                 return NotFound();
@@ -450,7 +449,7 @@ namespace LibraryManagement.API.Controllers
             if (userId == null)
                 return Unauthorized();
 
-            var user = await userManager.Users.FirstOrDefaultAsync(x => x.Id == userId);
+            var user = await userManager.FindByIdAsync(userId);
 
             if (user == null)
                 return Unauthorized();

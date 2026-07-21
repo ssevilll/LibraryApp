@@ -1,4 +1,5 @@
-﻿using LibraryManagement.DataAccess.Enums;
+﻿using LibraryManagement.Business.Interfaces;
+using LibraryManagement.DataAccess.Enums;
 using LibraryManagement.DataAccess.Interface;
 using LibraryManagement.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -9,7 +10,7 @@ namespace LibraryManagement.Business.Services
         IRepository<Borrowing> borrowingRepository,
         IRepository<Book> bookRepository,
         IRepository<AppUser> userRepository,
-        UserManager<AppUser> userManager)
+        UserManager<AppUser> userManager) : IBorrowingService
     {
         public async Task BorrowBookAsync(string userId, Guid id)
         {
@@ -56,7 +57,6 @@ namespace LibraryManagement.Business.Services
             await bookRepository.SaveChangesAsync();
         }
 
-        //returning a book
         public async Task ReturnBookAsync(string userId, Guid bookId)
         {
             var user = await userManager.FindByIdAsync(userId);

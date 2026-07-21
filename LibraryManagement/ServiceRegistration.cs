@@ -128,6 +128,8 @@ namespace LibraryManagement.API
             services.AddAutoMapper(typeof(MapperProfile).Assembly);
             services.AddScoped<JWTService>();
             services.AddScoped<IFileService, FileService>();
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IBorrowingService, BorrowingService>();
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<EmailService>();
             services.AddFluentValidationAutoValidation();
