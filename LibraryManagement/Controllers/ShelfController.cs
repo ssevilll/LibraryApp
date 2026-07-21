@@ -199,65 +199,6 @@ namespace LibraryManagement.API.Controllers
             });
         }
 
-        //todo: Add a method to remove a book from a shelf
-        [HttpDelete("{shelfId}/books/{bookId}")]
-        public async Task<IActionResult> RemoveBook(Guid shelfId, Guid bookId)
-        {
-            var user = await userManager.GetUserAsync(User);
-
-            if (user == null)
-                return Unauthorized();
-
-            var shelf = await shelfRepository.GetByFilterAsync(
-                x => x.Id == shelfId &&
-                     x.AppUserId == user.Id);
-
-            if (shelf == null)
-                return NotFound();
-
-            var shelfBook = await shelfBookRepository.GetByFilterAsync(
-                x => x.ShelfId == shelfId &&
-                     x.BookId == bookId);
-
-            if (shelfBook == null)
-                return NotFound();
-
-            shelfBookRepository.Remove(shelfBook);
-            await shelfBookRepository.SaveChangesAsync();
-
-            return Ok(new
-            {
-                Message = "Book removed."
-            });
-        }
-
-        [Authorize]
-        //todo: Add a method to rename a shelf
-        [HttpPut("{id}")]
-        public async Task<IActionResult> RenameShelf(Guid id, CreateShelfDto dto)
-        {
-            var user = await userManager.GetUserAsync(User);
-
-            if (user == null)
-                return Unauthorized();
-
-            var shelf = await shelfRepository.GetByFilterAsync(
-                x => x.Id == id &&
-                     x.AppUserId == user.Id);
-
-            if (shelf == null)
-                return NotFound();
-
-            shelf.Name = dto.Name;
-
-            await shelfRepository.SaveChangesAsync();
-
-            return Ok(new
-            {
-                Message = "Shelf updated."
-            });
-        }
-
         [Authorize]
         [HttpGet("{id}/books")]
         public async Task<IActionResult> GetShelfBooks(Guid id)

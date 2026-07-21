@@ -18,9 +18,13 @@ namespace LibraryManagement.API.Controllers
     ) : BaseController
     {
         [HttpGet]
-        public async Task<IActionResult> GetAllAnnouncements()
+        public IActionResult GetAllAnnouncements()
         {
-            var announcements = await announcementRepository.GetAllAsync();
+            var query = announcementRepository
+                .Query()
+                .OrderByDescending(a => a.AnnounceDate);
+
+            var announcements = query.ToList();
             var dto = mapper.Map<List<AnnouncementReturnDto>>(announcements);
 
             return Ok(ResponseModelHelper.CreateSuccessResponse(dto));
